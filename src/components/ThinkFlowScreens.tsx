@@ -454,8 +454,8 @@ export function TfEmptyScreen() {
             <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
               Welcome to ThinkFlow
             </h3>
-            <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45]" style={{ color: muted }}>
-              Create your first workspace to group apps and restore layouts
+            <p className="mt-2 max-w-[340px] text-[14px] leading-[1.45]" style={{ color: muted }}>
+              Control your flow and organize the projects and files you want.
             </p>
             <button
               type="button"
@@ -464,21 +464,8 @@ export function TfEmptyScreen() {
             >
               Create Workspace +
             </button>
-            <button
-              type="button"
-              className="mt-4 inline-flex items-center gap-1.5 text-[13px]"
-              style={{ color: muted }}
-            >
-              Import Configuration
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 3v12M8 11l4 4 4-4M4 19h16"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+            <button type="button" className="mt-4 text-[13px] font-medium" style={{ color: muted }}>
+              Join a Workspace
             </button>
           </div>
         </MacWindow>
@@ -513,22 +500,24 @@ export function TfHeroScreen() {
   )
 }
 
-/** Flat close-up dashboard (ss2) — sidebar + app cards, no mint tilt. */
+/** Angled close-up dashboard — mint plate + perspective (shared SS). */
 export function TfAngledScreen() {
-  // ss2 crop: Running VS, Missing Figma, App Level VS, Per Window VS (right edge clipped)
   const closeUpCards = [appCards[0], appCards[1], appCards[3], appCards[2]]
   return (
     <div
-      className="case-study-screen overflow-hidden rounded-[16px]"
-      style={{ background: '#F3F4F6' }}
+      className="case-study-screen overflow-hidden rounded-[16px] px-2 py-10 sm:px-6 sm:py-14"
+      style={{ background: heroMint }}
     >
       <div
-        className="origin-top-left scale-[1.14] sm:scale-[1.24]"
-        style={{ width: '90%', marginLeft: '-1.5%' }}
+        className="mx-auto w-[120%] max-w-none origin-center sm:w-[114%]"
+        style={{
+          transform: 'perspective(1400px) rotateY(-16deg) rotateX(5deg) rotateZ(-1.5deg)',
+          marginLeft: '-8%',
+        }}
       >
         <div
-          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_10px_32px_rgba(15,23,43,0.08)]"
-          style={{ borderColor: '#E5E7EB' }}
+          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_24px_50px_rgba(15,23,43,0.14)]"
+          style={{ borderColor: '#D1D5DB' }}
         >
           <div className="flex min-h-[420px] text-left sm:min-h-[480px]">
             <Sidebar />
@@ -557,7 +546,7 @@ export function TfAngledScreen() {
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3.5 lg:grid-cols-3">
                 {closeUpCards.map((card, i) => (
-                  <AppCard key={`ss2-${card.name}-${i}`} {...card} />
+                  <AppCard key={`angled-${card.name}-${i}`} {...card} />
                 ))}
               </div>
             </div>
