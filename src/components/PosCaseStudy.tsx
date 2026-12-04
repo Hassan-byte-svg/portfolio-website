@@ -405,49 +405,55 @@ function InformationArchitectureMap() {
   )
 }
 
+/** Stick figure planting a flag — sits before the Aim heading. */
 function FlagIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <path
-        d="M18 34V16h12l-2.2 4.5L30 25H18"
-        stroke={accent}
-        strokeWidth="2"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <path d="M18 16v18" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
+      <path d="M8 44c6-6 14-10 20-10s14 4 20 10" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
+      <path d="M28 34V18" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M28 18h14l-2.5 5L42 28H28" fill={accent} stroke={accent} strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="28" cy="12" r="4.5" stroke="#1a1a1a" strokeWidth="2" fill="none" />
+      <path d="M28 16.5v8" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M22 34l6-9.5 6 9.5" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
-function ProblemIcon() {
+/** AI / concern mark — sits behind the Problem Statement heading. */
+function ProblemAiIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <circle cx="24" cy="18" r="6" stroke={accent} strokeWidth="2" fill="none" />
+    <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+      <circle cx="36" cy="36" r="34" fill={peach} opacity="0.55" />
+      <rect x="24" y="28" width="24" height="20" rx="6" stroke={accent} strokeWidth="2.2" fill="none" />
+      <circle cx="31.5" cy="37" r="2" fill={accent} />
+      <circle cx="40.5" cy="37" r="2" fill={accent} />
+      <path d="M31 22v6M41 22v6" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="31" cy="20.5" r="2" fill={accent} />
+      <circle cx="41" cy="20.5" r="2" fill={accent} />
+      <path d="M24 36H20M52 36h-4" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
       <path
-        d="M14 34c2.5-5 6.5-7.5 10-7.5S31.5 29 34 34"
+        d="M48 18c2.5-3 6-4 9-3"
         stroke={accent}
         strokeWidth="2"
         strokeLinecap="round"
-        fill="none"
+        opacity="0.85"
       />
-      <path d="M30 20h6M33 17v6" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      <path d="M54 14l2.5-4M57 16l4-1.5" stroke={accent} strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
 
+/** Target / crosshair — sits before the Scope heading. */
 function ScopeIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <circle cx="24" cy="24" r="10" stroke={accent} strokeWidth="2" fill="none" />
-      <circle cx="24" cy="24" r="4" fill={accent} />
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
+      <circle cx="28" cy="28" r="16" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
+      <circle cx="28" cy="28" r="8" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
+      <circle cx="28" cy="28" r="3" fill={accent} />
       <path
-        d="M24 10v4M24 34v4M10 24h4M34 24h4"
-        stroke={accent}
-        strokeWidth="2"
+        d="M28 8v6M28 42v6M8 28h6M42 28h6"
+        stroke="#1a1a1a"
+        strokeWidth="2.2"
         strokeLinecap="round"
       />
     </svg>
@@ -730,9 +736,9 @@ export function PosCaseStudy({
 
       {/* Aim / Problem / Scope — staggered like the Framer case study */}
       <section className="mx-auto max-w-[920px] space-y-16 px-5 py-10 sm:px-8 sm:space-y-20">
-        <div className="flex max-w-[540px] gap-4">
+        <div className="flex max-w-[540px] items-start gap-4">
           <FlagIcon />
-          <div>
+          <div className="min-w-0">
             <h2 className="text-[22px] font-medium" style={{ color: accent }}>
               Aim:
             </h2>
@@ -743,26 +749,31 @@ export function PosCaseStudy({
           </div>
         </div>
 
-        <div className="ml-auto flex max-w-[560px] gap-4 sm:mr-[4%]">
-          <ProblemIcon />
-          <div>
-            <h2 className="text-[22px] font-medium" style={{ color: accent }}>
+        <div className="ml-auto max-w-[560px] sm:mr-[4%]">
+          <div className="relative">
+            <span
+              className="pointer-events-none absolute -left-3 -top-5 z-0 opacity-90 sm:-left-6 sm:-top-6"
+              aria-hidden="true"
+            >
+              <ProblemAiIcon />
+            </span>
+            <h2 className="relative z-10 text-[22px] font-medium" style={{ color: accent }}>
               Problem Statement:
             </h2>
-            <p className="mt-2 text-[16px] font-light leading-[1.75]" style={{ color: muted }}>
-              The automotive parts industry is <Em>evolving rapidly</Em>, with changing consumer
-              demands, technology advancements, and competitive pressures.{' '}
-              <Em>Traditional offline stores often struggle to keep up</Em>, lacking tools to manage
-              inventory, streamline transactions, and enhance customer experiences. Without a modern
-              POS system, they risk falling behind competitors and{' '}
-              <Em>failing to meet customer needs</Em>.
-            </p>
           </div>
+          <p className="relative z-10 mt-2 text-[16px] font-light leading-[1.75]" style={{ color: muted }}>
+            The automotive parts industry is <Em>evolving rapidly</Em>, with changing consumer
+            demands, technology advancements, and competitive pressures.{' '}
+            <Em>Traditional offline stores often struggle to keep up</Em>, lacking tools to manage
+            inventory, streamline transactions, and enhance customer experiences. Without a modern
+            POS system, they risk falling behind competitors and{' '}
+            <Em>failing to meet customer needs</Em>.
+          </p>
         </div>
 
-        <div className="flex max-w-[560px] gap-4 sm:ml-[2%]">
+        <div className="flex max-w-[560px] items-start gap-4 sm:ml-[2%]">
           <ScopeIcon />
-          <div>
+          <div className="min-w-0">
             <h2 className="text-[22px] font-medium" style={{ color: accent }}>
               Scope:
             </h2>

@@ -50,7 +50,11 @@ export function SimplePage() {
               This column matches the Simple Page about block in Figma. Replace
               the copy here when the final text is ready.
             </p>
-            <p>{site.email}</p>
+            <p>
+              <a href={`mailto:${site.email}`} className="font-normal text-ink hover:opacity-60">
+                {site.email}
+              </a>
+            </p>
           </div>
         </div>
       </Section>

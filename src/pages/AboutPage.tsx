@@ -9,11 +9,13 @@ export function AboutPage() {
     <Section className="pb-16 pt-8 sm:pb-20 sm:pt-12">
       <SectionHeading eyebrow="About" title="Designing with empathy, building with purpose" />
       <div className="mx-auto mt-12 grid max-w-[980px] items-start gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+        {/* Photo format via code: aspect ratio + face crop, no static designed plate */}
         <ImagePlaceholder
           src="/assets/images/about/portrait.jpg"
           alt="Waleed Khan"
           priority
-          className="aspect-[4/5] w-full"
+          className="about-portrait aspect-[4/5] w-full bg-transparent"
+          rounded="rounded-[20px]"
         />
         <div className="heading-sub space-y-5">
           {aboutCopy.map((paragraph) => (

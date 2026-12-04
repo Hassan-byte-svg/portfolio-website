@@ -7,28 +7,35 @@ export function Footer() {
   const aboveStrip = pathname === '/projects'
 
   return (
-    <footer className={`${aboveStrip ? 'mt-6 sm:mt-8' : 'mt-24'} bg-night text-white`}>
+    <footer
+      className={`${aboveStrip ? 'mt-6 sm:mt-8' : 'mt-24'} border-t border-line bg-canvas text-ink`}
+    >
       <div className="relative overflow-hidden px-5 py-16 text-center sm:px-8 sm:py-24">
-        <div className="pointer-events-none absolute inset-x-0 bottom-[-40%] mx-auto h-[420px] max-w-[720px] rounded-full bg-[#4f67ff]/25 blur-[90px]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-[-40%] mx-auto h-[420px] max-w-[720px] rounded-full bg-[#9bb4ff]/20 blur-[90px]" />
         <div className="relative mx-auto max-w-[720px]">
-          <h2 className="heading-section text-white">
+          <h2 className="heading-section text-ink">
             Let’s create something amazing together
           </h2>
-          <p className="heading-sub mx-auto mt-5 max-w-[640px] text-white/70">
+          <p className="heading-sub mx-auto mt-5 max-w-[640px] text-muted">
             Open to new collaborations, research conversations, and product work.
           </p>
           <div className="mt-8">
-            <Button to="/contact" variant="light">
-              Get in touch
-            </Button>
+            <Button href={`mailto:${site.email}`}>Get in touch</Button>
           </div>
-          <div className="mt-8 flex items-center justify-center gap-5 text-white/80">
+          <div className="mt-8 flex items-center justify-center gap-5 text-muted">
+            <a
+              href={`mailto:${site.email}`}
+              aria-label="Email"
+              className="hover:text-ink"
+            >
+              <EmailIcon />
+            </a>
             <a
               href={site.social.behance}
               aria-label="Behance"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-white"
+              className="hover:text-ink"
             >
               <BehanceIcon />
             </a>
@@ -37,20 +44,39 @@ export function Footer() {
               aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-white"
+              className="hover:text-ink"
             >
               <LinkedInIcon />
             </a>
-            <a href={site.social.x} aria-label="X" className="hover:text-white">
+            <a href={site.social.x} aria-label="X" className="hover:text-ink">
               <XIcon />
             </a>
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-[13px] text-white/50 sm:px-8">
+      <div className="border-t border-line px-5 py-5 text-center text-[13px] text-muted sm:px-8">
         © {site.year} {site.name}
       </div>
     </footer>
+  )
+}
+
+function EmailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M4.5 8l7.5 5.2L19.5 8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 

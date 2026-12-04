@@ -15,12 +15,13 @@ export function ImagePlaceholder({
   priority = false,
   fit = 'cover',
 }: Props) {
+  // No default plate — keep screens clean; callers opt into bg-* when needed.
   const keepsOwnBackground = className.includes('bg-')
 
   return (
     <div
       className={`media-frame ${rounded} ${className}`}
-      data-plate={keepsOwnBackground ? undefined : 'white'}
+      data-plate={keepsOwnBackground ? 'none' : undefined}
     >
       {src ? (
         <img
