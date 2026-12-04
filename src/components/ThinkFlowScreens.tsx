@@ -95,28 +95,58 @@ function IMacFrame({ children }: { children: ReactNode }) {
   )
 }
 
-/** MacBook chrome — empty-state presentation from Figma. */
+/** MacBook chrome — Figma empty mockup (lid + keyboard deck). */
 function MacBookFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[920px]">
+    <div className="mx-auto w-full max-w-[940px]">
+      {/* Lid / screen */}
       <div
-        className="overflow-hidden rounded-t-[14px] border border-[#2A2A2C] bg-[#1A1A1C] p-[10px] pb-[8px] shadow-[0_24px_50px_rgba(15,23,43,0.18)] sm:rounded-t-[18px] sm:p-[12px] sm:pb-[10px]"
-        style={{ background: 'linear-gradient(180deg, #2C2C2E 0%, #1C1C1E 100%)' }}
+        className="relative z-[1] overflow-hidden rounded-t-[16px] border border-[#3A3A3C] p-[11px] pb-[9px] shadow-[0_28px_60px_rgba(15,23,43,0.22)] sm:rounded-t-[20px] sm:p-[14px] sm:pb-[11px]"
+        style={{ background: 'linear-gradient(180deg, #3A3A3C 0%, #1C1C1E 100%)' }}
       >
-        <div className="relative overflow-hidden rounded-[6px] bg-black p-[2px] sm:rounded-[8px]">
+        <div className="relative overflow-hidden rounded-[7px] bg-black p-[2px] sm:rounded-[9px]">
           <span
-            className="absolute left-1/2 top-[5px] z-10 h-[4px] w-[8%] -translate-x-1/2 rounded-full bg-[#111]"
+            className="absolute left-1/2 top-[6px] z-10 h-[3px] w-[10%] -translate-x-1/2 rounded-full bg-[#0A0A0A]"
             aria-hidden="true"
           />
-          <div className="overflow-hidden rounded-[4px] bg-white sm:rounded-[6px]">{children}</div>
+          <div className="overflow-hidden rounded-[5px] bg-white sm:rounded-[7px]">{children}</div>
         </div>
       </div>
+      {/* Hinge */}
       <div
-        className="relative mx-auto h-[12px] w-[104%] -translate-x-[2%] rounded-b-[10px] border border-t-0 border-[#C5C9CE] sm:h-[14px] sm:rounded-b-[12px]"
-        style={{ background: 'linear-gradient(180deg, #E4E7EB 0%, #D0D4D9 100%)' }}
+        className="relative z-[2] mx-auto h-[10px] w-[102%] -translate-x-[1%] sm:h-[12px]"
+        style={{
+          background: 'linear-gradient(180deg, #B8BEC6 0%, #9AA1AA 45%, #C5CAD0 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)',
+        }}
+        aria-hidden="true"
+      />
+      {/* Keyboard deck */}
+      <div
+        className="relative z-0 mx-auto w-[108%] -translate-x-[4%] overflow-hidden rounded-b-[12px] border border-t-0 border-[#C8CDD3] pb-3 pt-3 sm:rounded-b-[16px] sm:pb-4 sm:pt-4"
+        style={{
+          background: 'linear-gradient(180deg, #E8EBEE 0%, #D4D8DE 55%, #C8CCD2 100%)',
+          boxShadow: '0 18px 40px rgba(15,23,43,0.16)',
+        }}
         aria-hidden="true"
       >
-        <span className="absolute left-1/2 top-1/2 h-[4px] w-[14%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B8BDC4]" />
+        <div
+          className="mx-auto h-[56px] w-[88%] rounded-[6px] sm:h-[72px]"
+          style={{ background: 'rgba(90,96,104,0.14)' }}
+        >
+          <div
+            className="grid h-full gap-[2px] p-1.5 opacity-50 sm:gap-1 sm:p-2"
+            style={{ gridTemplateColumns: 'repeat(14, minmax(0, 1fr))' }}
+          >
+            {Array.from({ length: 56 }, (_, i) => (
+              <span key={i} className="rounded-[2px]" style={{ background: 'rgba(60,66,74,0.18)' }} />
+            ))}
+          </div>
+        </div>
+        <div
+          className="mx-auto mt-2.5 h-[10px] w-[18%] rounded-full sm:mt-3 sm:h-[12px]"
+          style={{ background: 'rgba(90,96,104,0.2)' }}
+        />
       </div>
     </div>
   )
@@ -430,15 +460,23 @@ function DashboardBody({ compactFilters = false }: { compactFilters?: boolean })
 export function TfEmptyScreen() {
   return (
     <div
-      className="case-study-screen relative overflow-hidden rounded-[16px] px-4 py-10 sm:px-8 sm:py-14"
+      className="case-study-screen relative overflow-hidden px-3 py-12 sm:px-8 sm:py-16"
       style={{
         background:
-          'radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255,255,255,0.55), transparent 70%), linear-gradient(160deg, #E8EEF2 0%, #F4F1EC 45%, #E5EBE7 100%)',
+          'radial-gradient(ellipse 55% 50% at 70% 20%, rgba(255,255,255,0.7), transparent 60%), linear-gradient(165deg, #E6E9ED 0%, #F2F0EB 40%, #DDE3DF 100%)',
       }}
     >
+      {/* Soft wall / desk atmosphere like Figma photo plate */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"
+        style={{
+          background: 'linear-gradient(180deg, transparent 0%, rgba(180,186,192,0.35) 100%)',
+        }}
+        aria-hidden="true"
+      />
       <MacBookFrame>
-        <MacWindow createOnlySidebar embedded minHeightClass="min-h-[380px] sm:min-h-[440px]">
-          <div className="flex h-full min-h-[320px] flex-col items-center justify-center px-6 text-center sm:min-h-[360px]">
+        <MacWindow createOnlySidebar embedded minHeightClass="min-h-[360px] sm:min-h-[420px]">
+          <div className="flex h-full min-h-[300px] flex-col items-center justify-center px-6 text-center sm:min-h-[340px]">
             <div className="relative h-[72px] w-[72px]" aria-hidden="true">
               <div
                 className="absolute inset-0 rounded-full"
@@ -454,8 +492,8 @@ export function TfEmptyScreen() {
             <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
               Welcome to ThinkFlow
             </h3>
-            <p className="mt-2 max-w-[340px] text-[14px] leading-[1.45]" style={{ color: muted }}>
-              Control your flow and organize the projects and files you want.
+            <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45]" style={{ color: muted }}>
+              Create your first workspace to group apps and restore layouts
             </p>
             <button
               type="button"
@@ -464,8 +502,21 @@ export function TfEmptyScreen() {
             >
               Create Workspace +
             </button>
-            <button type="button" className="mt-4 text-[13px] font-medium" style={{ color: muted }}>
-              Join a Workspace
+            <button
+              type="button"
+              className="mt-4 inline-flex items-center gap-1.5 text-[13px]"
+              style={{ color: muted }}
+            >
+              Import Configuration
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3v12M8 11l4 4 4-4M4 19h16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
           </div>
         </MacWindow>
@@ -500,32 +551,32 @@ export function TfHeroScreen() {
   )
 }
 
-/** Angled close-up dashboard — mint plate + perspective (shared SS). */
+/** Angled close-up — Figma mint plate + perspective crop (node export angled.png). */
 export function TfAngledScreen() {
   const closeUpCards = [appCards[0], appCards[1], appCards[3], appCards[2]]
   return (
     <div
-      className="case-study-screen overflow-hidden rounded-[16px] px-2 py-10 sm:px-6 sm:py-14"
-      style={{ background: heroMint }}
+      className="case-study-screen overflow-hidden py-14 sm:py-20"
+      style={{ background: heroMint, minHeight: 'min(110vw, 720px)' }}
     >
       <div
-        className="mx-auto w-[120%] max-w-none origin-center sm:w-[114%]"
+        className="mx-auto w-[130%] max-w-none origin-[20%_40%] sm:w-[122%]"
         style={{
-          transform: 'perspective(1400px) rotateY(-16deg) rotateX(5deg) rotateZ(-1.5deg)',
-          marginLeft: '-8%',
+          transform: 'perspective(1600px) rotateY(-20deg) rotateX(8deg) rotateZ(-2deg) scale(1.05)',
+          marginLeft: '-12%',
         }}
       >
         <div
-          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_24px_50px_rgba(15,23,43,0.14)]"
+          className="overflow-hidden rounded-[16px] border bg-white shadow-[0_30px_70px_rgba(15,23,43,0.18)]"
           style={{ borderColor: '#D1D5DB' }}
         >
-          <div className="flex min-h-[420px] text-left sm:min-h-[480px]">
+          <div className="flex min-h-[460px] text-left sm:min-h-[560px]">
             <Sidebar />
-            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-5 pt-4 sm:px-5">
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em] sm:text-[24px]" style={{ color: ink }}>
+            <div className="min-w-0 flex-1 overflow-hidden bg-white px-5 pb-6 pt-5 sm:px-6">
+              <h3 className="text-[24px] font-semibold tracking-[-0.02em] sm:text-[28px]" style={{ color: ink }}>
                 Product Design
               </h3>
-              <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[12px]">
+              <div className="mt-5 flex flex-wrap items-center gap-1.5 text-[13px]">
                 <span className="rounded-[8px] px-3.5 py-1.5 font-medium" style={{ background: soft, color: ink }}>
                   Apps
                 </span>
@@ -536,7 +587,7 @@ export function TfAngledScreen() {
                   Settings
                 </span>
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: muted }}>
+              <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[12px]" style={{ color: muted }}>
                 <span>Filters:</span>
                 <span className="rounded-full px-2.5 py-1 font-medium" style={{ background: soft, color: '#2F6FED' }}>
                   Members
@@ -544,7 +595,7 @@ export function TfAngledScreen() {
                 <span className="px-1">Running</span>
                 <span className="px-1">Installed</span>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3.5 lg:grid-cols-3">
+              <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">
                 {closeUpCards.map((card, i) => (
                   <AppCard key={`angled-${card.name}-${i}`} {...card} />
                 ))}
