@@ -2,8 +2,12 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '../data/content'
 import { useTheme } from '../theme/ThemeProvider'
 import { AiAssistantBot } from './AiAssistantBot'
+import {
+  AiReplySettingsScreen,
+  AutoReplyContactsScreen,
+  StoryPhonesPair,
+} from './AiReplyPhones'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
-import { CaseStudyScreen } from './CaseStudyScreen'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
 
@@ -320,14 +324,14 @@ function PhoneIconSvg() {
   )
 }
 
-/** HTML phone mockup for the control window — conversation with the AI countdown bubble. */
+/** Control-window chat — screen UI only (no device chrome / export matte). */
 function ControlPhone() {
   return (
     <div
-      className="case-study-screen relative mx-auto w-[240px] shrink-0 overflow-hidden rounded-[34px] border-[3px] p-[3px]"
-      style={{ borderColor: '#3b3d44', background: '#0b0c0e' }}
+      className="case-study-screen relative mx-auto w-[240px] shrink-0 overflow-hidden rounded-[36px]"
+      style={{ background: '#0E0E10' }}
     >
-      <div className="flex h-[480px] flex-col overflow-hidden rounded-[30px]" style={{ background: '#15161a' }}>
+      <div className="flex h-[480px] flex-col overflow-hidden" style={{ background: '#0E0E10' }}>
         <div className="flex items-center gap-2 px-3 pb-2.5 pt-4" style={{ background: '#222328' }}>
           <span className="text-[13px] text-white" aria-hidden="true">
             ←
@@ -955,20 +959,9 @@ export function AiReplyCaseStudy({
               ))}
             </ul>
           </div>
-          <CaseStudyScreen
-            plate="transparent"
-            radius={44}
-            className="mx-auto w-[295px] max-w-full md:mx-0"
-          >
-            <img
-              src={`${IMG}/phone-settings.png`}
-              alt="AI Reply Settings screen with AI Configuration prompt, Select Contacts and Reply Delay"
-              width={295}
-              height={580}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </CaseStudyScreen>
+          <div className="mx-auto w-[280px] max-w-full md:mx-0">
+            <AiReplySettingsScreen />
+          </div>
         </div>
       </section>
 
@@ -987,20 +980,11 @@ export function AiReplyCaseStudy({
       <section className="w-full py-14">
         <div className={`${shell} grid items-start gap-14 sm:grid-cols-2`}>
           {[
-            { src: 'contacts-on', alt: 'AutoReply Contacts with all contacts switched on', caption: 'Reply delay is set for all the contacts.' },
-            { src: 'contacts-off', alt: 'AutoReply Contacts with all contacts switched off', caption: 'Turning a contact off removes AI from that thread entirely' },
+            { on: true, caption: 'Reply delay is set for all the contacts.' },
+            { on: false, caption: 'Turning a contact off removes AI from that thread entirely' },
           ].map((phone) => (
-            <figure key={phone.src} className="flex flex-col items-center">
-              <CaseStudyScreen plate="transparent" radius={44} className="w-[285px] max-w-full">
-                <img
-                  src={`${IMG}/${phone.src}.png`}
-                  alt={phone.alt}
-                  width={285}
-                  height={570}
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </CaseStudyScreen>
+            <figure key={phone.on ? 'on' : 'off'} className="flex flex-col items-center">
+              <AutoReplyContactsScreen allOn={phone.on} />
               <figcaption
                 className="mt-5 max-w-[270px] text-center text-[13px] font-light leading-[1.45] tracking-[0.05em]"
                 style={{ color: textMuted }}
@@ -1095,21 +1079,8 @@ export function AiReplyCaseStudy({
         <Muted className="mt-6 max-w-[460px] !text-[14px] !leading-[1.5]">
           From setup to a message being sent — while you were fully focused on something else.
         </Muted>
-        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[600px_minmax(0,1fr)] lg:gap-10">
-          <CaseStudyScreen
-            plate="transparent"
-            radius={28}
-            className="mx-auto w-full max-w-[600px]"
-          >
-            <img
-              src={`${IMG}/story-phones.png`}
-              alt="AI Reply settings and a conversation where the bot is counting down to send a reply"
-              width={600}
-              height={585}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </CaseStudyScreen>
+        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+          <StoryPhonesPair />
           <div className="max-w-[330px]">
             <h3 className="text-[22px] font-medium leading-tight text-white">Activate and Send</h3>
             <p className="mt-5 text-[14px] font-light leading-[1.75] tracking-[0.05em]" style={{ color: textMuted }}>

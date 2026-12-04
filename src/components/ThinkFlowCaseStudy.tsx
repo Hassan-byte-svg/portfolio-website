@@ -17,7 +17,8 @@ const heroMint = '#D8E7E0'
 const cardBg = '#F9F9F9'
 const line = '#E5E7EB'
 
-const img = '/assets/images/projects/track-my-time/figma'
+/** Screen-cropped exports — no mockup matte / room / mint canvas around the UI. */
+const img = '/assets/images/projects/track-my-time/screens'
 
 const sectionGap = 'pt-[clamp(4.5rem,9vw,8rem)]'
 
@@ -608,7 +609,7 @@ export function ThinkFlowCaseStudy({
 
           {/* 10. Angled mint mockup */}
           <section className="pt-[clamp(2.5rem,6vw,5rem)]">
-            <CaseStudyScreen plate="#ffffff" radius={16}>
+            <CaseStudyScreen plate="#DFEEE7" radius={16}>
               <img
               src={`${img}/angled.png`}
               alt="Angled close-up of the ThinkFlow workspace sidebar and application cards on a mint panel"

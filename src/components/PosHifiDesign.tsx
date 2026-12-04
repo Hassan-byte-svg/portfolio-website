@@ -657,7 +657,7 @@ function FeatureBlock({
   )
 }
 
-function DashboardScreen() {
+export function DashboardScreen() {
   return (
     <AppChrome active="Dashboard" title="Dashboard">
       <div className="rounded-[12px] bg-white p-2 shadow-sm">

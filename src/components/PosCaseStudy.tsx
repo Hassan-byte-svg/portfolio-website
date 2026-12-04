@@ -2,11 +2,9 @@ import type { ReactNode } from 'react'
 import type { Project } from '../data/content'
 import { useTheme } from '../theme/ThemeProvider'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
-import { CaseStudyScreen } from './CaseStudyScreen'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
-import { ImageLightbox } from './ImageLightbox'
 import { NextProjectCard } from './NextProjectCard'
-import { PosHifiDesign } from './PosHifiDesign'
+import { DashboardScreen, PosHifiDesign } from './PosHifiDesign'
 import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
 
@@ -686,7 +684,6 @@ export function PosCaseStudy({
   backTo?: string
   nextProject?: Project
 }) {
-  const cover = project.image
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const pageBg = isDark ? '#0a0a0a' : '#ffffff'
@@ -1138,28 +1135,11 @@ export function PosCaseStudy({
         </div>
       </section>
 
-      {/* Point of Sale cover — Next Project footer keeps a small gap above */}
+      {/* Point of Sale — coded dashboard screen only (no mockup matte / floating icons) */}
       <section className="mx-auto max-w-[920px] px-5 pb-0 pt-14 sm:px-8">
         <AccentHeading>Point of Sale</AccentHeading>
-        <div className="mx-auto mt-8 max-w-[min(100%,1400px)]">
-          <ImageLightbox src={cover} alt="POS Auto Spare Parts dashboard">
-            <CaseStudyScreen
-              plate="#ffffff"
-              radius={20}
-              className="mx-auto w-full max-w-[1400px]"
-            >
-              <img
-                src={cover}
-                alt=""
-                width={1400}
-                height={1030}
-                decoding="async"
-                loading="lazy"
-                className="block h-auto w-full object-contain"
-                style={{ imageRendering: 'auto' }}
-              />
-            </CaseStudyScreen>
-          </ImageLightbox>
+        <div className="mx-auto mt-8 max-w-[min(100%,720px)]">
+          <DashboardScreen />
         </div>
       </section>
       </div>
