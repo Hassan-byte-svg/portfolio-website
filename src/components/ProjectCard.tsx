@@ -6,22 +6,15 @@ import { ImagePlaceholder } from './ImagePlaceholder'
 import { TagList } from './TagList'
 
 const cardSurface = {
-  blue: 'bg-transparent',
-  green: 'bg-transparent',
-  orange: 'bg-transparent',
+  blue: 'bg-[#00A0C2]/[0.03]',
+  green: 'bg-[#75B798]/[0.03]',
+  orange: 'bg-[#E9A54C]/[0.03]',
 } as const
 
 const categoryColor = {
   blue: 'text-[#00A0C2]',
   green: 'text-[#75B798]',
   orange: 'text-[#E9A54C]',
-} as const
-
-/** Per-project screen frame — accent rim only, no filled plate behind the cover. */
-const screenFrame = {
-  blue: 'ring-1 ring-[#2F80FF]/45',
-  green: 'ring-1 ring-[#75B798]/50',
-  orange: 'ring-1 ring-[#E9A54C]/50',
 } as const
 
 function warmupFigma(nodeId: string) {
@@ -68,15 +61,13 @@ export function ProjectCard({
       className={`grid items-center gap-8 rounded-[28px] px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:px-12 lg:py-8 ${cardSurface[project.tagTone]}`}
       onPointerEnter={prefetch}
     >
-      <div className={`overflow-hidden rounded-[20px] ${screenFrame[project.tagTone]}`}>
-        <ImagePlaceholder
-          src={project.image}
-          alt=""
-          priority={priority}
-          className="aspect-[1400/1030] w-full bg-transparent"
-          rounded="rounded-[20px]"
-        />
-      </div>
+      <ImagePlaceholder
+        src={project.image}
+        alt=""
+        priority={priority}
+        className="aspect-[1400/1030] w-full"
+        rounded="rounded-[20px]"
+      />
       <div>
         <p className={`text-[16px] font-normal ${categoryColor[project.tagTone]}`}>{project.category}</p>
         <h3 className="mt-2 text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-ink sm:text-[36px] lg:text-[42px]">

@@ -7,10 +7,7 @@ import { projects } from '../data/content'
 export function ProjectsPage() {
   return (
     <>
-      <Section
-        className="pb-8 pt-8 sm:pb-12 sm:pt-12"
-        innerClassName="max-w-[1680px]"
-      >
+      <Section className="pb-8 pt-8 sm:pb-12 sm:pt-12">
         <SectionHeading
           eyebrow="Work"
           title="Featured Case Studies"
@@ -21,13 +18,6 @@ export function ProjectsPage() {
             <ProjectCard key={project.slug} project={project} priority={index < 2} />
           ))}
         </div>
-      </Section>
-      <Section className="pb-4 pt-6 sm:pb-6 sm:pt-8" innerClassName="max-w-[1680px]">
-        <SectionHeading
-          eyebrow="More work"
-          title="Other Projects"
-          description="Selected product and brand work beyond the featured case studies."
-        />
       </Section>
       <WorkMarquee />
     </>

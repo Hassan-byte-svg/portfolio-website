@@ -238,42 +238,12 @@ export const logos = [
 ]
 
 export const showcaseShots = [
-  {
-    src: "/assets/images/showcase/shot-01.png",
-    alt: "FirstBuild AI workflow marketplace on a laptop",
-    title: "FirstBuild",
-    subtitle: "AI Workflow Marketplace",
-  },
-  {
-    src: "/assets/images/showcase/shot-02.png",
-    alt: "AI Reply smart messaging app on two phones",
-    title: "AI Reply",
-    subtitle: "Smart Messaging with AI Assistance",
-  },
-  {
-    src: "/assets/images/showcase/shot-03.png",
-    alt: "Translate Text app chat and onboarding screens",
-    title: "Translate Text",
-    subtitle: "Real-time chat translation",
-  },
-  {
-    src: "/assets/images/showcase/shot-04.png",
-    alt: "BM EXPERTS website on laptop and phone",
-    title: "BM EXPERTS",
-    subtitle: "Growth functions in one system",
-  },
-  {
-    src: "/assets/images/showcase/shot-05.png",
-    alt: "Mosiqi music platform laptop and phone mockup",
-    title: "Mosiqi",
-    subtitle: "Music, artists & culture platform",
-  },
-  {
-    src: "/assets/images/showcase/shot-06.png",
-    alt: "Task manager app on three phones",
-    title: "Task Manager",
-    subtitle: "Organize, plan, and get more done",
-  },
+  { src: "/assets/images/showcase/shot-01.png", alt: "AI Reply messaging app showcase" },
+  { src: "/assets/images/showcase/shot-02.png", alt: "Translate app showcase" },
+  { src: "/assets/images/showcase/shot-03.png", alt: "BM-EXPERTS website showcase" },
+  { src: "/assets/images/showcase/shot-04.png", alt: "Task manager app showcase" },
+  { src: "/assets/images/showcase/shot-05.png", alt: "Mosiqi music platform showcase" },
+  { src: "/assets/images/showcase/shot-06.png", alt: "FirstBuild marketplace showcase" },
 ]
 
 export function getProject(slug: string) {

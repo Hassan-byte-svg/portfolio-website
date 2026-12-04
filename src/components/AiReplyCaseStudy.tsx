@@ -570,39 +570,32 @@ export function AiReplyCaseStudy({
             </dl>
           </div>
 
-          {/* Your AI Assistant — counter-invert cards/bot only; no plate behind the diagram */}
+          {/* Your AI Assistant visual */}
           <div className="relative mx-auto h-[400px] w-full max-w-[460px] lg:mx-0 lg:ml-auto">
             <p
-              className="case-study-screen absolute left-[18%] top-[2%] z-10 text-[15px] font-bold text-white"
-              style={{ transform: 'rotate(-10deg)', background: 'transparent', borderRadius: 0 }}
+              className="absolute left-[16%] top-[2%] z-10 text-[15px] font-bold text-white"
+              style={{ transform: 'rotate(-8deg)' }}
             >
               Your AI Assistant
             </p>
             <svg
-              className="case-study-screen pointer-events-none absolute left-[34%] top-[4%] z-10 h-[32%] w-[42%]"
-              viewBox="0 0 180 120"
+              className="pointer-events-none absolute left-[28%] top-0 z-10 h-[34%] w-[56%]"
+              viewBox="0 0 250 140"
               fill="none"
               aria-hidden="true"
-              style={{ background: 'transparent', borderRadius: 0 }}
             >
               <path
-                d="M92 108C128 88 148 52 118 22"
+                d="M200 128C245 96 232 36 160 20"
                 stroke={accent}
                 strokeWidth="3"
                 strokeLinecap="round"
               />
-              <path
-                d="M132 18l-18 8 14 12"
-                stroke={accent}
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <path d="M174 6L150 20l22 16" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div
-              className="case-study-screen absolute left-0 top-[14%] w-[72%] overflow-hidden rounded-[10px] border px-5 pb-6 pt-4"
+              className="absolute left-0 top-[14%] w-[72%] rounded-[8px] border px-5 pb-6 pt-4"
               style={{
-                transform: 'rotate(-10deg)',
+                transform: 'rotate(-8deg)',
                 borderColor: '#2f5fd0',
                 background: '#3a3f50',
               }}
@@ -610,14 +603,12 @@ export function AiReplyCaseStudy({
               <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.75)' }}>
                 Incoming Message
               </p>
-              <p className="mt-1 text-[17px] font-normal leading-snug text-white">
-                Hello how are you doing?
-              </p>
+              <p className="mt-1 text-[17px] font-normal leading-snug text-white">Hello how are you doing?</p>
             </div>
             <div
-              className="case-study-screen absolute right-0 top-[44%] w-[74%] overflow-hidden rounded-[10px] border-2 px-5 pb-5 pt-7"
+              className="absolute right-0 top-[44%] w-[74%] rounded-[8px] border-2 px-5 pb-5 pt-7"
               style={{
-                transform: 'rotate(-10deg)',
+                transform: 'rotate(-8deg)',
                 borderColor: '#3d7bff',
                 background: '#3a3f50',
               }}
@@ -629,7 +620,7 @@ export function AiReplyCaseStudy({
                 Hi, thanks i am doing great what about you? do yo have any plans?
               </p>
             </div>
-            <div className="case-study-screen absolute left-1/2 top-[36%] z-20 -translate-x-1/2 overflow-hidden rounded-full" style={{ background: 'transparent' }}>
+            <div className="absolute left-1/2 top-[36%] z-20 -translate-x-1/2">
               <AiAssistantBot className="h-[68px] w-[68px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
             </div>
           </div>

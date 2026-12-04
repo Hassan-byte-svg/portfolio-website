@@ -137,7 +137,7 @@ export function HomePage() {
       </section>
       <LogoMarquee />
 
-      <Section className="relative z-[1] py-14 sm:py-20" innerClassName="max-w-[1680px]">
+      <Section className="relative z-[1] py-14 sm:py-20" innerClassName="max-w-[1400px]">
         <SectionHeading
           eyebrow="Works & case studies"
           title="Featured Case Studies"

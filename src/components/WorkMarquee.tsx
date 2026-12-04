@@ -14,23 +14,17 @@ export function WorkMarquee() {
           >
             {showcaseShots.map((shot, index) => (
               <article key={`${copy}-${shot.src}`} className="work-card">
-                <div className="work-card-copy">
-                  <h3 className="work-card-title">{shot.title}</h3>
-                  <p className="work-card-subtitle">{shot.subtitle}</p>
-                </div>
-                <div className="work-card-media">
-                  <img
-                    src={shot.src}
-                    alt={copy === 0 ? shot.alt : ''}
-                    width={1672}
-                    height={941}
-                    decoding="async"
-                    draggable={false}
-                    loading={copy === 0 && index < 2 ? 'eager' : 'lazy'}
-                    fetchPriority={copy === 0 && index < 2 ? 'high' : 'auto'}
-                    className="work-shot"
-                  />
-                </div>
+                <img
+                  src={shot.src}
+                  alt={copy === 0 ? shot.alt : ''}
+                  width={1672}
+                  height={941}
+                  decoding="async"
+                  draggable={false}
+                  loading={copy === 0 && index < 2 ? 'eager' : 'lazy'}
+                  fetchPriority={copy === 0 && index < 2 ? 'high' : 'auto'}
+                  className="work-shot"
+                />
               </article>
             ))}
           </div>
