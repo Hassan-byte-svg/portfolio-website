@@ -37,7 +37,7 @@ export function RasterCaseStudyView({
   return (
     <div className="min-h-screen w-full transition-colors duration-200" style={{ background: pageBg }}>
       <div
-        className="sticky top-0 z-30 w-full border-b px-4 py-3 transition-colors duration-200 sm:px-8"
+        className="relative z-30 w-full border-b px-4 py-3 transition-colors duration-200 sm:px-8"
         style={{ borderColor: border, background: pageBg }}
       >
         <div className="mx-auto flex w-full items-center gap-3" style={{ maxWidth: Math.max(naturalWidth, 1200) }}>

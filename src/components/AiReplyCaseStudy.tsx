@@ -15,7 +15,6 @@ const IMG = '/assets/images/projects/ai-supply-management/figma2'
 const accent = '#2F80FF'
 const amber = '#F5A524'
 const bgBlack = '#000000'
-const bgGray = '#121212'
 const bgNavy = '#0d0d16'
 const cardDark = '#141414'
 const lineSoft = 'rgba(255, 255, 255, 0.16)'
@@ -570,47 +569,56 @@ export function AiReplyCaseStudy({
             </dl>
           </div>
 
-          {/* Your AI Assistant visual */}
+          {/* Your AI Assistant — HTML/CSS diagram matching Figma ss2 */}
           <div className="relative mx-auto h-[400px] w-full max-w-[460px] lg:mx-0 lg:ml-auto">
             <p
-              className="absolute left-[16%] top-[2%] z-10 text-[15px] font-bold text-white"
-              style={{ transform: 'rotate(-8deg)' }}
+              className="case-study-screen absolute left-[18%] top-[2%] z-10 text-[15px] font-bold text-white"
+              style={{ transform: 'rotate(-10deg)', background: 'transparent', borderRadius: 0 }}
             >
               Your AI Assistant
             </p>
             <svg
-              className="pointer-events-none absolute left-[28%] top-0 z-10 h-[34%] w-[56%]"
-              viewBox="0 0 250 140"
+              className="case-study-screen pointer-events-none absolute left-[34%] top-[4%] z-10 h-[32%] w-[42%]"
+              viewBox="0 0 180 120"
               fill="none"
               aria-hidden="true"
+              style={{ background: 'transparent', borderRadius: 0 }}
             >
               <path
-                d="M200 128C245 96 232 36 160 20"
+                d="M92 108C128 88 148 52 118 22"
                 stroke={accent}
                 strokeWidth="3"
                 strokeLinecap="round"
               />
-              <path d="M174 6L150 20l22 16" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M132 18l-18 8 14 12"
+                stroke={accent}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             <div
-              className="absolute left-0 top-[14%] w-[72%] rounded-[8px] border px-5 pb-6 pt-4"
+              className="case-study-screen absolute left-0 top-[14%] w-[72%] overflow-hidden rounded-[12px] border px-5 pb-6 pt-4 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
               style={{
-                transform: 'rotate(-8deg)',
-                borderColor: '#2f5fd0',
-                background: '#3a3f50',
+                transform: 'rotate(-10deg)',
+                borderColor: '#3B82F6',
+                background: '#2D364D',
               }}
             >
               <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.75)' }}>
                 Incoming Message
               </p>
-              <p className="mt-1 text-[17px] font-normal leading-snug text-white">Hello how are you doing?</p>
+              <p className="mt-1 text-[17px] font-normal leading-snug text-white">
+                Hello how are you doing?
+              </p>
             </div>
             <div
-              className="absolute right-0 top-[44%] w-[74%] rounded-[8px] border-2 px-5 pb-5 pt-7"
+              className="case-study-screen absolute right-0 top-[44%] w-[74%] overflow-hidden rounded-[12px] border-2 px-5 pb-5 pt-7 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
               style={{
-                transform: 'rotate(-8deg)',
-                borderColor: '#3d7bff',
-                background: '#3a3f50',
+                transform: 'rotate(-10deg)',
+                borderColor: '#3B82F6',
+                background: '#2D364D',
               }}
             >
               <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.75)' }}>
@@ -620,7 +628,10 @@ export function AiReplyCaseStudy({
                 Hi, thanks i am doing great what about you? do yo have any plans?
               </p>
             </div>
-            <div className="absolute left-1/2 top-[36%] z-20 -translate-x-1/2">
+            <div
+              className="case-study-screen absolute left-1/2 top-[36%] z-20 -translate-x-1/2 overflow-hidden rounded-full"
+              style={{ background: 'transparent' }}
+            >
               <AiAssistantBot className="h-[68px] w-[68px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
             </div>
           </div>
@@ -942,7 +953,7 @@ export function AiReplyCaseStudy({
             </ul>
           </div>
           <CaseStudyScreen
-            plate={bgBlack}
+            plate="transparent"
             radius={44}
             className="mx-auto w-[295px] max-w-full md:mx-0"
           >
@@ -970,14 +981,14 @@ export function AiReplyCaseStudy({
         </Muted>
       </section>
 
-      <section className="w-full py-14" style={{ background: bgGray }}>
+      <section className="w-full py-14">
         <div className={`${shell} grid items-start gap-14 sm:grid-cols-2`}>
           {[
             { src: 'contacts-on', alt: 'AutoReply Contacts with all contacts switched on', caption: 'Reply delay is set for all the contacts.' },
             { src: 'contacts-off', alt: 'AutoReply Contacts with all contacts switched off', caption: 'Turning a contact off removes AI from that thread entirely' },
           ].map((phone) => (
             <figure key={phone.src} className="flex flex-col items-center">
-              <CaseStudyScreen plate={bgGray} radius={44} className="w-[285px] max-w-full">
+              <CaseStudyScreen plate="transparent" radius={44} className="w-[285px] max-w-full">
                 <img
                   src={`${IMG}/${phone.src}.png`}
                   alt={phone.alt}
@@ -1083,7 +1094,7 @@ export function AiReplyCaseStudy({
         </Muted>
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-[600px_minmax(0,1fr)] lg:gap-10">
           <CaseStudyScreen
-            plate={bgBlack}
+            plate="transparent"
             radius={28}
             className="mx-auto w-full max-w-[600px]"
           >
@@ -1201,7 +1212,9 @@ export function AiReplyCaseStudy({
       </div>
 
       {/* 22. Next project + float controls */}
-      {nextProject ? <NextProjectCard project={nextProject} from={backTo} /> : null}
+      {nextProject ? (
+        <NextProjectCard project={nextProject} from={backTo} tone={project.tagTone} />
+      ) : null}
       <CaseStudyFloatControls tone={isLight ? 'orange' : 'dark'} />
     </div>
   )

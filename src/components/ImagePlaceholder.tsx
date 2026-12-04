@@ -20,7 +20,7 @@ export function ImagePlaceholder({
   return (
     <div
       className={`media-frame ${rounded} ${className}`}
-      data-plate={keepsOwnBackground ? undefined : 'white'}
+      data-plate={keepsOwnBackground ? 'none' : undefined}
     >
       {src ? (
         <img

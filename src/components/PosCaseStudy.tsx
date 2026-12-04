@@ -405,49 +405,50 @@ function InformationArchitectureMap() {
   )
 }
 
+/** Stick figure planting an orange flag on a hill — before Aim. */
 function FlagIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <path
-        d="M18 34V16h12l-2.2 4.5L30 25H18"
-        stroke={accent}
-        strokeWidth="2"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <path d="M18 16v18" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
+      <path d="M6 46c7-7 16-11 22-11s15 4 22 11" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="28" cy="14" r="4.2" stroke="#1a1a1a" strokeWidth="2" fill="none" />
+      <path d="M28 18.5v9.5" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M22 36l6-8 6 8" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M28 20h13l-2.4 4.8L41 29.5H28" fill={accent} stroke={accent} strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M28 20v16" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   )
 }
 
+/** Stressed stick figure with scribble cloud — before Problem Statement. */
 function ProblemIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <circle cx="24" cy="18" r="6" stroke={accent} strokeWidth="2" fill="none" />
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
+      <circle cx="28" cy="16" r="4.2" stroke="#1a1a1a" strokeWidth="2" fill="none" />
+      <path d="M28 20.5v10" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M20 40l8-9.5 8 9.5" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M22 26h-6M34 26h6" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
       <path
-        d="M14 34c2.5-5 6.5-7.5 10-7.5S31.5 29 34 34"
-        stroke={accent}
-        strokeWidth="2"
+        d="M34 10c1.2-2.2 3.2-3.2 5.2-2.8M40 8.5c1.4.4 2.6 1.6 2.4 3.2"
+        stroke="#1a1a1a"
+        strokeWidth="1.8"
         strokeLinecap="round"
-        fill="none"
       />
-      <path d="M30 20h6M33 17v6" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      <path d="M37 7.5l1.5-3M41 9l2.5-1.2" stroke="#1a1a1a" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   )
 }
 
+/** Target / crosshair — before Scope. */
 function ScopeIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={peach} />
-      <circle cx="24" cy="24" r="10" stroke={accent} strokeWidth="2" fill="none" />
-      <circle cx="24" cy="24" r="4" fill={accent} />
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
+      <circle cx="28" cy="28" r="15" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
+      <circle cx="28" cy="28" r="7.5" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
+      <circle cx="28" cy="28" r="2.8" fill={accent} />
       <path
-        d="M24 10v4M24 34v4M10 24h4M34 24h4"
-        stroke={accent}
-        strokeWidth="2"
+        d="M28 8v5M28 43v5M8 28h5M43 28h5"
+        stroke="#1a1a1a"
+        strokeWidth="2.2"
         strokeLinecap="round"
       />
     </svg>
@@ -1163,7 +1164,9 @@ export function PosCaseStudy({
       </section>
       </div>
 
-      {nextProject ? <NextProjectCard project={nextProject} from={backTo} /> : null}
+      {nextProject ? (
+        <NextProjectCard project={nextProject} from={backTo} tone={project.tagTone} />
+      ) : null}
 
       <CaseStudyFloatControls tone={isDark ? 'dark' : 'orange'} />
     </div>

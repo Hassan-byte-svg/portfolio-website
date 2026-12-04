@@ -18,11 +18,18 @@ export function Footer() {
             Open to new collaborations, research conversations, and product work.
           </p>
           <div className="mt-8">
-            <Button to="/contact" variant="light">
+            <Button href={`mailto:${site.email}`} variant="light">
               Get in touch
             </Button>
           </div>
           <div className="mt-8 flex items-center justify-center gap-5 text-white/80">
+            <a
+              href={`mailto:${site.email}`}
+              aria-label="Email"
+              className="hover:text-white"
+            >
+              <EmailIcon />
+            </a>
             <a
               href={site.social.behance}
               aria-label="Behance"
@@ -51,6 +58,25 @@ export function Footer() {
         © {site.year} {site.name}
       </div>
     </footer>
+  )
+}
+
+function EmailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M4.5 8l7.5 5.2L19.5 8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 

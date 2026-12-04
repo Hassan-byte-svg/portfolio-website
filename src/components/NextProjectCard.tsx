@@ -8,22 +8,26 @@ const themeBg: Record<TagTone, string> = {
 }
 
 /**
- * In-flow “Next Project” footer thumbnail — theme colour + name of the next case study.
- * Not position:fixed; sits at the end of the page after case study content.
+ * In-flow “Next Project” footer — coloured to match the current case study theme.
  */
 export function NextProjectCard({
   project,
   from,
+  tone,
 }: {
   project: Project
   from?: string
+  /** Current case study accent — defaults to the next project’s tone. */
+  tone?: TagTone
 }) {
+  const bg = themeBg[tone ?? project.tagTone]
+
   return (
     <Link
       to={`/projects/${project.slug}`}
       state={from ? { from } : undefined}
       className="group relative z-0 mt-10 block w-full text-center text-white transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:mt-12"
-      style={{ background: themeBg[project.tagTone] }}
+      style={{ background: bg }}
       aria-label={`Next project: ${project.nextCard.heading}`}
     >
       <div className="mx-auto flex min-h-[220px] w-full max-w-[1680px] flex-col items-center justify-center px-[clamp(1.25rem,3.5vw,4.5rem)] py-16 sm:min-h-[280px] sm:py-20">

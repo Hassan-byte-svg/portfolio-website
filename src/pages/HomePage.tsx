@@ -137,20 +137,22 @@ export function HomePage() {
       </section>
       <LogoMarquee />
 
-      <Section className="relative z-[1] py-14 sm:py-20" innerClassName="max-w-[1400px]">
-        <SectionHeading
-          eyebrow="Works & case studies"
-          title="Featured Case Studies"
-          description="Selected product and research work. Open a case study for the full layout."
-        />
-        <div className="mt-10 flex flex-col gap-8">
+      <section className="relative z-[1] py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="Works & case studies"
+            title="Featured Case Studies"
+            description="Selected product and research work. Open a case study for the full layout."
+          />
+        </div>
+        <div className="mt-10 flex flex-col gap-6 sm:gap-8">
           {projects.map((project, index) => (
             <Reveal key={project.slug} delay={index * 90}>
               <ProjectCard project={project} priority={index === 0} />
             </Reveal>
           ))}
         </div>
-      </Section>
+      </section>
 
       <Section className="relative z-[1] py-14 sm:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_560px]">
         <SectionHeading

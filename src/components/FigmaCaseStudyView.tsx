@@ -58,7 +58,7 @@ export function FigmaCaseStudyView({
       className={`fixed inset-0 z-50 overflow-y-auto ${isOrange ? 'bg-[#fffaf4]' : 'bg-[#0a0a0a]'}`}
     >
       <div
-        className={`sticky top-0 z-10 flex h-[65px] items-center gap-3 border-b px-4 ${
+        className={`relative z-10 flex h-[65px] items-center gap-3 border-b px-4 ${
           isOrange
             ? 'border-black/5 bg-[#fffaf4] text-[#0F172B]'
             : 'border-white/10 bg-[#0a0a0a]'

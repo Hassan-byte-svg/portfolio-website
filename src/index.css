@@ -305,6 +305,10 @@ html[data-theme="dark"] .logo-chip {
   background-color: #ffffff;
 }
 
+.media-frame[data-plate='none'] {
+  background-color: transparent;
+}
+
 html[data-theme='dark'] .media-frame[data-plate='white'] {
   background-color: transparent;
 }

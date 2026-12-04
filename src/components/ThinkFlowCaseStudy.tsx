@@ -98,6 +98,66 @@ function CalloutText({ children }: { children: ReactNode }) {
   )
 }
 
+/** HTML layout profile card — Dual / Single display rows (ss4). */
+function LayoutProfileCard({
+  title,
+  meta,
+  dual = false,
+}: {
+  title: string
+  meta: string
+  dual?: boolean
+}) {
+  return (
+    <article
+      className="case-study-screen w-full max-w-[483px] overflow-hidden rounded-[14px] border bg-white p-4 shadow-[0_8px_28px_rgba(15,23,43,0.06)] sm:p-5"
+      style={{ borderColor: dual ? 'rgba(117,183,152,0.55)' : line }}
+    >
+      <div className="flex items-start gap-3">
+        <div
+          className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
+          style={{ background: '#EEF6F2', color: accent }}
+          aria-hidden="true"
+        >
+          {dual ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="5" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+              <rect x="12" y="8" width="10" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+            </svg>
+          ) : (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="12" rx="1.8" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M9 20h6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-medium leading-snug sm:text-[16px]" style={{ color: ink }}>
+            {title}
+          </p>
+          <p className="mt-1 text-[12px] sm:text-[13px]" style={{ color: muted }}>
+            {meta}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <span
+              className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white"
+              style={{ background: accent }}
+            >
+              Apply
+            </span>
+            <span
+              className="inline-flex items-center rounded-full border bg-white px-3.5 py-1.5 text-[12px] font-medium"
+              style={{ borderColor: line, color: ink }}
+            >
+              Resume
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+
 function SearchIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -729,9 +789,9 @@ export function ThinkFlowCaseStudy({
               <div>
                 <CalloutTitle>App Switcher</CalloutTitle>
                 <CalloutText>
-                  The App Switcher enables users to quickly navigate between applications without disrupting
-                  their workflow. By centralizing access to frequently used tools, it reduces navigation time
-                  and helps maintain productivity across different tasks.
+                  The App Switcher simplifies quick navigation between applications without disrupting work
+                  workflow. By providing access to frequently used tools, it reduces manual search and helps
+                  maintain productivity across different tasks.
                 </CalloutText>
               </div>
             </div>
@@ -768,8 +828,8 @@ export function ThinkFlowCaseStudy({
                 <CalloutTitle>Workspace Switcher</CalloutTitle>
                 <CalloutText>
                   The Workspace Switcher allows users to move effortlessly between projects and work
-                  environments while preserving context. This helps minimize interruptions, maintain focus, and
-                  create a more organized workflow experience.
+                  environments while maintaining context. This helps minimize switching friction, maintain
+                  focus, and creates a more organized workflow experience.
                 </CalloutText>
               </div>
             </div>
@@ -779,19 +839,31 @@ export function ThinkFlowCaseStudy({
           <section className="pt-[clamp(3rem,7vw,6rem)]">
             <div className="grid items-start gap-10 md:grid-cols-[38%_minmax(0,1fr)] md:gap-6">
               <div className="space-y-6">
-                <div className="case-study-screen space-y-6 overflow-hidden rounded-[16px]" style={{ background: cardBg }}>
-                  <div className="rounded-[10px] p-4" style={{ background: cardBg }}>
-                    <div
-                      className="flex items-center gap-3 rounded-[8px] border bg-white px-4 py-3 text-[16px]"
-                      style={{ borderColor: line, color: muted }}
-                    >
-                      <SearchIcon />
-                      <span>Search apps</span>
-                    </div>
-                  </div>
+                <div className="case-study-screen relative space-y-4 overflow-visible rounded-[16px]">
                   <div
-                    className="flex flex-col items-center rounded-[10px] px-4 py-8 text-center"
-                    style={{ background: cardBg }}
+                    className="flex items-center gap-3 rounded-[10px] border bg-white px-4 py-3 text-[16px] shadow-sm"
+                    style={{ borderColor: line, color: muted }}
+                  >
+                    <SearchIcon />
+                    <span>Search apps</span>
+                  </div>
+                  <svg
+                    className="pointer-events-none mx-auto h-10 w-8"
+                    viewBox="0 0 24 40"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2v28M12 30l-5-5M12 30l5-5"
+                      stroke="#9EC5FF"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div
+                    className="flex flex-col items-center rounded-[12px] border bg-white px-4 py-8 text-center shadow-sm"
+                    style={{ borderColor: line }}
                   >
                     <span style={{ color: muted }}>
                       <SearchIcon size={34} />
@@ -800,7 +872,7 @@ export function ThinkFlowCaseStudy({
                       No App Found
                     </p>
                     <p className="mt-1 text-[14px]" style={{ color: muted }}>
-                      Try adjusting your search or filters
+                      Try adjusting your search terms.
                     </p>
                   </div>
                 </div>
@@ -925,7 +997,7 @@ export function ThinkFlowCaseStudy({
             />
               </CaseStudyScreen>
 
-            <div className="relative mt-[clamp(3rem,7vw,6rem)] space-y-12 pb-[clamp(4rem,9vw,8rem)] md:h-[400px] md:space-y-0 md:pb-0">
+            <div className="relative mt-[clamp(3rem,7vw,6rem)] space-y-14 pb-[clamp(3rem,7vw,6rem)] md:min-h-[420px] md:space-y-0">
               <svg
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
@@ -933,38 +1005,30 @@ export function ThinkFlowCaseStudy({
                 aria-hidden="true"
               >
                 <path
-                  d="M 26.4 41 V 49 Q 26.4 53 30 53 H 72.6 Q 76.2 53 76.2 57 V 60"
+                  d="M 28 38 V 48 Q 28 52 32 52 H 70 Q 74 52 74 56 V 62"
                   fill="none"
-                  stroke={accent}
-                  strokeWidth="1.5"
+                  stroke="#C5C5C5"
+                  strokeWidth="1.4"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d="M72 60l2 4 4-1.5"
+                  fill="none"
+                  stroke="#C5C5C5"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-              <span
-                className="absolute hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full md:block"
-                style={{ left: '26.4%', top: '41%', background: accent }}
-                aria-hidden="true"
-              />
-              <span
-                className="absolute hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full md:block"
-                style={{ left: '76.2%', top: '60%', background: accent }}
-                aria-hidden="true"
-              />
 
-              <div className="grid items-start gap-6 md:absolute md:inset-x-0 md:top-0 md:grid-cols-[62%_minmax(0,1fr)]">
-                <CaseStudyScreen plate="#ffffff" radius={16} className="max-w-[483px]">
-                  <img
-                  src={`${img}/card-dual.png`}
-                  alt="Default-Macbook + 1 External layout profile"
-                  width={483}
-                  height={185}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="block h-auto w-full"
+              <div className="grid items-start gap-6 md:absolute md:inset-x-0 md:top-0 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+                <LayoutProfileCard
+                  title="Default-Macbook + 1 External"
+                  meta="Last used: 2 h ago • 1 main match"
+                  dual
                 />
-                  </CaseStudyScreen>
-                <div className="md:pt-3">
+                <div className="md:pt-4">
                   <CalloutTitle>Dual Display Layout</CalloutTitle>
                   <CalloutText>
                     Designed for users working with a MacBook and an external display, this layout provides
@@ -973,26 +1037,20 @@ export function ThinkFlowCaseStudy({
                 </div>
               </div>
 
-              <div className="grid items-start gap-6 md:absolute md:inset-x-0 md:bottom-0 md:grid-cols-[53.5%_minmax(0,1fr)]">
-                <div className="md:pt-8">
+              <div className="grid items-start gap-6 md:absolute md:inset-x-0 md:bottom-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+                <div className="md:order-1 md:pt-6 md:text-right md:[&>p]:ml-auto">
                   <CalloutTitle>Single Display Layout</CalloutTitle>
                   <CalloutText>
-                    Tailored for users working on a single display, this layout ensures a clean and organized
+                    Optimized for users working on a single display. This layout ensures a clean and organized
                     experience while keeping essential tools and information easily accessible.
                   </CalloutText>
                 </div>
-                <CaseStudyScreen plate="#ffffff" radius={16} className="max-w-[482px]">
-                  <img
-                  src={`${img}/card-single.png`}
-                  alt="Work Focus - Single Display layout profile"
-                  width={482}
-                  height={185}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="block h-auto w-full"
-                />
-                  </CaseStudyScreen>
+                <div className="md:order-2 md:justify-self-end">
+                  <LayoutProfileCard
+                    title="Work Focus - Single Display"
+                    meta="Last used: 1 day ago"
+                  />
+                </div>
               </div>
             </div>
           </section>
@@ -1001,7 +1059,9 @@ export function ThinkFlowCaseStudy({
       </div>
 
       {/* 21. Next project + float controls */}
-      {nextProject ? <NextProjectCard project={nextProject} from={backTo} /> : null}
+      {nextProject ? (
+        <NextProjectCard project={nextProject} from={backTo} tone={project.tagTone} />
+      ) : null}
 
       <CaseStudyFloatControls tone={isDark ? 'dark' : 'orange'} />
     </div>
