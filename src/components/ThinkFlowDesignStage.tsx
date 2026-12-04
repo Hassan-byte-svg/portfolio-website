@@ -211,83 +211,108 @@ export function ThinkFlowDesignStage() {
             className="absolute overflow-hidden bg-white"
             style={{ left: 135, top: 117, width: 690, height: 450 }}
           >
-            <div className="absolute left-0 top-0 h-full w-[128px] border-r border-[#eee]">
-              <i
-                className="absolute top-2.5 h-[5px] w-[5px] rounded-full"
-                style={{ left: 10, background: '#ff5f57' }}
-              />
-              <i
-                className="absolute top-2.5 h-[5px] w-[5px] rounded-full"
-                style={{ left: 18, background: '#febc2e' }}
-              />
-              <i
-                className="absolute top-2.5 h-[5px] w-[5px] rounded-full"
-                style={{ left: 26, background: '#28c840' }}
-              />
-              <span className="absolute left-2.5 top-[33px] whitespace-nowrap text-[7px] text-[#999]">
-                Workspace
-              </span>
-              <span className="absolute left-3.5 top-[60px] whitespace-nowrap text-[7px] text-[#999]">
-                Product Design &nbsp;&gt;
-              </span>
+            <div className="flex h-full">
+              {/* Empty-state sidebar — matches SS2 */}
+              <aside className="flex w-[148px] shrink-0 flex-col border-r border-[#eee] px-3.5 pt-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <i className="h-[7px] w-[7px] rounded-full" style={{ background: '#ff5f57' }} />
+                  <i className="h-[7px] w-[7px] rounded-full" style={{ background: '#febc2e' }} />
+                  <i className="h-[7px] w-[7px] rounded-full" style={{ background: '#28c840' }} />
+                </div>
+                <span className="mt-6 text-[12px] text-[#9a9a9a]">Workspace</span>
+                <span className="mt-5 text-[12px] text-[#9a9a9a]">Create Workspace +</span>
+              </aside>
+
+              <div className="relative flex min-w-0 flex-1 flex-col">
+                <div
+                  className="flex items-center justify-end gap-3.5 px-5 py-3 text-[#c0c0c0]"
+                  aria-hidden="true"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M16 16l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M6 9a6 6 0 0112 0c0 7 3 7 3 7H3s3 0 3-7zM10 19a2 2 0 004 0"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
+                    <path
+                      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <path
+                      d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 01-1.4 3.4h-.2a1.7 1.7 0 00-1.6 1.1 1.7 1.7 0 00-.3.9v.2a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-.9-.2h-.2a2 2 0 01-1.4-3.4l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-.8-.9l-.2-.1a2 2 0 010-3.5l.2-.1a1.7 1.7 0 00.8-.9 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 011.4-3.4h.2a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00.3-.9v-.2a2 2 0 014 0v.1a1.7 1.7 0 001.1 1.6 1.7 1.7 0 00.9.2h.2a2 2 0 011.4 3.4l-.1.1a1.7 1.7 0 00-.3 1.8 1.7 1.7 0 00.8.9l.2.1a2 2 0 010 3.5l-.2.1a1.7 1.7 0 00-.8.9z"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                    />
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="9" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                    <path
+                      d="M5.5 19.5c1.6-3 4-4.5 6.5-4.5s4.9 1.5 6.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+
+                <div className="flex flex-1 flex-col items-center justify-center px-8 pb-10 text-center">
+                  <div className="relative h-14 w-14" aria-hidden="true">
+                    <div
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background:
+                          'conic-gradient(from 200deg, #5BB8C9, #8ED9C8, #6EC4B0, #4FA8C8, #5BB8C9)',
+                        mask: 'radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px))',
+                        WebkitMask:
+                          'radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px))',
+                      }}
+                    />
+                  </div>
+                  <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-[#111]">
+                    Welcome to ThinkFlow
+                  </h3>
+                  <p className="mt-2 max-w-[280px] text-[12px] leading-[1.45] text-[#8a8a8a]">
+                    Create your first workspace to group apps and restore layouts
+                  </p>
+                  <span
+                    className="mt-6 inline-flex items-center rounded-[8px] px-4 py-2 text-[12px] font-medium text-white"
+                    style={{ background: '#75B798' }}
+                  >
+                    Create Workspace +
+                  </span>
+                  <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] text-[#8a8a8a]">
+                    Import Configuration
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M12 3v12M8 11l4 4 4-4M4 19h16"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </div>
             </div>
-            <span
-              className="absolute whitespace-nowrap text-[6px] tracking-[6px] text-[#bbb]"
-              style={{ left: 548, top: 8 }}
-            >
-              ▪ ▪ ▪ ▪ ▪
-            </span>
-            <svg
-              className="absolute"
-              style={{ left: 380, top: 162 }}
-              width="34"
-              height="34"
-              viewBox="0 0 34 34"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="17" cy="17" r="12" stroke="#3aa6a0" strokeWidth="3" strokeDasharray="40 8" />
-              <circle
-                cx="17"
-                cy="17"
-                r="12"
-                stroke="#9fd8c0"
-                strokeWidth="3"
-                strokeDasharray="6 70"
-                strokeDashoffset={-44}
-              />
-            </svg>
-            <span
-              className="absolute w-full whitespace-nowrap text-center text-[9px] font-semibold"
-              style={{ left: 0, top: 204, paddingLeft: 128 }}
-            >
-              Welcome to ThinkFlow
-            </span>
-            <span
-              className="absolute w-full whitespace-nowrap text-center text-[6px] text-[#999]"
-              style={{ left: 0, top: 222, paddingLeft: 128 }}
-            >
-              Create a new workspace to start organizing your tools and projects
-            </span>
-            <span
-              className="absolute text-center text-[5.5px] leading-[12px] text-white"
-              style={{
-                left: 355,
-                top: 240,
-                width: 83,
-                height: 12,
-                borderRadius: 3,
-                background: '#8fcfb0',
-              }}
-            >
-              Create Workspace
-            </span>
-            <span
-              className="absolute w-full whitespace-nowrap text-center text-[5.5px] text-[#aaa]"
-              style={{ left: 0, top: 263, paddingLeft: 128 }}
-            >
-              Join existing workspace &gt;
-            </span>
           </div>
           <div
             className="absolute"
