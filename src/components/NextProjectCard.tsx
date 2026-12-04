@@ -8,7 +8,8 @@ const themeBg: Record<TagTone, string> = {
 }
 
 /**
- * In-flow “Next Project” footer — coloured to match the current case study theme.
+ * In-flow “Next Project” footer — full-bleed brand plate matching Figma case-study ends.
+ * Kept outside CSS invert wrappers so accent brightness stays true.
  */
 export function NextProjectCard({
   project,
@@ -26,7 +27,7 @@ export function NextProjectCard({
     <Link
       to={`/projects/${project.slug}`}
       state={from ? { from } : undefined}
-      className="group relative z-0 mt-10 block w-full text-center text-white transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:mt-12"
+      className="group relative z-0 block w-full text-center text-white transition-[filter] hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
       style={{ background: bg }}
       aria-label={`Next project: ${project.nextCard.heading}`}
     >

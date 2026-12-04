@@ -1144,6 +1144,17 @@ export function PosCaseStudy({
       </section>
       </div>
 
+      {/* Figma end plate — Thank You */}
+      <section
+        className="flex min-h-[220px] w-full items-center justify-center px-6 py-16 sm:min-h-[280px] sm:py-20"
+        style={{ background: '#F49A4E' }}
+        aria-label="Thank you"
+      >
+        <p className="text-center text-[clamp(2.5rem,8vw,4.5rem)] font-semibold tracking-[-0.02em] text-white">
+          Thank You
+        </p>
+      </section>
+
       {nextProject ? (
         <NextProjectCard project={nextProject} from={backTo} tone="orange" />
       ) : null}
