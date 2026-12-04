@@ -569,70 +569,73 @@ export function AiReplyCaseStudy({
             </dl>
           </div>
 
-          {/* Your AI Assistant — HTML/CSS diagram matching Figma ss2 */}
-          <div className="relative mx-auto h-[400px] w-full max-w-[460px] lg:mx-0 lg:ml-auto">
+          {/* Your AI Assistant — Figma ss1: same CCW tilt, arrow bot → title */}
+          <div className="relative mx-auto h-[440px] w-full max-w-[500px] lg:mx-0 lg:ml-auto">
             <p
-              className="case-study-screen absolute left-[18%] top-[2%] z-10 text-[15px] font-bold text-white"
-              style={{ transform: 'rotate(-10deg)', background: 'transparent', borderRadius: 0 }}
+              className="absolute left-[18%] top-[1%] z-20 text-[16px] font-bold tracking-[-0.01em] text-white sm:text-[18px]"
+              style={{ transform: 'rotate(-10deg)' }}
             >
               Your AI Assistant
             </p>
+
+            {/* Hand-drawn curve from robot up to the title */}
             <svg
-              className="case-study-screen pointer-events-none absolute left-[34%] top-[4%] z-10 h-[32%] w-[42%]"
-              viewBox="0 0 180 120"
+              className="pointer-events-none absolute left-[36%] top-[0%] z-10 h-[42%] w-[40%]"
+              viewBox="0 0 160 160"
               fill="none"
               aria-hidden="true"
-              style={{ background: 'transparent', borderRadius: 0 }}
             >
               <path
-                d="M92 108C128 88 148 52 118 22"
+                d="M78 148C118 128 138 78 96 28"
                 stroke={accent}
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
-                d="M132 18l-18 8 14 12"
+                d="M84 18l12 22M84 18l28 8"
                 stroke={accent}
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
+
+            {/* Incoming — behind, top-left */}
             <div
-              className="case-study-screen absolute left-0 top-[14%] w-[72%] overflow-hidden rounded-[12px] border px-5 pb-6 pt-4 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+              className="absolute left-[0%] top-[18%] z-[1] w-[68%] rounded-[14px] border px-5 pb-6 pt-4 shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
               style={{
                 transform: 'rotate(-10deg)',
-                borderColor: '#3B82F6',
-                background: '#2D364D',
+                borderColor: accent,
+                background: '#2A3348',
               }}
             >
-              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.75)' }}>
+              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 Incoming Message
               </p>
-              <p className="mt-1 text-[17px] font-normal leading-snug text-white">
+              <p className="mt-1.5 text-[17px] font-normal leading-snug text-white">
                 Hello how are you doing?
               </p>
             </div>
+
+            {/* Bot reply — front, bottom-right, same tilt */}
             <div
-              className="case-study-screen absolute right-0 top-[44%] w-[74%] overflow-hidden rounded-[12px] border-2 px-5 pb-5 pt-7 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+              className="absolute right-[1%] top-[50%] z-[2] w-[72%] rounded-[14px] border px-5 pb-5 pt-8 shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
               style={{
                 transform: 'rotate(-10deg)',
-                borderColor: '#3B82F6',
-                background: '#2D364D',
+                borderColor: accent,
+                background: '#2A3348',
               }}
             >
-              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.75)' }}>
+              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 Bot Reply
               </p>
-              <p className="mt-1 text-[17px] font-normal leading-snug text-white">
+              <p className="mt-1.5 text-[17px] font-normal leading-snug text-white">
                 Hi, thanks i am doing great what about you? do yo have any plans?
               </p>
             </div>
-            <div
-              className="case-study-screen absolute left-1/2 top-[36%] z-20 -translate-x-1/2 overflow-hidden rounded-full"
-              style={{ background: 'transparent' }}
-            >
-              <AiAssistantBot className="h-[68px] w-[68px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
+
+            <div className="absolute left-[46%] top-[40%] z-30 -translate-x-1/2">
+              <AiAssistantBot className="h-[70px] w-[70px] shadow-[0_8px_24px_rgba(0,0,0,0.4)]" />
             </div>
           </div>
         </div>

@@ -414,26 +414,73 @@ function ComponentsKit() {
 }
 
 const BABER_LOGO = '/assets/images/projects/pde-auto-group/baber-autos-logo.png'
+const logoOrange = '#E8A15B'
 
-/** Official BABER AUTOS mark from the brand asset (car + speed-B wordmark). */
+/**
+ * Official BABER AUTOS mark — car + speed-B wordmark + AUTOS.
+ * Prefer the brand PNG; SVG fallback keeps the same layout if the asset fails.
+ */
 function BaberLogo({
   className = 'mb-3 px-1',
-  height = 40,
+  height = 44,
 }: {
   className?: string
   height?: number
 }) {
+  const width = Math.round(height * 2.4)
   return (
-    <div className={`flex justify-center ${className}`}>
+    <div className={`flex w-full justify-center ${className}`}>
       <img
         src={BABER_LOGO}
         alt="BABER AUTOS"
+        width={width}
         height={height}
-        width={Math.round(height * 2.35)}
         draggable={false}
-        className="h-auto w-auto object-contain"
-        style={{ height, maxWidth: '100%' }}
+        className="block object-contain object-center"
+        style={{ width: '100%', maxWidth: width, height: 'auto', aspectRatio: '2.4 / 1' }}
+        onError={(event) => {
+          event.currentTarget.style.display = 'none'
+          const sibling = event.currentTarget.nextElementSibling
+          if (sibling instanceof HTMLElement) sibling.style.display = 'block'
+        }}
       />
+      <svg
+        viewBox="0 0 240 100"
+        width={width}
+        height={height}
+        className="mx-auto hidden"
+        style={{ width: '100%', maxWidth: width, height: 'auto' }}
+        role="img"
+        aria-label="BABER AUTOS"
+      >
+        <g fill="none" stroke={logoOrange} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M28 38c18-16 48-22 78-18 22 3 42 12 58 22l18-6 8 10-14 8c2 4 3 8 2 12H40c-2-6-4-12-6-18l-10 4 4-14z" />
+          <path d="M52 54h108" />
+          <path d="M168 42l14-10M186 48l12-6" />
+        </g>
+        <g fill={logoOrange}>
+          <path d="M18 62h10v22H18z" />
+          <path d="M18 62h18c6 0 10 3 10 8s-4 8-10 8H28v6h-10V62zm10 4v8h7c3 0 5-1.5 5-4s-2-4-5-4h-7z" />
+          <path d="M52 62h10l8 22h-10l-1.2-4H55l-1.2 4H44l8-22zm3.2 12h4.6L58 66l-2.8 8z" />
+          <path d="M78 62h18c7 0 12 4 12 11s-5 11-12 11H78V62zm10 6v10h7c3.5 0 6-2 6-5s-2.5-5-6-5h-7z" />
+          <path d="M116 62h10v16h14v6h-24V62z" />
+          <path d="M148 62h10l8 22h-10l-1.2-4h-5.6L148 84h-10l8-22zm3.2 12h4.6L154 66l-2.8 8z" />
+        </g>
+        <line x1="48" y1="92" x2="88" y2="92" stroke={logoOrange} strokeWidth="2" strokeLinecap="round" />
+        <text
+          x="120"
+          y="96"
+          textAnchor="middle"
+          fill={logoOrange}
+          fontSize="12"
+          fontFamily="system-ui, sans-serif"
+          fontWeight="500"
+          letterSpacing="0.28em"
+        >
+          AUTOS
+        </text>
+        <line x1="152" y1="92" x2="192" y2="92" stroke={logoOrange} strokeWidth="2" strokeLinecap="round" />
+      </svg>
     </div>
   )
 }
@@ -508,8 +555,8 @@ function AppChrome({
 
   return (
     <div className="flex min-h-[380px] text-left sm:min-h-[420px]">
-      <aside className="flex w-[88px] shrink-0 flex-col border-r bg-white px-1.5 py-3 sm:w-[128px] sm:px-2.5" style={{ borderColor: line }}>
-        <BaberLogo />
+      <aside className="flex w-[104px] shrink-0 flex-col border-r bg-white px-1.5 py-3 sm:w-[140px] sm:px-2.5" style={{ borderColor: line }}>
+        <BaberLogo height={48} className="mb-3 px-0.5" />
         <nav className="flex flex-col">
           {nav.map((item, index) => {
             const isActive = item === active || (active === 'Inventory' && item === 'Item')
