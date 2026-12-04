@@ -1,5 +1,6 @@
 /**
- * ThinkFlow product screens — coded HTML/CSS (no PNG device mockups).
+ * ThinkFlow product screens — coded HTML/CSS (Figma node 40-717).
+ * Device chrome (iMac / MacBook) is also HTML, same approach as AI Reply’s coded diagram.
  */
 
 import type { ReactNode } from 'react'
@@ -10,6 +11,7 @@ const muted = '#767676'
 const line = '#E5E7EB'
 const soft = '#F3F4F6'
 const sideBg = '#F7F7F8'
+const heroMint = '#D8E7E0'
 
 function TrafficLights() {
   return (
@@ -23,7 +25,7 @@ function TrafficLights() {
 
 function TopIcons() {
   return (
-    <div className="flex items-center gap-3 text-[#9CA3AF]" aria-hidden="true">
+    <div className="flex items-center gap-3.5 text-[#9CA3AF]" aria-hidden="true">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
         <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
         <path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -38,13 +40,84 @@ function TopIcons() {
       </svg>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
       </svg>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M12 16v-1c0-1.5 1.5-2 1.5-3.5A2.5 2.5 0 0012 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="12" cy="18.5" r="0.8" fill="currentColor" />
+        <path d="M12 10.5v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="12" cy="7.5" r="1" fill="currentColor" />
       </svg>
+    </div>
+  )
+}
+
+/** Silver iMac chrome — hero presentation from Figma. */
+function IMacFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-[980px]">
+      <div
+        className="overflow-hidden rounded-[20px] border border-[#B8BEC6] p-[11px] pb-[14px] shadow-[0_28px_60px_rgba(15,23,43,0.16)] sm:rounded-[26px] sm:p-[14px] sm:pb-[18px]"
+        style={{
+          background: 'linear-gradient(180deg, #F1F3F5 0%, #D5D9DE 48%, #C4C9D0 100%)',
+        }}
+      >
+        <div className="overflow-hidden rounded-[10px] bg-[#0B0B0C] p-[3px] sm:rounded-[12px] sm:p-[4px]">
+          <div className="overflow-hidden rounded-[8px] bg-white sm:rounded-[10px]">{children}</div>
+        </div>
+        <div
+          className="mx-auto mt-3 h-[4px] w-[16%] rounded-full sm:mt-3.5"
+          style={{ background: '#A8AEB6' }}
+          aria-hidden="true"
+        />
+      </div>
+      <div
+        className="mx-auto h-[48px] w-[13%] sm:h-[58px] sm:w-[12%]"
+        style={{
+          background: 'linear-gradient(90deg, #B8BEC6 0%, #DDE1E6 35%, #C9CED4 65%, #AEB4BB 100%)',
+          clipPath: 'polygon(18% 0, 82% 0, 100% 100%, 0 100%)',
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="mx-auto -mt-px h-[11px] w-[32%] rounded-b-[3px] sm:h-[13px] sm:w-[34%]"
+        style={{
+          background: 'linear-gradient(180deg, #C9CED4 0%, #A8AEB6 100%)',
+          boxShadow: '0 6px 14px rgba(15,23,43,0.12)',
+        }}
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+
+/** MacBook chrome — empty-state presentation from Figma. */
+function MacBookFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-[920px]">
+      <div
+        className="overflow-hidden rounded-t-[14px] border border-[#2A2A2C] bg-[#1A1A1C] p-[10px] pb-[8px] shadow-[0_24px_50px_rgba(15,23,43,0.18)] sm:rounded-t-[18px] sm:p-[12px] sm:pb-[10px]"
+        style={{ background: 'linear-gradient(180deg, #2C2C2E 0%, #1C1C1E 100%)' }}
+      >
+        <div className="relative overflow-hidden rounded-[6px] bg-black p-[2px] sm:rounded-[8px]">
+          <span
+            className="absolute left-1/2 top-[5px] z-10 h-[4px] w-[8%] -translate-x-1/2 rounded-full bg-[#111]"
+            aria-hidden="true"
+          />
+          <div className="overflow-hidden rounded-[4px] bg-white sm:rounded-[6px]">{children}</div>
+        </div>
+      </div>
+      <div
+        className="relative mx-auto h-[12px] w-[104%] -translate-x-[2%] rounded-b-[10px] border border-t-0 border-[#C5C9CE] sm:h-[14px] sm:rounded-b-[12px]"
+        style={{ background: 'linear-gradient(180deg, #E4E7EB 0%, #D0D4D9 100%)' }}
+        aria-hidden="true"
+      >
+        <span className="absolute left-1/2 top-1/2 h-[4px] w-[14%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B8BDC4]" />
+      </div>
     </div>
   )
 }
@@ -144,18 +217,27 @@ function MacWindow({
   className = '',
   createOnlySidebar = false,
   showSidebar = true,
+  embedded = false,
+  minHeightClass = 'min-h-[420px]',
 }: {
   children: ReactNode
   className?: string
   createOnlySidebar?: boolean
   showSidebar?: boolean
+  /** Flush into device chrome — no outer card border/shadow. */
+  embedded?: boolean
+  minHeightClass?: string
 }) {
   return (
     <div
-      className={`case-study-screen mx-auto w-full overflow-hidden rounded-[14px] border bg-white shadow-[0_8px_28px_rgba(15,23,43,0.06)] ${className}`}
-      style={{ borderColor: '#D1D5DB' }}
+      className={`case-study-screen w-full overflow-hidden bg-white ${
+        embedded
+          ? className
+          : `mx-auto rounded-[14px] border shadow-[0_8px_28px_rgba(15,23,43,0.06)] ${className}`
+      }`}
+      style={embedded ? undefined : { borderColor: '#D1D5DB' }}
     >
-      <div className="flex min-h-[420px] text-left">
+      <div className={`flex text-left ${minHeightClass}`}>
         {showSidebar ? <Sidebar createOnly={createOnlySidebar} /> : null}
         <div className="flex min-w-0 flex-1 flex-col bg-white">
           <div className="flex items-center justify-end px-4 py-3">
@@ -264,13 +346,28 @@ function DashboardBody({ compactFilters = false }: { compactFilters?: boolean })
           Product Design
         </h3>
         <div className="flex flex-wrap items-center gap-3 text-[12px]" style={{ color: muted }}>
-          <span className="inline-flex items-center gap-1.5">✎ Edit</span>
-          <span className="inline-flex items-center gap-1.5">↓ Import</span>
-          <span className="inline-flex items-center gap-1.5">↑ Export</span>
+          <span className="inline-flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20l4.5-1.2L19 8.3 15.7 5 5.2 15.5 4 20z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+            Edit
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 16V4M7 9l5-5 5 5M4 20h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Import
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4v12M7 11l5 5 5-5M4 20h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Export
+          </span>
           <span className="rounded-[8px] px-3.5 py-2 text-[12px] font-medium text-white" style={{ background: green }}>
             Add Application +
           </span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border text-[12px]" style={{ borderColor: line }}>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border text-[14px] leading-none" style={{ borderColor: line }}>
             ···
           </span>
         </div>
@@ -332,46 +429,73 @@ function DashboardBody({ compactFilters = false }: { compactFilters?: boolean })
 
 export function TfEmptyScreen() {
   return (
-    <MacWindow createOnlySidebar>
-      <div className="flex h-full min-h-[400px] flex-col items-center justify-center px-6 text-center">
-        <div className="relative h-[72px] w-[72px]" aria-hidden="true">
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background:
-                'conic-gradient(from 200deg, #5BB8C9, #8ED9C8, #6EC4B0, #4FA8C8, #5BB8C9)',
-              mask: 'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
-              WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
-            }}
-          />
-        </div>
-        <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
-          Welcome to ThinkFlow
-        </h3>
-        <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45]" style={{ color: muted }}>
-          Create your first workspace to group apps and restore layouts
-        </p>
-        <button
-          type="button"
-          className="mt-7 rounded-[10px] px-5 py-2.5 text-[14px] font-medium text-white"
-          style={{ background: green }}
-        >
-          Create Workspace +
-        </button>
-        <button type="button" className="mt-4 inline-flex items-center gap-1.5 text-[13px]" style={{ color: muted }}>
-          Import Configuration
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 3v12M8 11l4 4 4-4M4 19h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
-    </MacWindow>
+    <div
+      className="case-study-screen relative overflow-hidden rounded-[16px] px-4 py-10 sm:px-8 sm:py-14"
+      style={{
+        background:
+          'radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255,255,255,0.55), transparent 70%), linear-gradient(160deg, #E8EEF2 0%, #F4F1EC 45%, #E5EBE7 100%)',
+      }}
+    >
+      <MacBookFrame>
+        <MacWindow createOnlySidebar embedded minHeightClass="min-h-[380px] sm:min-h-[440px]">
+          <div className="flex h-full min-h-[320px] flex-col items-center justify-center px-6 text-center sm:min-h-[360px]">
+            <div className="relative h-[72px] w-[72px]" aria-hidden="true">
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    'conic-gradient(from 200deg, #5BB8C9, #8ED9C8, #6EC4B0, #4FA8C8, #5BB8C9)',
+                  mask: 'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
+                  WebkitMask:
+                    'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
+                }}
+              />
+            </div>
+            <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
+              Welcome to ThinkFlow
+            </h3>
+            <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45]" style={{ color: muted }}>
+              Create your first workspace to group apps and restore layouts
+            </p>
+            <button
+              type="button"
+              className="mt-7 rounded-[10px] px-5 py-2.5 text-[14px] font-medium text-white"
+              style={{ background: green }}
+            >
+              Create Workspace +
+            </button>
+            <button
+              type="button"
+              className="mt-4 inline-flex items-center gap-1.5 text-[13px]"
+              style={{ color: muted }}
+            >
+              Import Configuration
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3v12M8 11l4 4 4-4M4 19h16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </MacWindow>
+      </MacBookFrame>
+    </div>
   )
 }
 
-export function TfDashboardScreen({ className = '' }: { className?: string }) {
+export function TfDashboardScreen({
+  className = '',
+  embedded = false,
+}: {
+  className?: string
+  embedded?: boolean
+}) {
   return (
-    <MacWindow className={className}>
+    <MacWindow className={className} embedded={embedded} minHeightClass={embedded ? 'min-h-[460px]' : 'min-h-[420px]'}>
       <DashboardBody />
     </MacWindow>
   )
@@ -379,35 +503,60 @@ export function TfDashboardScreen({ className = '' }: { className?: string }) {
 
 export function TfHeroScreen() {
   return (
-    <div className="case-study-screen w-full" style={{ background: 'transparent' }}>
-      <div className="mx-auto w-full max-w-[1080px] px-4 py-12 sm:px-10 sm:py-16">
-        <TfDashboardScreen className="shadow-[0_24px_60px_rgba(15,23,43,0.12)]" />
+    <div className="case-study-screen w-full" style={{ background: heroMint }}>
+      <div className="mx-auto w-full max-w-[1100px] px-4 py-12 sm:px-10 sm:py-16">
+        <IMacFrame>
+          <TfDashboardScreen embedded />
+        </IMacFrame>
       </div>
     </div>
   )
 }
 
-/** Close-up of sidebar + app cards (screenshot 2). */
+/** Close-up angled dashboard — Figma mint + perspective tilt. */
 export function TfAngledScreen() {
   return (
-    <div className="case-study-screen overflow-hidden rounded-[16px]" style={{ background: '#F3F4F6' }}>
-      <div className="origin-top-left scale-[1.15] sm:scale-[1.25]" style={{ width: '90%', marginLeft: '-2%' }}>
+    <div
+      className="case-study-screen overflow-hidden rounded-[16px] px-2 py-10 sm:px-6 sm:py-14"
+      style={{ background: heroMint }}
+    >
+      <div
+        className="mx-auto w-[118%] max-w-none origin-center sm:w-[112%]"
+        style={{
+          transform: 'perspective(1400px) rotateY(-18deg) rotateX(6deg) rotateZ(-2deg)',
+          marginLeft: '-6%',
+        }}
+      >
         <div
-          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_8px_28px_rgba(15,23,43,0.08)]"
+          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_24px_50px_rgba(15,23,43,0.14)]"
           style={{ borderColor: '#D1D5DB' }}
         >
-          <div className="flex min-h-[380px] text-left">
+          <div className="flex min-h-[400px] text-left">
             <Sidebar />
-            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-4 pt-3">
-              <div className="mb-3 flex items-center gap-2 text-[12px]">
+            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-4 pt-3 sm:px-5">
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
+                Product Design
+              </h3>
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px]">
                 <span className="rounded-[8px] px-3 py-1.5 font-medium" style={{ background: soft, color: ink }}>
                   Apps
                 </span>
-                <span style={{ color: muted }}>Members</span>
-                <span style={{ color: muted }}>Running</span>
-                <span style={{ color: muted }}>Installed</span>
+                <span className="px-2" style={{ color: muted }}>
+                  Layout
+                </span>
+                <span className="px-2" style={{ color: muted }}>
+                  Settings
+                </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: muted }}>
+                <span>Filters:</span>
+                <span className="rounded-full px-2.5 py-1 font-medium" style={{ background: soft, color: '#2F6FED' }}>
+                  Members
+                </span>
+                <span className="px-1">Running</span>
+                <span className="px-1">Installed</span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {appCards.slice(0, 4).map((card, i) => (
                   <AppCard key={`angled-${card.name}-${i}`} {...card} />
                 ))}
