@@ -1,13 +1,11 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
-import { AiReplyCaseStudy } from '../components/AiReplyCaseStudy'
-import { PosCaseStudy } from '../components/PosCaseStudy'
+import { RasterCaseStudyView } from '../components/RasterCaseStudyView'
 import { Section } from '../components/Section'
-import { ThinkFlowCaseStudy } from '../components/ThinkFlowCaseStudy'
 import { getNextProject, getProject, projectRedirects } from '../data/content'
 
 /**
- * View Case Study — selectable HTML for all three.
- * Theme toggle on each study inverts black ↔ white.
+ * Case studies — Figma frames as-it-is (full PNG exports) inside the coded page shell.
+ * Theme toggle inverts the study; product chrome stays via invert pairing where needed.
  */
 export function CaseStudyPage() {
   const { slug } = useParams()
@@ -21,7 +19,7 @@ export function CaseStudyPage() {
     return <Navigate to={`/projects/${redirectTo}`} replace />
   }
 
-  if (!project) {
+  if (!project?.caseStudyFull) {
     return (
       <Section className="py-24 text-center">
         <h1 className="heading-section">Case study not found</h1>
@@ -32,24 +30,19 @@ export function CaseStudyPage() {
     )
   }
 
-  if (project.layout === 'pde' || project.slug === 'pde-auto-group') {
-    return <PosCaseStudy project={project} backTo={backTo} nextProject={nextProject} />
-  }
-
-  if (project.layout === 'ai-reply' || project.slug === 'ai-supply-management') {
-    return <AiReplyCaseStudy project={project} backTo={backTo} nextProject={nextProject} />
-  }
-
-  if (project.layout === 'desktop' || project.slug === 'track-my-time') {
-    return <ThinkFlowCaseStudy project={project} backTo={backTo} nextProject={nextProject} />
-  }
+  const nativeTheme =
+    project.layout === 'ai-reply' || project.slug === 'ai-supply-management' ? 'dark' : 'light'
 
   return (
-    <Section className="py-24 text-center">
-      <h1 className="heading-section">Case study not found</h1>
-      <Link to="/projects" className="label-nav mt-6 inline-block hover:text-ink">
-        ← Back to Work
-      </Link>
-    </Section>
+    <RasterCaseStudyView
+      title={project.caseStudyTitle}
+      fullSrc={project.caseStudyFull.src}
+      naturalWidth={project.caseStudyFull.width}
+      naturalHeight={project.caseStudyFull.height}
+      backTo={backTo}
+      nextProject={nextProject}
+      nativeTheme={nativeTheme}
+      tone={project.tagTone}
+    />
   )
 }

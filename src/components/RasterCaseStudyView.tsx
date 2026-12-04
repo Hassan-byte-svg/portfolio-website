@@ -1,13 +1,12 @@
-import type { Project } from '../data/content'
+import type { Project, TagTone } from '../data/content'
 import { useTheme } from '../theme/ThemeProvider'
-import { BackLink } from './BackLink'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
+import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
-import { ThemeToggle } from './ThemeToggle'
 
 /**
- * Scrollable Figma PNG export (same as Vercel deploy) + theme invert + Next Project footer.
- * `nativeTheme` is the design’s baked-in look; when the site theme differs, the export is inverted.
+ * Figma case study as-it-is: full-frame PNG export in a coded page shell
+ * (top bar, theme invert, next-project footer, brightness + page-up floats).
  */
 export function RasterCaseStudyView({
   title,
@@ -17,6 +16,7 @@ export function RasterCaseStudyView({
   backTo = '/projects',
   nextProject,
   nativeTheme = 'dark',
+  tone,
 }: {
   title: string
   fullSrc: string
@@ -24,7 +24,10 @@ export function RasterCaseStudyView({
   naturalHeight: number
   backTo?: string
   nextProject?: Project
+  /** Design’s baked-in look in the export. */
   nativeTheme?: 'dark' | 'light'
+  /** Current study accent for the Next Project plate. */
+  tone?: TagTone
 }) {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
@@ -33,47 +36,49 @@ export function RasterCaseStudyView({
   const pageBg = isDark ? '#0a0a0a' : '#ffffff'
   const titleColor = isDark ? 'rgba(255,255,255,0.8)' : 'rgba(15,23,43,0.75)'
   const border = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,43,0.08)'
+  const floatTone = isDark ? 'dark' : 'orange'
 
   return (
-    <div className="min-h-screen w-full transition-colors duration-200" style={{ background: pageBg }}>
-      <div
-        className="relative z-30 w-full border-b px-4 py-3 transition-colors duration-200 sm:px-8"
-        style={{ borderColor: border, background: pageBg }}
-      >
-        <div className="mx-auto flex w-full items-center gap-3" style={{ maxWidth: Math.max(naturalWidth, 1200) }}>
-          <div className="rounded-full bg-white px-4 py-2 shadow-sm">
-            <BackLink fallback={backTo} />
-          </div>
-          <p className="min-w-0 flex-1 truncate text-[14px] font-normal" style={{ color: titleColor }}>
-            {title}
-          </p>
-          <div className="rounded-full bg-white shadow-sm">
-            <ThemeToggle compact />
-          </div>
-        </div>
-      </div>
+    <div
+      className="min-h-screen w-full overflow-x-hidden transition-colors duration-200"
+      style={{ background: pageBg }}
+    >
+      <CaseStudyTopBar
+        title={title}
+        backTo={backTo}
+        titleColor={titleColor}
+        border={border}
+        background={pageBg}
+        shellClassName="mx-auto flex w-full max-w-[1200px] items-center gap-3 px-[clamp(1rem,3vw,2rem)]"
+      />
 
-      <div className="relative mx-auto w-full" style={{ maxWidth: naturalWidth }}>
+      <div
+        className="relative mx-auto w-full"
+        style={{ maxWidth: naturalWidth }}
+        data-case-invert={invertStudy ? '1' : '0'}
+      >
         <img
           src={fullSrc}
-          alt=""
+          alt={title}
           width={naturalWidth}
           height={naturalHeight}
           decoding="async"
           fetchPriority="high"
           draggable={false}
-          className="block h-auto w-full transition-[filter] duration-200"
+          className="block h-auto w-full select-none transition-[filter] duration-200"
           style={{
             maxWidth: naturalWidth,
-            background: pageBg,
+            background: nativeTheme === 'dark' ? '#000000' : '#ffffff',
             filter: invertStudy ? 'invert(1) hue-rotate(180deg)' : 'none',
           }}
         />
       </div>
 
-      {nextProject ? <NextProjectCard project={nextProject} from={backTo} /> : null}
+      {nextProject ? (
+        <NextProjectCard project={nextProject} from={backTo} tone={tone ?? nextProject.tagTone} />
+      ) : null}
 
-      <CaseStudyFloatControls tone={isDark ? 'dark' : 'orange'} />
+      <CaseStudyFloatControls tone={floatTone} />
     </div>
   )
 }
