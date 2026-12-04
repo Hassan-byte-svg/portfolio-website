@@ -2,9 +2,23 @@ import type { ReactNode } from 'react'
 import type { Project } from '../data/content'
 import { useTheme } from '../theme/ThemeProvider'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
-import { CaseStudyScreen } from './CaseStudyScreen'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
+import {
+  TfAngledScreen,
+  TfAppCyclerChip,
+  TfAppPickerAll,
+  TfAppPickerSearch,
+  TfAppSwitcherScreen,
+  TfCreateWorkspaceScreen,
+  TfDashboardScreen,
+  TfEmptyScreen,
+  TfHeroScreen,
+  TfLayoutsScreen,
+  TfPreviewCard,
+  TfWsSwitcherChip,
+  TfWsSwitcherScreen,
+} from './ThinkFlowScreens'
 
 /** Matches the 1200 px Figma frame; section backgrounds stay full-bleed. */
 const shell = 'mx-auto w-full max-w-[1200px] px-[clamp(1.25rem,3vw,3rem)]'
@@ -16,9 +30,6 @@ const softGray = '#8C8C96'
 const heroMint = '#D8E7E0'
 const cardBg = '#F9F9F9'
 const line = '#E5E7EB'
-
-/** Screen-cropped exports — no mockup matte / room / mint canvas around the UI. */
-const img = '/assets/images/projects/track-my-time/screens'
 
 const sectionGap = 'pt-[clamp(4.5rem,9vw,8rem)]'
 
@@ -312,18 +323,9 @@ export function ThinkFlowCaseStudy({
           filter: isDark ? 'invert(1) hue-rotate(180deg)' : 'none',
         }}
       >
-      {/* 2. Hero — the Mac mockup on mint, full-bleed */}
+      {/* 2. Hero — coded ThinkFlow dashboard on mint */}
       <header className="case-study-screen w-full overflow-hidden" style={{ background: heroMint }}>
-        <img
-          src={`${img}/hero.png`}
-          alt="ThinkFlow workspace dashboard shown on an iMac"
-          width={1200}
-          height={939}
-          decoding="async"
-          fetchPriority="high"
-          draggable={false}
-          className="mx-auto block h-auto w-full max-w-[1200px]"
-        />
+        <TfHeroScreen />
       </header>
 
       <main>
@@ -591,36 +593,14 @@ export function ThinkFlowCaseStudy({
             </div>
           </section>
 
-          {/* 9. Empty state mockup */}
+          {/* 9. Empty state — coded screen */}
           <section className={sectionGap}>
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/empty.png`}
-              alt="ThinkFlow empty state on a MacBook: Welcome to ThinkFlow, create your first workspace"
-              width={1068}
-              height={801}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfEmptyScreen />
           </section>
 
-          {/* 10. Angled mint mockup */}
+          {/* 10. Angled mint — coded dashboard */}
           <section className="pt-[clamp(2.5rem,6vw,5rem)]">
-            <CaseStudyScreen plate="#DFEEE7" radius={16}>
-              <img
-              src={`${img}/angled.png`}
-              alt="Angled close-up of the ThinkFlow workspace sidebar and application cards on a mint panel"
-              width={1068}
-              height={1574}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfAngledScreen />
           </section>
 
           {/* 11. Visual Identity */}
@@ -733,20 +713,9 @@ export function ThinkFlowCaseStudy({
             </div>
           </section>
 
-          {/* 14. Dashboard mockup */}
+          {/* 14. Dashboard — coded screen */}
           <section className={sectionGap}>
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/dashboard.png`}
-              alt="ThinkFlow Product Design workspace dashboard on a laptop"
-              width={1068}
-              height={665}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfDashboardScreen />
           </section>
 
           {/* 15. Design Breakdown */}
@@ -762,31 +731,11 @@ export function ThinkFlowCaseStudy({
 
           {/* 16. App Switcher */}
           <section className="pt-[clamp(3rem,7vw,6rem)]">
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/app-switcher.png`}
-              alt="ThinkFlow App Cycler overlay showing Safari, VS Code, Slack and Figma"
-              width={1068}
-              height={662}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfAppSwitcherScreen />
             <div className="mt-[clamp(3rem,7vw,6rem)] grid items-center gap-8 md:grid-cols-[53%_minmax(0,1fr)]">
-              <CaseStudyScreen plate="#ffffff" radius={16} className="max-w-[498px]">
-                <img
-                src={`${img}/chip-app-switcher.png`}
-                alt="App Cycler for the Product Design workspace"
-                width={498}
-                height={158}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full"
-              />
-                </CaseStudyScreen>
+              <div className="max-w-[498px]">
+                <TfAppCyclerChip />
+              </div>
               <div>
                 <CalloutTitle>App Switcher</CalloutTitle>
                 <CalloutText>
@@ -800,31 +749,11 @@ export function ThinkFlowCaseStudy({
 
           {/* 17. Workspace Switcher */}
           <section className="pt-[clamp(3rem,7vw,6rem)]">
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/ws-switcher.png`}
-              alt="ThinkFlow Workspace Switcher overlay listing Product Design, Frontend, Research and Marketing"
-              width={1068}
-              height={661}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfWsSwitcherScreen />
             <div className="mt-[clamp(3rem,7vw,6rem)] grid items-center gap-8 md:grid-cols-[54%_minmax(0,1fr)]">
-              <CaseStudyScreen plate="#ffffff" radius={16} className="max-w-[502px]">
-                <img
-                src={`${img}/chip-ws-switcher.png`}
-                alt="Workspace Switcher with four workspaces"
-                width={502}
-                height={175}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full"
-              />
-                </CaseStudyScreen>
+              <div className="max-w-[502px]">
+                <TfWsSwitcherChip />
+              </div>
               <div>
                 <CalloutTitle>Workspace Switcher</CalloutTitle>
                 <CalloutText>
@@ -886,48 +815,19 @@ export function ThinkFlowCaseStudy({
                   available applications from the workspace directory.
                 </p>
               </div>
-              <CaseStudyScreen plate="#ffffff" radius={16} className="ml-auto max-w-[665px]">
-                <img
-                src={`${img}/app-picker-search.png`}
-                alt="App Picker window showing the No App Found empty state"
-                width={665}
-                height={633}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full"
-              />
-                </CaseStudyScreen>
+              <div className="ml-auto w-full max-w-[665px]">
+                <TfAppPickerSearch />
+              </div>
             </div>
           </section>
 
           {/* 19. Create Workspace */}
           <section className="pt-[clamp(3rem,7vw,6rem)]">
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/create-ws.png`}
-              alt="ThinkFlow Create Workspace form with name, color, icon and template options"
-              width={1068}
-              height={662}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfCreateWorkspaceScreen />
             <div className="mt-[clamp(3rem,7vw,6rem)] grid items-center gap-8 md:grid-cols-[62%_minmax(0,1fr)]">
-              <CaseStudyScreen plate="#ffffff" radius={16} className="-ml-2 max-w-[628px]">
-                <img
-                src={`${img}/preview-card.png`}
-                alt="Workspace preview card: Development"
-                width={628}
-                height={325}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full"
-              />
-                </CaseStudyScreen>
+              <div className="-ml-2 max-w-[628px]">
+                <TfPreviewCard />
+              </div>
               <div>
                 <CalloutTitle>All Applications Selected</CalloutTitle>
                 <CalloutText>
@@ -968,35 +868,15 @@ export function ThinkFlowCaseStudy({
                   </CalloutText>
                 </div>
               </div>
-              <CaseStudyScreen plate="#ffffff" radius={16} className="ml-auto max-w-[665px]">
-                <img
-                src={`${img}/app-picker-all.png`}
-                alt="App Picker window with all applications listed and VS Code selected"
-                width={665}
-                height={626}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full"
-              />
-                </CaseStudyScreen>
+              <div className="ml-auto w-full max-w-[665px]">
+                <TfAppPickerAll />
+              </div>
             </div>
           </section>
 
           {/* 20. Layouts */}
           <section className="pt-[clamp(3rem,7vw,6rem)]">
-            <CaseStudyScreen plate="#ffffff" radius={16}>
-              <img
-              src={`${img}/layouts.png`}
-              alt="ThinkFlow Layout tab with Default-Macbook + 1 External and Work Focus - Single Display profiles"
-              width={1068}
-              height={669}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="block h-auto w-full"
-            />
-              </CaseStudyScreen>
+            <TfLayoutsScreen />
 
             <div className="relative mt-[clamp(3rem,7vw,6rem)] space-y-14 pb-[clamp(3rem,7vw,6rem)] md:min-h-[420px] md:space-y-0">
               <svg
