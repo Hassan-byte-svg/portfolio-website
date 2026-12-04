@@ -46,39 +46,42 @@ function DashedBox({
   )
 }
 
+const btnColors = [accent, accentMid, accentLight, '#C8C8C8'] as const
+const softBtnColors = ['#F8D2A8', '#FADDB8', '#FCE8D0', '#E5E5E5'] as const
+
 function SolidBtn({
   bg,
-  wide,
   icon,
+  label = 'Button Sample',
+  soft,
 }: {
   bg: string
-  wide?: boolean
   icon?: boolean
+  label?: string
+  soft?: boolean
 }) {
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-[12px] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm ${
-        wide ? 'min-w-[160px]' : 'min-w-[120px]'
-      }`}
-      style={{ background: bg }}
+      className="inline-flex min-w-[118px] items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-2 text-[12px] font-semibold shadow-sm"
+      style={{ background: bg, color: soft ? muted : '#fff' }}
     >
       {icon ? (
-        <span className="text-[16px] leading-none" aria-hidden="true">
+        <span className="text-[14px] leading-none" aria-hidden="true">
           +
         </span>
       ) : null}
-      Button Sample
+      {label}
     </button>
   )
 }
 
-function OutlineBtn({ bg, color }: { bg: string; color: string }) {
+function OutlineBtn({ color }: { color: string }) {
   return (
     <button
       type="button"
-      className="min-w-[120px] rounded-[12px] border px-4 py-2.5 text-[13px] font-semibold shadow-sm"
-      style={{ background: bg, borderColor: accent, color }}
+      className="min-w-[118px] rounded-[10px] border bg-white px-3.5 py-2 text-[12px] font-semibold"
+      style={{ borderColor: color, color }}
     >
       Button Sample
     </button>
@@ -89,7 +92,7 @@ function Fab({ bg }: { bg: string }) {
   return (
     <button
       type="button"
-      className="flex h-10 w-10 items-center justify-center rounded-full text-[20px] font-semibold text-white shadow-sm"
+      className="flex h-9 w-9 items-center justify-center rounded-full text-[18px] font-semibold text-white shadow-sm"
       style={{ background: bg }}
       aria-label="Add"
     >
@@ -127,43 +130,283 @@ function Avatar({
   )
 }
 
+function GridIcon({ color = 'currentColor' }: { color?: string }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.8" />
+      <rect x="13" y="3" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.8" />
+      <rect x="3" y="13" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.8" />
+      <rect x="13" y="13" width="8" height="8" rx="1.5" stroke={color} strokeWidth="1.8" />
+    </svg>
+  )
+}
+
+function UserIcon({ color = 'currentColor' }: { color?: string }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.5" stroke={color} strokeWidth="1.8" />
+      <path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function MonitorIcon({ color = 'currentColor' }: { color?: string }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="12" rx="2" stroke={color} strokeWidth="1.8" />
+      <path d="M8 20h8M12 17v3" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function Field({
+  label,
+  value,
+  border,
+  type = 'text',
+}: {
+  label: string
+  value?: string
+  border: string
+  type?: 'text' | 'password'
+}) {
+  return (
+    <label className="block w-full max-w-[200px] text-[11px]" style={{ color: muted }}>
+      {label}
+      <input
+        readOnly
+        type={type}
+        value={value ?? ''}
+        placeholder={value ? undefined : ' '}
+        className="mt-1 w-full rounded-[8px] border bg-white px-2.5 py-2 text-[12px] text-[#222]"
+        style={{ borderColor: border }}
+      />
+    </label>
+  )
+}
+
+function TableSample({ mutedRow }: { mutedRow?: boolean }) {
+  return (
+    <div
+      className="grid w-full max-w-[280px] grid-cols-4 gap-2 rounded-[8px] px-2.5 py-2 text-[11px]"
+      style={{ background: mutedRow ? '#F3F3F3' : '#fff', color: ink }}
+    >
+      <span>123456</span>
+      <span>Spoiler</span>
+      <span>23</span>
+      <span>14,000</span>
+    </div>
+  )
+}
+
+function MenuChip({
+  label,
+  icon,
+  state,
+}: {
+  label: string
+  icon: 'grid' | 'user' | 'monitor'
+  state: 'idle' | 'hover' | 'active'
+}) {
+  const styles =
+    state === 'active'
+      ? { background: accent, color: '#fff' }
+      : state === 'hover'
+        ? { background: '#EFEFEF', color: ink }
+        : { background: '#fff', color: muted }
+  const Icon = icon === 'grid' ? GridIcon : icon === 'user' ? UserIcon : MonitorIcon
+  return (
+    <div
+      className="inline-flex min-w-[120px] items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 text-[12px] font-medium"
+      style={styles}
+    >
+      <span>{label}</span>
+      <Icon color={state === 'active' ? '#fff' : muted} />
+    </div>
+  )
+}
+
 function ComponentsKit() {
   return (
-    <section className="mx-auto max-w-[1100px] px-5 py-12 sm:px-8">
+    <section className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8">
       <PillLabel>Components</PillLabel>
-      <CaseStudyScreen plate="#fafafa" radius={20} className="mt-8">
-        <div className="grid gap-6 rounded-[20px] bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
-          <DashedBox>
-            <p className="mb-3 text-[12px] font-medium text-[#888]">Solid buttons</p>
-            <div className="flex flex-wrap gap-2">
-              <SolidBtn bg={accent} />
-              <SolidBtn bg={accentMid} />
-              <SolidBtn bg={accentLight} icon />
-            </div>
-          </DashedBox>
-          <DashedBox>
-            <p className="mb-3 text-[12px] font-medium text-[#888]">Outline + FAB</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <OutlineBtn bg="#fff" color={accent} />
-              <Fab bg={accent} />
-              <Fab bg={accentDark} />
-            </div>
-          </DashedBox>
-          <DashedBox>
-            <p className="mb-3 text-[12px] font-medium text-[#888]">Avatars</p>
-            <div className="flex items-end gap-4">
-              <div className="flex flex-col items-center gap-2">
-                <Avatar size={28} label="SA" />
-                <Avatar size={40} label="SA" />
-                <Avatar size={56} label="SA" />
+      <CaseStudyScreen plate="#fafafa" radius={20} className="mt-8 overflow-visible">
+        <div className="space-y-5 rounded-[20px] bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+          {/* Row 1 — button families */}
+          <div className="grid gap-4 lg:grid-cols-5">
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                {btnColors.map((c) => (
+                  <SolidBtn key={c} bg={c} />
+                ))}
               </div>
-              <div className="flex flex-col items-center gap-2">
-                <Avatar size={28} label="AH" tone="cool" />
-                <Avatar size={40} label="AH" tone="cool" />
-                <Avatar size={56} label="AH" tone="cool" />
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                {btnColors.map((c) => (
+                  <OutlineBtn key={`o-${c}`} color={c} />
+                ))}
               </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                {btnColors.map((c) => (
+                  <SolidBtn key={`i-${c}`} bg={c} icon />
+                ))}
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-wrap items-center gap-3">
+                {btnColors.map((c) => (
+                  <Fab key={`f-${c}`} bg={c} />
+                ))}
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                {softBtnColors.map((c) => (
+                  <SolidBtn key={`s-${c}`} bg={c} soft />
+                ))}
+              </div>
+            </DashedBox>
+          </div>
+
+          {/* Row 2 — header, nav chips, avatars */}
+          <div className="grid gap-4 lg:grid-cols-[1.2fr_0.9fr_0.7fr]">
+            <DashedBox>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-[18px] font-semibold" style={{ color: ink }}>
+                  Dashboard
+                </p>
+                <button
+                  type="button"
+                  className="rounded-[8px] px-3 py-1.5 text-[12px] font-semibold text-white"
+                  style={{ background: accent }}
+                >
+                  + New Bill
+                </button>
+                <span className="text-[#999]" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9a6 6 0 0112 0c0 7 3 7 3 7H3s3 0 3-7" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    <path d="M10 19a2 2 0 004 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <span className="text-[#999]" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <Avatar size={34} label="SA" />
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                <MenuChip label="Dashboard" icon="grid" state="idle" />
+                <MenuChip label="Dashboard" icon="grid" state="hover" />
+                <MenuChip label="Dashboard" icon="grid" state="active" />
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex items-end justify-center gap-6">
+                <div className="flex flex-col items-center gap-2">
+                  <Avatar size={28} label="SA" />
+                  <Avatar size={40} label="SA" />
+                  <Avatar size={56} label="SA" />
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <Avatar size={28} label="AH" tone="cool" />
+                  <Avatar size={40} label="AH" tone="cool" />
+                  <Avatar size={56} label="AH" tone="cool" />
+                </div>
+              </div>
+            </DashedBox>
+          </div>
+
+          {/* Row 3 — inputs + table */}
+          <div className="grid gap-4 lg:grid-cols-3">
+            <DashedBox>
+              <div className="flex flex-col gap-3">
+                <Field label="Customer Name" border="#222" />
+                <Field label="Customer Name" border="#CFCFCF" />
+                <Field label="Customer Name" border={accent} />
+                <Field label="Customer Name" value="Ahmed Rux" border={accent} />
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-3">
+                <Field label="Username" border="#222" />
+                <Field label="Username" border="#CFCFCF" />
+                <Field label="Username" border={accent} />
+                <Field label="Username" value="Ahmed Rux" border={accent} />
+              </div>
+            </DashedBox>
+            <div className="grid gap-4">
+              <DashedBox>
+                <div className="flex flex-col gap-3">
+                  <Field label="Password/PIN" border="#222" type="password" />
+                  <Field label="Password/PIN" value="••••••••" border={accent} type="password" />
+                </div>
+              </DashedBox>
+              <DashedBox>
+                <div className="flex flex-col gap-2">
+                  <TableSample />
+                  <TableSample mutedRow />
+                </div>
+              </DashedBox>
             </div>
-          </DashedBox>
+          </div>
+
+          {/* Row 4 — menus + actions */}
+          <div className="grid gap-4 lg:grid-cols-4">
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                <MenuChip label="Profile" icon="user" state="idle" />
+                <MenuChip label="Profile" icon="user" state="hover" />
+                <MenuChip label="Profile" icon="user" state="active" />
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                <SolidBtn bg={accent} icon label="+ New Bill" />
+                <button
+                  type="button"
+                  className="inline-flex min-w-[118px] items-center justify-center gap-1.5 rounded-[10px] border bg-white px-3.5 py-2 text-[12px] font-semibold"
+                  style={{ borderColor: accent, color: accent }}
+                >
+                  + New Bill
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex min-w-[118px] items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-2 text-[12px] font-semibold text-white"
+                  style={{ background: accent }}
+                >
+                  ✈ Message
+                </button>
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                {[accent, accentMid, accentLight].map((c) => (
+                  <button
+                    key={`add-${c}`}
+                    type="button"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-2.5 text-[12px] font-semibold text-white"
+                    style={{ background: c }}
+                  >
+                    + Add Item
+                  </button>
+                ))}
+              </div>
+            </DashedBox>
+            <DashedBox>
+              <div className="flex flex-col gap-2">
+                <MenuChip label="Appearance" icon="monitor" state="idle" />
+                <MenuChip label="Appearance" icon="monitor" state="hover" />
+                <MenuChip label="Appearance" icon="monitor" state="active" />
+              </div>
+            </DashedBox>
+          </div>
         </div>
       </CaseStudyScreen>
     </section>
