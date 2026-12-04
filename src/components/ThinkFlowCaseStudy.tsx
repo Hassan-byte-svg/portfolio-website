@@ -4,15 +4,14 @@ import { useTheme } from '../theme/ThemeProvider'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
+import { ThinkFlowDesignStage } from './ThinkFlowDesignStage'
 import {
-  TfAngledScreen,
   TfAppCyclerChip,
   TfAppPickerAll,
   TfAppPickerSearch,
   TfAppSwitcherScreen,
   TfCreateWorkspaceScreen,
   TfDashboardScreen,
-  TfEmptyScreen,
   TfHeroScreen,
   TfLayoutsScreen,
   TfPreviewCard,
@@ -244,18 +243,6 @@ const projectDetails = [
   ['Category', 'Future of Work / Digital Workplace'],
   ['Industry', 'SaaS Product (Software as a Service)'],
   ['Designed By', 'Waleed Khan'],
-] as const
-
-const problemPoints = [
-  'Users frequently switch between multiple applications and projects.',
-  'Important information is scattered across different tools.',
-  'Constant context switching reduces focus and productivity.',
-] as const
-
-const solutionPoints = [
-  'Created dedicated workspaces for different projects.',
-  'Designed quick switching between workflows and tools.',
-  'Centralized access to tasks, resources, and applications.',
 ] as const
 
 const typeScale = [
@@ -528,90 +515,10 @@ export function ThinkFlowCaseStudy({
             </p>
           </section>
 
-          {/* 8. Problem and Solution */}
+          {/* 8–11. Problem / Solution → laptop → mint angled → Visual Identity
+              Absolute 1050×3200 stage scaled to width (from case-study.html) */}
           <section className={sectionGap}>
-            <TwoCol label={<>Problem and<br className="hidden md:block" /> Solution</>}>
-              <SectionHeading
-                gray="Solving Problem By"
-                dark="Design"
-                sub="ThinkFlow introduces dedicated workspaces and quick context switching to help users stay focused."
-              />
-            </TwoCol>
-            <div className="mt-[clamp(2.5rem,6vw,5rem)] grid gap-5 md:grid-cols-2 md:gap-x-[3%]">
-              <article className="rounded-[14px] p-6 sm:p-8" style={{ background: cardBg }}>
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-[24px] font-normal sm:text-[28px]" style={{ color: ink }}>
-                    Problem
-                  </h3>
-                  <span
-                    className="flex h-7 w-6 items-center justify-center rounded-[3px] text-[14px] font-semibold text-white"
-                    style={{ background: '#F5191C' }}
-                    aria-hidden="true"
-                  >
-                    ?
-                  </span>
-                </div>
-                <ul className="mt-8 space-y-1 text-[15px] leading-[1.9] sm:text-[17px]" style={{ color: muted }}>
-                  {problemPoints.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span aria-hidden="true">&middot;</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="rounded-[14px] p-6 sm:p-8 md:mt-[clamp(3rem,8vw,10.5rem)]" style={{ background: cardBg }}>
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-[24px] font-normal sm:text-[28px]" style={{ color: ink }}>
-                    Solution
-                  </h3>
-                  <span
-                    className="flex h-7 w-6 items-center justify-center rounded-[3px] text-white"
-                    style={{ background: accent }}
-                    aria-hidden="true"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
-                <ul className="mt-8 space-y-1 text-[15px] leading-[1.9] sm:text-[17px]" style={{ color: muted }}>
-                  {solutionPoints.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span aria-hidden="true">&middot;</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-          </section>
-
-          {/* 9. Empty state — coded screen */}
-          <section className={sectionGap}>
-            <TfEmptyScreen />
-          </section>
-
-          {/* 10. Angled mint — coded dashboard */}
-          <section className="pt-[clamp(2.5rem,6vw,5rem)]">
-            <TfAngledScreen />
-          </section>
-
-          {/* 11. Visual Identity */}
-          <section className={sectionGap}>
-            <TwoCol label="Visual Identity">
-              <SectionHeading
-                gray="Building a Cohesive Experience Through"
-                dark="Typography and Color"
-                sub="A carefully crafted typography system and purposeful color palette work together to establish visual hierarchy, enhance readability and strengthen brand identity."
-              />
-            </TwoCol>
+            <ThinkFlowDesignStage />
           </section>
 
           {/* 12. Typography */}
