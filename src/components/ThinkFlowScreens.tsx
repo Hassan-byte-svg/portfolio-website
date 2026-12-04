@@ -513,38 +513,37 @@ export function TfHeroScreen() {
   )
 }
 
-/** Close-up angled dashboard — Figma mint + perspective tilt. */
+/** Flat close-up dashboard (ss2) — sidebar + app cards, no mint tilt. */
 export function TfAngledScreen() {
+  // ss2 crop: Running VS, Missing Figma, App Level VS, Per Window VS (right edge clipped)
+  const closeUpCards = [appCards[0], appCards[1], appCards[3], appCards[2]]
   return (
     <div
-      className="case-study-screen overflow-hidden rounded-[16px] px-2 py-10 sm:px-6 sm:py-14"
-      style={{ background: heroMint }}
+      className="case-study-screen overflow-hidden rounded-[16px]"
+      style={{ background: '#F3F4F6' }}
     >
       <div
-        className="mx-auto w-[118%] max-w-none origin-center sm:w-[112%]"
-        style={{
-          transform: 'perspective(1400px) rotateY(-18deg) rotateX(6deg) rotateZ(-2deg)',
-          marginLeft: '-6%',
-        }}
+        className="origin-top-left scale-[1.14] sm:scale-[1.24]"
+        style={{ width: '90%', marginLeft: '-1.5%' }}
       >
         <div
-          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_24px_50px_rgba(15,23,43,0.14)]"
-          style={{ borderColor: '#D1D5DB' }}
+          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_10px_32px_rgba(15,23,43,0.08)]"
+          style={{ borderColor: '#E5E7EB' }}
         >
-          <div className="flex min-h-[400px] text-left">
+          <div className="flex min-h-[420px] text-left sm:min-h-[480px]">
             <Sidebar />
-            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-4 pt-3 sm:px-5">
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
+            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-5 pt-4 sm:px-5">
+              <h3 className="text-[22px] font-semibold tracking-[-0.02em] sm:text-[24px]" style={{ color: ink }}>
                 Product Design
               </h3>
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px]">
-                <span className="rounded-[8px] px-3 py-1.5 font-medium" style={{ background: soft, color: ink }}>
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[12px]">
+                <span className="rounded-[8px] px-3.5 py-1.5 font-medium" style={{ background: soft, color: ink }}>
                   Apps
                 </span>
-                <span className="px-2" style={{ color: muted }}>
+                <span className="rounded-[8px] px-3 py-1.5 font-medium" style={{ color: muted }}>
                   Layout
                 </span>
-                <span className="px-2" style={{ color: muted }}>
+                <span className="rounded-[8px] px-3 py-1.5 font-medium" style={{ color: muted }}>
                   Settings
                 </span>
               </div>
@@ -556,9 +555,9 @@ export function TfAngledScreen() {
                 <span className="px-1">Running</span>
                 <span className="px-1">Installed</span>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
-                {appCards.slice(0, 4).map((card, i) => (
-                  <AppCard key={`angled-${card.name}-${i}`} {...card} />
+              <div className="mt-4 grid grid-cols-2 gap-3.5 lg:grid-cols-3">
+                {closeUpCards.map((card, i) => (
+                  <AppCard key={`ss2-${card.name}-${i}`} {...card} />
                 ))}
               </div>
             </div>
