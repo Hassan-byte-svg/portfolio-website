@@ -97,13 +97,16 @@ function WsIcon({ kind, color }: { kind: string; color: string }) {
 
 function Sidebar({ createOnly = false, active = 'Product Design' }: { createOnly?: boolean; active?: string }) {
   return (
-    <aside className="flex w-[168px] shrink-0 flex-col border-r px-3 pb-3 pt-3 sm:w-[190px]" style={{ background: sideBg, borderColor: line }}>
+    <aside
+      className="flex w-[176px] shrink-0 flex-col border-r px-3.5 pb-4 pt-3.5 sm:w-[200px]"
+      style={{ background: '#FFFFFF', borderColor: line }}
+    >
       <TrafficLights />
-      <p className="mt-4 text-[13px] font-semibold" style={{ color: ink }}>
+      <p className="mt-5 text-[13px] font-semibold tracking-[-0.01em]" style={{ color: '#4B5563' }}>
         Workspace
       </p>
       {createOnly ? (
-        <button type="button" className="mt-3 text-left text-[12px]" style={{ color: muted }}>
+        <button type="button" className="mt-4 text-left text-[12px] font-medium" style={{ color: muted }}>
           Create Workspace +
         </button>
       ) : (
@@ -114,8 +117,11 @@ function Sidebar({ createOnly = false, active = 'Product Design' }: { createOnly
               return (
                 <li
                   key={ws.name}
-                  className={`flex items-center gap-2 rounded-[8px] px-2 py-1.5 text-[11px] ${isActive ? 'bg-white shadow-sm' : ''}`}
-                  style={{ color: isActive ? ink : muted }}
+                  className="flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-[12px]"
+                  style={{
+                    background: isActive ? soft : 'transparent',
+                    color: isActive ? ink : muted,
+                  }}
                 >
                   <Dot color={ws.color} />
                   <WsIcon kind={ws.icon} color={ws.color} />
@@ -124,7 +130,7 @@ function Sidebar({ createOnly = false, active = 'Product Design' }: { createOnly
               )
             })}
           </ul>
-          <button type="button" className="mt-auto pt-6 text-left text-[11px]" style={{ color: muted }}>
+          <button type="button" className="mt-auto pt-8 text-left text-[12px] font-medium" style={{ color: muted }}>
             Create Workspace +
           </button>
         </>
@@ -210,30 +216,39 @@ const appCards = [
 function AppCard(card: (typeof appCards)[number]) {
   const statusColor = card.tone === 'green' ? '#2F8F5B' : card.tone === 'red' ? '#D64545' : muted
   return (
-    <article className="rounded-[12px] border bg-white p-3 shadow-sm" style={{ borderColor: line }}>
+    <article
+      className="rounded-[14px] border bg-white p-4 shadow-[0_4px_14px_rgba(15,23,43,0.04)]"
+      style={{ borderColor: '#EEF0F3' }}
+    >
       <div className="flex items-start justify-between gap-2">
-        {card.icon === 'vscode' ? <VsCodeGlyph /> : <FigmaGlyph />}
+        <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: '#F5F6F8' }}>
+          {card.icon === 'vscode' ? <VsCodeGlyph size={26} /> : <FigmaGlyph size={26} />}
+        </span>
         <StatusPill label={card.badge} tone={card.badgeTone} />
       </div>
-      <p className="mt-3 text-[12px] font-semibold" style={{ color: ink }}>
+      <p className="mt-3.5 text-[13px] font-semibold tracking-[-0.01em]" style={{ color: ink }}>
         {card.name}
       </p>
-      <p className="mt-0.5 flex items-center gap-1.5 text-[10px]" style={{ color: muted }}>
-        {card.cat}
-        <Dot color={statusColor} />
-        <span style={{ color: statusColor }}>{card.status}</span>
+      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]" style={{ color: muted }}>
+        <span>{card.cat}</span>
+        <span aria-hidden="true">•</span>
+        <span className="inline-flex items-center gap-1.5" style={{ color: statusColor }}>
+          <Dot color={statusColor} />
+          {card.status}
+        </span>
       </p>
-      <div className="mt-3 flex flex-wrap gap-1">
-        {['Project tag', 'Project tag', 'Project tag'].map((t, i) => (
+      <div className="mt-3.5 flex flex-wrap gap-1.5">
+        {[
+          { border: '#BFDBFE', color: '#2563EB' },
+          { border: '#BBF7D0', color: '#16A34A' },
+          { border: '#FED7AA', color: '#EA580C' },
+        ].map((tag, i) => (
           <span
-            key={`${t}-${i}`}
-            className="rounded-full border px-1.5 py-0.5 text-[8px]"
-            style={{
-              borderColor: i === 0 ? '#93C5FD' : i === 1 ? '#86EFAC' : '#FDBA74',
-              color: i === 0 ? '#2563EB' : i === 1 ? '#16A34A' : '#EA580C',
-            }}
+            key={i}
+            className="rounded-full border px-2 py-0.5 text-[9px] font-medium"
+            style={{ borderColor: tag.border, color: tag.color }}
           >
-            {t}
+            Project tag
           </span>
         ))}
       </div>
@@ -241,46 +256,72 @@ function AppCard(card: (typeof appCards)[number]) {
   )
 }
 
-function DashboardBody() {
+function DashboardBody({ compactFilters = false }: { compactFilters?: boolean }) {
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 className="text-[22px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
+        <h3 className="text-[24px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
           Product Design
         </h3>
-        <div className="flex flex-wrap items-center gap-2 text-[11px]" style={{ color: muted }}>
-          <span>Edit</span>
-          <span>Import</span>
-          <span>Export</span>
-          <span className="rounded-full px-3 py-1.5 font-medium text-white" style={{ background: green }}>
+        <div className="flex flex-wrap items-center gap-3 text-[12px]" style={{ color: muted }}>
+          <span className="inline-flex items-center gap-1.5">✎ Edit</span>
+          <span className="inline-flex items-center gap-1.5">↓ Import</span>
+          <span className="inline-flex items-center gap-1.5">↑ Export</span>
+          <span className="rounded-[8px] px-3.5 py-2 text-[12px] font-medium text-white" style={{ background: green }}>
             Add Application +
+          </span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border text-[12px]" style={{ borderColor: line }}>
+            ···
           </span>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        {['Apps', 'Layout', 'Settings'].map((tab, i) => (
-          <span
-            key={tab}
-            className="rounded-[8px] px-3 py-1 text-[11px] font-medium"
-            style={{ background: i === 0 ? soft : 'transparent', color: ink }}
-          >
-            {tab}
-          </span>
-        ))}
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {['Apps', 'Layout', 'Settings'].map((tab, i) => (
+            <span
+              key={tab}
+              className="rounded-[8px] px-3.5 py-1.5 text-[12px] font-medium"
+              style={{ background: i === 0 ? soft : 'transparent', color: ink }}
+            >
+              {tab}
+            </span>
+          ))}
+        </div>
+        {!compactFilters ? (
+          <div className="flex items-center gap-2 text-[#9CA3AF]" aria-hidden="true">
+            <span className="grid grid-cols-2 gap-0.5">
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-current" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-current" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-current" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-current" />
+            </span>
+            <span className="flex flex-col gap-0.5">
+              <span className="h-0.5 w-3 rounded bg-current" />
+              <span className="h-0.5 w-3 rounded bg-current" />
+              <span className="h-0.5 w-3 rounded bg-current" />
+            </span>
+          </div>
+        ) : null}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px]" style={{ color: muted }}>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: muted }}>
         <span>Filters:</span>
         {['Members', 'Running', 'Installed'].map((f, i) => (
           <span
             key={f}
-            className="rounded-full px-2.5 py-1"
-            style={{ background: i === 0 ? soft : 'transparent', color: ink }}
+            className="rounded-full px-2.5 py-1 font-medium"
+            style={{
+              background: i === 0 ? soft : 'transparent',
+              color: i === 0 ? '#2F6FED' : muted,
+            }}
           >
             {f}
           </span>
         ))}
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+      <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {appCards.map((card, i) => (
           <AppCard key={`${card.name}-${i}`} {...card} />
         ))}
@@ -292,29 +333,36 @@ function DashboardBody() {
 export function TfEmptyScreen() {
   return (
     <MacWindow createOnlySidebar>
-      <div className="flex h-full min-h-[360px] flex-col items-center justify-center px-4 text-center">
-        <div
-          className="flex h-16 w-16 items-center justify-center rounded-full"
-          style={{ background: 'linear-gradient(160deg,#9FE0D0 0%,#4FA8C8 100%)' }}
-          aria-hidden="true"
-        >
-          <div className="h-9 w-9 rounded-full border-[5px] border-white/80" />
+      <div className="flex h-full min-h-[400px] flex-col items-center justify-center px-6 text-center">
+        <div className="relative h-[72px] w-[72px]" aria-hidden="true">
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background:
+                'conic-gradient(from 200deg, #5BB8C9, #8ED9C8, #6EC4B0, #4FA8C8, #5BB8C9)',
+              mask: 'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
+              WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))',
+            }}
+          />
         </div>
-        <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
+        <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
           Welcome to ThinkFlow
         </h3>
-        <p className="mt-2 max-w-[300px] text-[13px] leading-snug" style={{ color: muted }}>
+        <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45]" style={{ color: muted }}>
           Create your first workspace to group apps and restore layouts
         </p>
         <button
           type="button"
-          className="mt-6 rounded-full px-5 py-2.5 text-[13px] font-medium text-white"
+          className="mt-7 rounded-[10px] px-5 py-2.5 text-[14px] font-medium text-white"
           style={{ background: green }}
         >
           Create Workspace +
         </button>
-        <button type="button" className="mt-3 text-[12px]" style={{ color: muted }}>
+        <button type="button" className="mt-4 inline-flex items-center gap-1.5 text-[13px]" style={{ color: muted }}>
           Import Configuration
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12M8 11l4 4 4-4M4 19h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
     </MacWindow>
@@ -331,17 +379,42 @@ export function TfDashboardScreen({ className = '' }: { className?: string }) {
 
 export function TfHeroScreen() {
   return (
-    <div className="case-study-screen mx-auto w-full max-w-[1100px] px-4 py-10 sm:px-8 sm:py-14" style={{ background: 'transparent' }}>
-      <TfDashboardScreen />
+    <div className="case-study-screen w-full" style={{ background: 'transparent' }}>
+      <div className="mx-auto w-full max-w-[1080px] px-4 py-12 sm:px-10 sm:py-16">
+        <TfDashboardScreen className="shadow-[0_24px_60px_rgba(15,23,43,0.12)]" />
+      </div>
     </div>
   )
 }
 
+/** Close-up of sidebar + app cards (screenshot 2). */
 export function TfAngledScreen() {
   return (
-    <div className="case-study-screen overflow-hidden rounded-[16px] p-6 sm:p-10" style={{ background: '#DFEEE7' }}>
-      <div className="origin-center scale-[1.02] sm:rotate-[-2deg]">
-        <TfDashboardScreen />
+    <div className="case-study-screen overflow-hidden rounded-[16px]" style={{ background: '#F3F4F6' }}>
+      <div className="origin-top-left scale-[1.15] sm:scale-[1.25]" style={{ width: '90%', marginLeft: '-2%' }}>
+        <div
+          className="overflow-hidden rounded-[14px] border bg-white shadow-[0_8px_28px_rgba(15,23,43,0.08)]"
+          style={{ borderColor: '#D1D5DB' }}
+        >
+          <div className="flex min-h-[380px] text-left">
+            <Sidebar />
+            <div className="min-w-0 flex-1 overflow-hidden bg-white px-4 pb-4 pt-3">
+              <div className="mb-3 flex items-center gap-2 text-[12px]">
+                <span className="rounded-[8px] px-3 py-1.5 font-medium" style={{ background: soft, color: ink }}>
+                  Apps
+                </span>
+                <span style={{ color: muted }}>Members</span>
+                <span style={{ color: muted }}>Running</span>
+                <span style={{ color: muted }}>Installed</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                {appCards.slice(0, 4).map((card, i) => (
+                  <AppCard key={`angled-${card.name}-${i}`} {...card} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
