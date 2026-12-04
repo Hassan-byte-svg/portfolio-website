@@ -170,26 +170,27 @@ function ComponentsKit() {
   )
 }
 
-function BaberLogo() {
+const BABER_LOGO = '/assets/images/projects/pde-auto-group/baber-autos-logo.png'
+
+/** Official BABER AUTOS mark from the brand asset (car + speed-B wordmark). */
+function BaberLogo({
+  className = 'mb-3 px-1',
+  height = 40,
+}: {
+  className?: string
+  height?: number
+}) {
   return (
-    <div className="mb-3 px-1 text-center">
-      <svg
-        viewBox="0 0 64 28"
-        className="mx-auto h-7 w-auto"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M8 18c2-6 8-10 16-10s14 4 16 10M12 18h24M20 10l-2-4M36 10l2-4"
-          stroke={accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <p className="mt-0.5 text-[9px] font-bold tracking-[0.06em]" style={{ color: accent }}>
-        BABER AUTOS
-      </p>
+    <div className={`flex justify-center ${className}`}>
+      <img
+        src={BABER_LOGO}
+        alt="BABER AUTOS"
+        height={height}
+        width={Math.round(height * 2.35)}
+        draggable={false}
+        className="h-auto w-auto object-contain"
+        style={{ height, maxWidth: '100%' }}
+      />
     </div>
   )
 }
@@ -564,9 +565,7 @@ function BillsScreen() {
             </div>
           </div>
           <div className="mt-2 rounded-[10px] border p-2" style={{ borderColor: line }}>
-            <p className="text-center text-[9px] font-bold" style={{ color: accent }}>
-              BABER AUTOS
-            </p>
+            <BaberLogo height={28} className="mb-1" />
             <p className="mt-1 text-[8px] text-[#888]">Bill No: 94657382</p>
             <div className="mt-2 space-y-1 text-[8px]">
               <div className="flex justify-between">
@@ -1165,9 +1164,7 @@ function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
         {step === 3 ? (
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div className="rounded-[12px] border p-3 text-[9px]" style={{ borderColor: line }}>
-              <p className="text-center text-[10px] font-bold" style={{ color: accent }}>
-                BABER AUTOS
-              </p>
+              <BaberLogo height={28} className="mb-1" />
               <p className="mt-2 text-[#888]">Bill No 9465/382</p>
               <p className="mt-2 font-medium">Item Details</p>
               <div className="mt-1 grid grid-cols-3 gap-1">
