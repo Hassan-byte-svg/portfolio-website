@@ -226,7 +226,7 @@ function MenuChip({
   )
 }
 
-function ComponentsKit() {
+export function ComponentsKit() {
   return (
     <section className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8">
       <PillLabel>Components</PillLabel>
@@ -653,6 +653,71 @@ function FeatureBlock({
         </p>
       </div>
       <TabletShell>{screen}</TabletShell>
+    </div>
+  )
+}
+
+function LoginScreen() {
+  return (
+    <div className="flex min-h-[380px] text-left sm:min-h-[420px]">
+      <div
+        className="flex w-[42%] shrink-0 flex-col items-center justify-center gap-4 px-3 py-6 sm:px-5"
+        style={{ background: accentSoft }}
+      >
+        <svg viewBox="0 0 200 140" className="h-auto w-full max-w-[180px]" aria-hidden="true">
+          <rect x="28" y="48" width="88" height="58" rx="6" fill="#fff" stroke="#1a1a1a" strokeWidth="2" />
+          <rect x="38" y="58" width="48" height="30" rx="3" fill="#F49A4E" opacity="0.85" />
+          <circle cx="58" cy="38" r="14" fill="#1a1a1a" />
+          <path d="M44 72h28v28H44z" fill="#2F80ED" />
+          <circle cx="148" cy="52" r="16" fill="#1a1a1a" />
+          <path d="M128 70h40v46h-40z" fill="#F5A623" />
+          <path d="M136 70v-10h24v10" fill="#27AE60" />
+          <rect x="10" y="110" width="180" height="8" rx="2" fill="#E8E8E8" />
+        </svg>
+        <p className="max-w-[160px] text-center text-[11px] font-semibold leading-snug sm:text-[12px]" style={{ color: ink }}>
+          Effortlessly manage inventory, sales and track customers.
+        </p>
+        <div className="flex gap-1.5" aria-hidden="true">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D0D0D0]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D0D0D0]" />
+        </div>
+      </div>
+      <div className="relative flex min-w-0 flex-1 flex-col items-center justify-center bg-white px-4 py-6 sm:px-8">
+        <span
+          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[6px] border text-[11px] font-semibold text-[#888]"
+          style={{ borderColor: line }}
+          aria-hidden="true"
+        >
+          A
+        </span>
+        <BaberLogo height={56} className="mb-5" />
+        <p className="text-[10px] font-semibold tracking-[0.12em] text-[#777]">LOGIN TO CONTINUE</p>
+        <div className="mt-5 w-full max-w-[220px] space-y-3">
+          <div
+            className="rounded-[8px] border px-3 py-2.5 text-[12px] text-[#999]"
+            style={{ borderColor: ink }}
+          >
+            Username
+          </div>
+          <div
+            className="rounded-[8px] border px-3 py-2.5 text-[12px] text-[#999]"
+            style={{ borderColor: ink }}
+          >
+            Password/Pin
+          </div>
+          <button
+            type="button"
+            className="w-full rounded-[8px] py-2.5 text-[13px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            Login
+          </button>
+          <p className="text-center text-[10px] font-medium" style={{ color: '#2F80ED' }}>
+            Need Help? Contact Administrator
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -1642,12 +1707,31 @@ export function PosHifiDesign() {
           className="mx-auto mt-4 max-w-[640px] text-[15px] font-light leading-[1.7]"
           style={{ color: muted }}
         >
-          Based on research findings, the product targets computer and tablet. Screens below are
-          built as real UI — clear type you can select, not flattened exports.
+          Based on our research findings, the app will be available on computer and tablet. For the
+          sake of this project, I designed screens for the tablet versions.
         </p>
       </div>
 
-      <ComponentsKit />
+      <FeatureBlock
+        title="Log In"
+        body="User will add their name and password provided by the company for easy access."
+        screen={<LoginScreen />}
+      />
+
+      <div className="mx-auto max-w-[720px] px-5 pb-2 pt-6 text-center sm:px-8">
+        <h3 className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
+          POS{' '}
+          <span
+            className="rounded-full px-4 py-1 font-normal"
+            style={{ background: accentSoft, color: accent }}
+          >
+            Dashboard
+          </span>
+        </h3>
+        <p className="mx-auto mt-3 max-w-[480px] text-[14px] font-light" style={{ color: muted }}>
+          Get quick insights on sales, income, stock management and more
+        </p>
+      </div>
 
       <FeatureBlock
         title="Dashboard"

@@ -4,9 +4,12 @@ import { useTheme } from '../theme/ThemeProvider'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
-import { DashboardScreen, PosHifiDesign } from './PosHifiDesign'
+import { ComponentsKit, PosHifiDesign } from './PosHifiDesign'
+import { PosEmpathyMaps } from './PosEmpathyMaps'
 import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
+
+const PERSONA_IMG = '/assets/images/projects/pde-auto-group/figma'
 
 const accent = '#F5A623'
 const peach = '#FFF3E0'
@@ -579,7 +582,7 @@ const findings = [
 const personas = [
   {
     name: 'Sara Ahmed',
-    initials: 'SA',
+    avatar: `${PERSONA_IMG}/persona-sara.png`,
     quote:
       'I strive for excellence in every repair, but sourcing specific parts promptly is crucial; delays in availability hinder my efficiency.',
     meta: [
@@ -589,7 +592,7 @@ const personas = [
       ['Occupation', 'Service Technician'],
       ['Location', 'Dubai'],
     ],
-    traits: ['Calm', 'Steady', 'Creative'],
+    traits: ['Calm', 'Thinker', 'Creative'],
     background:
       'Sara Ahmed is a seasoned service technician based in Dubai, with over 8 years of experience in the automotive industry. Her passion for her work drives her to deliver exceptional service to her clients, ensuring their vehicles are meticulously maintained and repaired.',
     panels: [
@@ -613,11 +616,11 @@ const personas = [
   },
   {
     name: 'Ahmed Car Enthusiast',
-    initials: 'AH',
+    avatar: `${PERSONA_IMG}/persona-ahmed.png`,
     quote:
       "I'm dedicated to maintaining peak performance for my sports car, but finding a reliable service that fits my busy schedule is a constant challenge.",
     meta: [
-      ['Age', '32'],
+      ['Age', '40'],
       ['Education', 'BA Business'],
       ['Status', 'Married'],
       ['Occupation', 'Busy Professional'],
@@ -718,8 +721,13 @@ export function PosCaseStudy({
         <h1 className="text-[42px] font-light tracking-[-0.03em] sm:text-[56px]">
           UX UI{' '}
           <span
-            className="rounded-full px-5 py-1 font-normal"
-            style={{ background: peach, color: accent }}
+            className="font-semibold"
+            style={{
+              backgroundImage: 'linear-gradient(90deg, #F5A623 0%, #FFD56A 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
           >
             Project
           </span>
@@ -871,20 +879,14 @@ export function PosCaseStudy({
           Based on the interviews conducted with auto spare part shop owners and employees, several
           key findings and outcomes emerged:
         </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-10 max-w-[720px] space-y-6">
           {findings.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-[20px] border border-[#f0e0c8] px-5 py-5"
-              style={{ background: soft }}
-            >
-              <h3 className="text-[17px] font-medium" style={{ color: accent }}>
-                {item.title}
-              </h3>
-              <p className="mt-3 text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-                {item.body}
-              </p>
-            </article>
+            <p key={item.title} className="text-[15px] font-light leading-[1.75]" style={{ color: muted }}>
+              <span className="font-semibold" style={{ color: accent }}>
+                {item.title}:{' '}
+              </span>
+              {item.body}
+            </p>
           ))}
         </div>
       </section>
@@ -911,13 +913,14 @@ export function PosCaseStudy({
               className="grid gap-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-6"
             >
               <article className="rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
-                <div
-                  className="mx-auto flex h-[120px] w-[120px] items-center justify-center rounded-full text-[32px] font-medium text-white shadow-sm"
-                  style={{ background: accent }}
-                  aria-hidden="true"
-                >
-                  {persona.initials}
-                </div>
+                <img
+                  src={persona.avatar}
+                  alt=""
+                  width={120}
+                  height={120}
+                  className="mx-auto h-[120px] w-[120px] rounded-full object-cover shadow-sm"
+                  style={{ boxShadow: `0 0 0 4px ${accent}` }}
+                />
                 <h3 className="mt-5 text-center text-[22px] font-semibold" style={{ color: accent }}>
                   {persona.name}
                 </h3>
@@ -980,6 +983,8 @@ export function PosCaseStudy({
           ))}
         </div>
       </section>
+
+      <PosEmpathyMaps />
 
       <UserJourneyMap />
 
@@ -1087,6 +1092,11 @@ export function PosCaseStudy({
         </div>
       </section>
 
+      {/* Components before low-fi — Figma order */}
+      <div className="border-t border-[#eee] bg-[#fafafa]">
+        <ComponentsKit />
+      </div>
+
       {/* Low-fidelity wireframes — grayscale overlapping screens */}
       <PosLofiWireframes />
 
@@ -1095,53 +1105,8 @@ export function PosCaseStudy({
         <PosHifiDesign />
       </div>
 
-      {/* Testing */}
-      <section
-        id="testing"
-        className="mx-auto max-w-[920px] scroll-mt-[80px] px-5 py-14 sm:px-8"
-      >
-        <AccentHeading>Testing</AccentHeading>
-        <h3 className="mt-8 text-center text-[22px] font-medium" style={{ color: accent }}>
-          User Testing
-        </h3>
-        <p
-          className="mx-auto mt-4 max-w-[720px] text-center text-[15px] font-light leading-[1.75]"
-          style={{ color: muted }}
-        >
-          We conducted real-world testing with employees in an auto spare parts store. During usage,
-          we observed visibility issues due to glare from large windows, making it difficult to read
-          the screen in bright conditions.
-        </p>
-        <div
-          className="mx-auto mt-8 max-w-[720px] rounded-[20px] border border-[#f0e0c8] px-5 py-6"
-          style={{ background: soft }}
-        >
-          <p className="text-[16px] font-medium" style={{ color: accent }}>
-            After Testing (New Prototype):
-          </p>
-          <p className="mt-3 text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-            Based on feedback, we introduced a dark mode option to reduce glare and improve screen
-            visibility. Employees found the new mode significantly easier to use, especially in
-            high-light environments.
-          </p>
-          <p className="mt-5 text-[15px] font-medium" style={{ color: ink }}>
-            Key Learnings:
-          </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-            <li>Environmental factors greatly impact UI usability.</li>
-            <li>Dark mode enhances visibility in bright spaces.</li>
-            <li>Flexibility in UI settings improves user comfort and efficiency.</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Point of Sale — coded dashboard screen only (no mockup matte / floating icons) */}
-      <section className="mx-auto max-w-[920px] px-5 pb-0 pt-14 sm:px-8">
-        <AccentHeading>Point of Sale</AccentHeading>
-        <div className="mx-auto mt-8 max-w-[min(100%,720px)]">
-          <DashboardScreen />
-        </div>
-      </section>
+      {/* Testing jump target — Appearance / dark mode lives in Hi-Fi */}
+      <div id="testing" className="scroll-mt-[80px]" aria-hidden="true" />
       </div>
 
       {/* Figma end plate — Thank You */}

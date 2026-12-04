@@ -7,6 +7,7 @@ import {
   ControlChatScreen,
   StoryPhonesPair,
 } from './AiReplyPhones'
+import { AiReplyPipeline } from './AiReplyPipeline'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
@@ -826,14 +827,7 @@ export function AiReplyCaseStudy({
         <Heading className="mt-8 max-w-[460px]">
           One pipeline, from a message landing to a reply going out.
         </Heading>
-        <img
-          src={`${IMG}/pipeline-diagram.png`}
-          alt="Pipeline: Message Received, Preference Check, Context Analysis, Relationship Analysis, Response Drafted, Preview Shown, Decision Timer, User Chooses, Message Delivered"
-          width={870}
-          height={530}
-          loading="lazy"
-          className="mx-auto mt-14 h-auto w-full max-w-[870px]"
-        />
+        <AiReplyPipeline />
       </section>
 
       {/* 12. The control window */}
