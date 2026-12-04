@@ -1,6 +1,6 @@
 /**
  * Native HTML phone screens for the AI Reply case study.
- * Screen UI only — no PNG device chrome or export backgrounds.
+ * Android device chrome matches the Figma mockups (bezel + side buttons).
  */
 
 import type { ReactNode } from 'react'
@@ -13,6 +13,8 @@ const cardBg = '#222328'
 const line = 'rgba(255,255,255,0.55)'
 const muted = 'rgba(255,255,255,0.55)'
 const dim = 'rgba(255,255,255,0.38)'
+const chassis = '#2C2C30'
+const chassisEdge = '#3A3A40'
 
 const contacts = [
   { name: 'Waleed khan', phone: '03329236705', color: '#E08A3C' },
@@ -77,8 +79,22 @@ function ChevronDown() {
   )
 }
 
-/** Outer clip — screen only, no device bezel / export matte. */
-function PhoneScreen({
+function PhoneIconSvg() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.56 3.5a1 1 0 0 1-.25 1l-2.2 2.3Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+/**
+ * Android phone chrome matching Figma AI Reply mockups —
+ * dark chassis, thin bezel, volume + power side buttons.
+ */
+function PhoneDevice({
   children,
   className = '',
   height = 560,
@@ -88,12 +104,59 @@ function PhoneScreen({
   height?: number
 }) {
   return (
-    <div
-      className={`case-study-screen mx-auto w-full max-w-[280px] overflow-hidden rounded-[36px] ${className}`}
-      style={{ background: screenBg }}
-    >
-      <div className="flex flex-col overflow-hidden" style={{ height, background: screenBg }}>
-        {children}
+    <div className={`case-study-screen relative mx-auto w-full max-w-[300px] ${className}`}>
+      {/* Mute / volume (left) */}
+      <span
+        className="absolute -left-[3px] top-[15%] z-10 h-[14px] w-[3px] rounded-l-[2px]"
+        style={{ background: chassisEdge }}
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -left-[3px] top-[22%] z-10 h-[34px] w-[3px] rounded-l-[2px]"
+        style={{ background: chassisEdge }}
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -left-[3px] top-[32%] z-10 h-[34px] w-[3px] rounded-l-[2px]"
+        style={{ background: chassisEdge }}
+        aria-hidden="true"
+      />
+      {/* Power (right) */}
+      <span
+        className="absolute -right-[3px] top-[26%] z-10 h-[54px] w-[3px] rounded-r-[2px]"
+        style={{ background: chassisEdge }}
+        aria-hidden="true"
+      />
+
+      <div
+        className="relative overflow-hidden rounded-[42px] p-[11px]"
+        style={{
+          background: `linear-gradient(165deg, #4a4a50 0%, ${chassis} 28%, #1a1a1e 72%, #121214 100%)`,
+          boxShadow:
+            '0 28px 56px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.12)',
+        }}
+      >
+        {/* Earpiece / camera strip */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-[18px] z-20 flex -translate-x-1/2 items-center gap-2"
+          aria-hidden="true"
+        >
+          <span className="h-[5px] w-[42px] rounded-full bg-black/70" />
+          <span className="h-[6px] w-[6px] rounded-full bg-[#1a2230] ring-1 ring-black/40" />
+        </div>
+
+        <div
+          className="relative flex flex-col overflow-hidden rounded-[32px]"
+          style={{ height, background: screenBg }}
+        >
+          {children}
+        </div>
+
+        {/* Home indicator */}
+        <div
+          className="pointer-events-none absolute bottom-[18px] left-1/2 z-20 h-[3px] w-[34%] -translate-x-1/2 rounded-full bg-white/25"
+          aria-hidden="true"
+        />
       </div>
     </div>
   )
@@ -101,8 +164,8 @@ function PhoneScreen({
 
 export function AutoReplyContactsScreen({ allOn }: { allOn: boolean }) {
   return (
-    <PhoneScreen>
-      <div className="flex items-start gap-2 px-3.5 pb-2 pt-4" style={{ background: barBg }}>
+    <PhoneDevice>
+      <div className="flex items-start gap-2 px-3.5 pb-2 pt-5" style={{ background: barBg }}>
         <span className="pt-0.5 text-[16px] leading-none text-white" aria-hidden="true">
           ←
         </span>
@@ -157,7 +220,12 @@ export function AutoReplyContactsScreen({ allOn }: { allOn: boolean }) {
         </div>
       </div>
 
-      <ul className="flex-1 space-y-0 overflow-hidden px-1.5 pb-3">
+      <div className="flex items-center justify-between px-4 pb-1 pt-1 text-[10px]" style={{ color: dim }}>
+        <span>Contacts</span>
+        <span className="pr-[52px]">Reply Delay</span>
+      </div>
+
+      <ul className="flex-1 space-y-0 overflow-hidden px-1.5 pb-5">
         {contacts.map((c) => (
           <li key={c.name} className="flex items-center gap-2 px-2 py-2.5">
             <span
@@ -178,14 +246,14 @@ export function AutoReplyContactsScreen({ allOn }: { allOn: boolean }) {
           </li>
         ))}
       </ul>
-    </PhoneScreen>
+    </PhoneDevice>
   )
 }
 
 export function AiReplySettingsScreen({ compact = false }: { compact?: boolean }) {
   return (
-    <PhoneScreen height={compact ? 520 : 560}>
-      <div className="flex items-start gap-2 px-3.5 pb-3 pt-4" style={{ background: barBg }}>
+    <PhoneDevice height={compact ? 520 : 560}>
+      <div className="flex items-start gap-2 px-3.5 pb-3 pt-5" style={{ background: barBg }}>
         <span className="pt-0.5 text-[16px] leading-none text-white" aria-hidden="true">
           ←
         </span>
@@ -203,7 +271,7 @@ export function AiReplySettingsScreen({ compact = false }: { compact?: boolean }
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 overflow-hidden px-3 pb-4 pt-3">
+      <div className="flex flex-1 flex-col gap-3 overflow-hidden px-3 pb-6 pt-3">
         <div className="rounded-[14px] px-3 py-3" style={{ background: cardBg }}>
           <p className="text-center text-[13px] font-semibold text-white">AI Configuration</p>
           <p className="mt-1 text-center text-[9px] leading-snug" style={{ color: muted }}>
@@ -289,27 +357,14 @@ export function AiReplySettingsScreen({ compact = false }: { compact?: boolean }
           </span>
         </div>
       </div>
-    </PhoneScreen>
+    </PhoneDevice>
   )
 }
 
-export function StoryPhonesPair() {
+export function ControlChatScreen({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="mx-auto flex w-full max-w-[560px] items-end justify-center gap-3 sm:gap-5">
-      <div className="w-[46%] max-w-[250px]">
-        <AiReplySettingsScreen compact />
-      </div>
-      <div className="w-[46%] max-w-[250px]">
-        <ControlChatScreen />
-      </div>
-    </div>
-  )
-}
-
-function ControlChatScreen() {
-  return (
-    <PhoneScreen height={520}>
-      <div className="flex items-center gap-2 px-3 pb-2.5 pt-4" style={{ background: '#222328' }}>
+    <PhoneDevice height={compact ? 520 : 560}>
+      <div className="flex items-center gap-2 px-3 pb-2.5 pt-5" style={{ background: '#222328' }}>
         <span className="text-[13px] text-white" aria-hidden="true">
           ←
         </span>
@@ -328,6 +383,9 @@ function ControlChatScreen() {
         <span className="flex flex-col items-center gap-0.5">
           <Toggle on />
           <span className="text-[7px] text-white/80">AI Bot</span>
+        </span>
+        <span className="text-white" aria-hidden="true">
+          <PhoneIconSvg />
         </span>
       </div>
 
@@ -368,7 +426,7 @@ function ControlChatScreen() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 px-2.5 pb-3 pt-1">
+      <div className="flex items-center gap-2 px-2.5 pb-5 pt-1">
         <div
           className="flex flex-1 items-center justify-between rounded-full px-3 py-2 text-[9px]"
           style={{ background: '#26282e', color: muted }}
@@ -384,6 +442,19 @@ function ControlChatScreen() {
           ➤
         </span>
       </div>
-    </PhoneScreen>
+    </PhoneDevice>
+  )
+}
+
+export function StoryPhonesPair() {
+  return (
+    <div className="mx-auto flex w-full max-w-[620px] items-end justify-center gap-3 sm:gap-5">
+      <div className="w-[48%] max-w-[280px]">
+        <AiReplySettingsScreen compact />
+      </div>
+      <div className="w-[48%] max-w-[280px]">
+        <ControlChatScreen compact />
+      </div>
+    </div>
   )
 }

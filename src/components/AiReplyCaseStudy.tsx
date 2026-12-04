@@ -4,6 +4,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import {
   AiReplySettingsScreen,
   AutoReplyContactsScreen,
+  ControlChatScreen,
   StoryPhonesPair,
 } from './AiReplyPhones'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
@@ -312,118 +313,6 @@ function ArrowDown() {
   )
 }
 
-function PhoneIconSvg() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.56 3.5a1 1 0 0 1-.25 1l-2.2 2.3Z"
-        fill="currentColor"
-      />
-    </svg>
-  )
-}
-
-/** Control-window chat — screen UI only (no device chrome / export matte). */
-function ControlPhone() {
-  return (
-    <div
-      className="case-study-screen relative mx-auto w-[240px] shrink-0 overflow-hidden rounded-[36px]"
-      style={{ background: '#0E0E10' }}
-    >
-      <div className="flex h-[480px] flex-col overflow-hidden" style={{ background: '#0E0E10' }}>
-        <div className="flex items-center gap-2 px-3 pb-2.5 pt-4" style={{ background: '#222328' }}>
-          <span className="text-[13px] text-white" aria-hidden="true">
-            ←
-          </span>
-          <span
-            className="flex h-7 w-7 items-center justify-center rounded-full"
-            style={{ background: '#F59E0B' }}
-            aria-hidden="true"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#111" aria-hidden="true">
-              <circle cx="12" cy="9" r="4" />
-              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7H4Z" />
-            </svg>
-          </span>
-          <span className="min-w-0 flex-1 text-[11px] font-medium leading-[1.15] text-white">
-            Waleed
-            <br />
-            khan
-          </span>
-          <span className="flex flex-col items-center gap-0.5">
-            <span className="relative h-[10px] w-[20px] rounded-full" style={{ background: accent }}>
-              <span className="absolute right-[2px] top-[2px] h-[6px] w-[6px] rounded-full bg-white" />
-            </span>
-            <span className="text-[7px] text-white/80">AI Bot</span>
-          </span>
-          <span className="text-white" aria-hidden="true">
-            <PhoneIconSvg />
-          </span>
-        </div>
-
-        <div className="flex flex-1 flex-col justify-end gap-3 px-3 pb-3 pt-8">
-          <div
-            className="max-w-[88%] self-start rounded-[12px] px-3 py-2.5"
-            style={{ background: '#3a3d49' }}
-          >
-            <p className="text-[10.5px] font-semibold leading-[1.45] text-white">
-              Hello How are you? i was just trying to reach out to you but i think there was an issue
-              regarding the internet and i was saying to join the party tonight as we are all glad you
-              to come over here and be with us.
-            </p>
-            <p className="mt-1.5 text-[7px]" style={{ color: textDim }}>
-              Aug 01, 07:25 AM
-            </p>
-          </div>
-
-          <div
-            className="ml-2 self-stretch rounded-[12px] px-2.5 pb-2.5 pt-2"
-            style={{ background: '#2c4a86' }}
-          >
-            <p className="text-[8px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              Bot is thinking to reply...
-            </p>
-            <p className="mt-1 text-[10.5px] font-semibold leading-[1.45] text-white">
-              ‘Hey alex yeah definitely i will come. i hope we will enjoy the party as the last one was
-              and no need for the car i will be there.’
-            </p>
-            <p className="mt-1 text-[8px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              Sending in 6s
-            </p>
-            <div className="mt-1.5 flex gap-1.5">
-              {['Refresh', 'Cancel', 'Edit', 'Send'].map((b) => (
-                <span
-                  key={b}
-                  className="flex-1 rounded-full py-1 text-center text-[7.5px] font-medium"
-                  style={{ background: '#b7c4f7', color: '#14224a' }}
-                >
-                  {b}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 px-2.5 pb-3 pt-1">
-          <div
-            className="flex flex-1 items-center justify-between rounded-full px-3 py-2 text-[9px]"
-            style={{ background: '#26282e', color: textMuted }}
-          >
-            <span>Text message</span>
-            <span aria-hidden="true">▣ ☺</span>
-          </div>
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[11px] text-white"
-            style={{ background: '#26282e' }}
-            aria-hidden="true"
-          >
-            ➤
-          </span>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 /**
  * AI Assistant hero diagram — exact layout from Downloads/index.html (703×343 stage).
@@ -953,8 +842,8 @@ export function AiReplyCaseStudy({
         <Heading className="mt-8 max-w-[420px]">The most important time in the experience.</Heading>
         <ReplyIsParagraph className="mt-7 max-w-[640px] !text-[14px] !leading-[1.5]" />
 
-        <div className="mt-20 grid items-start gap-10 md:grid-cols-[260px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
-          <ControlPhone />
+        <div className="mt-20 grid items-start gap-10 md:grid-cols-[300px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
+          <ControlChatScreen />
           <ul className="border-t" style={{ borderColor: 'rgba(255,255,255,0.22)' }}>
             {controls.map((c) => (
               <li
@@ -1013,7 +902,7 @@ export function AiReplyCaseStudy({
           />
         </div>
 
-        <div className="mt-24 grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_295px] md:gap-16">
+        <div className="mt-24 grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_320px] md:gap-16">
           <div className="mx-auto w-full max-w-[540px] md:mx-0 md:pl-[4%]">
             <h3 className="text-[22px] font-medium leading-snug text-white">
               Users write the instructions, in their own words
@@ -1030,7 +919,7 @@ export function AiReplyCaseStudy({
               ))}
             </ul>
           </div>
-          <div className="mx-auto w-[280px] max-w-full md:mx-0">
+          <div className="mx-auto w-[300px] max-w-full md:mx-0">
             <AiReplySettingsScreen />
           </div>
         </div>
