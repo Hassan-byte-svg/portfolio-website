@@ -1,18 +1,19 @@
 /**
- * POS high-fidelity sections as real HTML — selectable text, not raster dumps.
- * Components kit + feature screens that previously lived in PNG exports.
+ * POS high-fidelity sections as real HTML — selectable text matching BABER AUTOS screens.
  */
 
 import type { ReactNode } from 'react'
 import { CaseStudyScreen } from './CaseStudyScreen'
 
 const accent = '#F49A4E'
+const accentDark = '#E07A2F'
 const accentMid = '#F5B46A'
 const accentLight = '#F8C98A'
 const accentSoft = '#FFF3E0'
-const grayBtn = '#D1D1D1'
-const ink = '#0F172B'
-const muted = '#555555'
+const ink = '#1a1a1a'
+const muted = '#666666'
+const line = '#E8E8E8'
+const canvas = '#F0F0F0'
 const dash = '#E8D4FF'
 
 function PillLabel({ children }: { children: string }) {
@@ -119,8 +120,7 @@ function Avatar({
             ? 'linear-gradient(145deg, #F5B46A 0%, #E07A2F 100%)'
             : 'linear-gradient(145deg, #7EB8E8 0%, #3B6FA0 100%)',
       }}
-      aria-label={label}
-      title={label}
+      aria-hidden="true"
     >
       {label}
     </div>
@@ -128,124 +128,34 @@ function Avatar({
 }
 
 function ComponentsKit() {
-  const solids = [accent, accentMid, accentLight, grayBtn]
-  const outlines = [
-    { bg: '#FFF6EB', color: accent },
-    { bg: '#FFF9F0', color: accentMid },
-    { bg: '#FFFCF7', color: accentLight },
-    { bg: '#FFFFFF', color: accent },
-  ]
-
   return (
     <section className="mx-auto max-w-[1100px] px-5 py-12 sm:px-8">
       <PillLabel>Components</PillLabel>
-
-      <CaseStudyScreen plate="#fafafa" radius={20} className="mt-10">
-        <div className="grid gap-4 lg:grid-cols-[1fr_1fr_1.1fr_auto_1.15fr]">
+      <CaseStudyScreen plate="#fafafa" radius={20} className="mt-8">
+        <div className="grid gap-6 rounded-[20px] bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
           <DashedBox>
-            <div className="flex flex-col items-center gap-3">
-              {solids.map((bg) => (
-                <SolidBtn key={bg} bg={bg} />
-              ))}
+            <p className="mb-3 text-[12px] font-medium text-[#888]">Solid buttons</p>
+            <div className="flex flex-wrap gap-2">
+              <SolidBtn bg={accent} />
+              <SolidBtn bg={accentMid} />
+              <SolidBtn bg={accentLight} icon />
             </div>
           </DashedBox>
-
           <DashedBox>
-            <div className="flex flex-col items-center gap-3">
-              {outlines.map((o) => (
-                <OutlineBtn key={o.bg} bg={o.bg} color={o.color} />
-              ))}
-            </div>
-          </DashedBox>
-
-          <DashedBox>
-            <div className="flex flex-col items-center gap-3">
-              {solids.map((bg) => (
-                <SolidBtn key={`icon-${bg}`} bg={bg} icon />
-              ))}
-            </div>
-          </DashedBox>
-
-          <DashedBox>
-            <div className="flex flex-col items-center gap-3">
-              {solids.map((bg) => (
-                <Fab key={`fab-${bg}`} bg={bg} />
-              ))}
-            </div>
-          </DashedBox>
-
-          <DashedBox>
-            <div className="flex flex-col items-center gap-3">
-              {solids.map((bg) => (
-                <SolidBtn key={`wide-${bg}`} bg={bg} wide />
-              ))}
-            </div>
-          </DashedBox>
-        </div>
-
-        <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr_1.2fr_auto]">
-          <div className="flex items-center">
-            <p className="text-[22px] font-semibold" style={{ color: ink }}>
-              Dashboard
-            </p>
-          </div>
-
-          <DashedBox>
+            <p className="mb-3 text-[12px] font-medium text-[#888]">Outline + FAB</p>
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 rounded-[10px] px-3 py-2 text-[13px] font-semibold text-white shadow-sm"
-                style={{ background: accent }}
-              >
-                <span aria-hidden="true">+</span> New Bill
-              </button>
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[16px] shadow-sm"
-                aria-label="Notifications"
-              >
-                🔔
-              </span>
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[16px] shadow-sm"
-                aria-label="Settings"
-              >
-                ⚙️
-              </span>
-              <Avatar size={36} label="SA" tone="warm" />
+              <OutlineBtn bg="#fff" color={accent} />
+              <Fab bg={accent} />
+              <Fab bg={accentDark} />
             </div>
           </DashedBox>
-
           <DashedBox>
-            <div className="space-y-2">
-              {[
-                { active: false, hover: false },
-                { active: false, hover: true },
-                { active: true, hover: false },
-              ].map((state, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-[14px] font-medium"
-                  style={
-                    state.active
-                      ? { background: accent, color: '#fff' }
-                      : state.hover
-                        ? { background: '#F0F0F0', color: ink }
-                        : { background: 'transparent', color: ink }
-                  }
-                >
-                  <span aria-hidden="true">▦</span>
-                  Dashboard
-                </div>
-              ))}
-            </div>
-          </DashedBox>
-
-          <DashedBox>
-            <div className="flex items-end gap-6">
+            <p className="mb-3 text-[12px] font-medium text-[#888]">Avatars</p>
+            <div className="flex items-end gap-4">
               <div className="flex flex-col items-center gap-2">
-                <Avatar size={28} label="SA" tone="warm" />
-                <Avatar size={40} label="SA" tone="warm" />
-                <Avatar size={56} label="SA" tone="warm" />
+                <Avatar size={28} label="SA" />
+                <Avatar size={40} label="SA" />
+                <Avatar size={56} label="SA" />
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Avatar size={28} label="AH" tone="cool" />
@@ -260,11 +170,82 @@ function ComponentsKit() {
   )
 }
 
+function BaberLogo() {
+  return (
+    <div className="mb-3 px-1 text-center">
+      <svg
+        viewBox="0 0 64 28"
+        className="mx-auto h-7 w-auto"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M8 18c2-6 8-10 16-10s14 4 16 10M12 18h24M20 10l-2-4M36 10l2-4"
+          stroke={accent}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <p className="mt-0.5 text-[9px] font-bold tracking-[0.06em]" style={{ color: accent }}>
+        BABER AUTOS
+      </p>
+    </div>
+  )
+}
+
+const navIcons: Record<string, ReactNode> = {
+  Dashboard: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  ),
+  Bills: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ),
+  Customers: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ),
+  Item: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 8l8-4 8 4v8l-8 4-8-4V8z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12 12v8M4 8l8 4 8-4" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  ),
+  Sales: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 16l5-5 4 3 7-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15 6h5v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  Messages: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 6h14a2 2 0 012 2v7a2 2 0 01-2 2H9l-4 3v-3H5a2 2 0 01-2-2V8a2 2 0 012-2z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+}
+
 function TabletShell({ children }: { children: ReactNode }) {
   return (
-    <CaseStudyScreen plate="#fafafa" radius={28} className="mx-auto w-full max-w-[520px]">
+    <CaseStudyScreen plate="transparent" radius={28} className="mx-auto w-full max-w-[640px]">
       <div className="rounded-[28px] border-[10px] border-[#1a1a1a] bg-[#1a1a1a] shadow-xl">
-        <div className="overflow-hidden rounded-[18px] bg-[#f7f7f8]">{children}</div>
+        <div className="overflow-hidden rounded-[18px]" style={{ background: canvas }}>
+          {children}
+        </div>
       </div>
     </CaseStudyScreen>
   )
@@ -279,47 +260,78 @@ function AppChrome({
   children: ReactNode
   title?: string
 }) {
-  const nav = ['Dashboard', 'Bills', 'Customers', 'Inventory', 'Sales', 'Messages'] as const
+  const nav = ['Dashboard', 'Bills', 'Customers', 'Item', 'Sales', 'Messages'] as const
 
   return (
-    <div className="flex min-h-[340px] text-left">
-      <aside className="flex w-[72px] shrink-0 flex-col gap-1 border-r border-black/5 bg-white px-1.5 py-3 sm:w-[108px] sm:px-2">
-        <p className="mb-2 px-1 text-[11px] font-bold tracking-wide sm:text-[13px]" style={{ color: accent }}>
-          BABER
-        </p>
-        {nav.map((item) => {
-          const isActive = item === active
-          return (
-            <div
-              key={item}
-              className="rounded-[8px] px-1.5 py-1.5 text-[9px] font-medium sm:text-[11px]"
-              style={
-                isActive
-                  ? { background: accent, color: '#fff' }
-                  : { color: '#666', background: 'transparent' }
-              }
-            >
-              {item}
-            </div>
-          )
-        })}
+    <div className="flex min-h-[380px] text-left sm:min-h-[420px]">
+      <aside className="flex w-[88px] shrink-0 flex-col border-r bg-white px-1.5 py-3 sm:w-[128px] sm:px-2.5" style={{ borderColor: line }}>
+        <BaberLogo />
+        <nav className="flex flex-col">
+          {nav.map((item, index) => {
+            const isActive = item === active || (active === 'Inventory' && item === 'Item')
+            return (
+              <div key={item}>
+                {index > 0 ? <div className="mx-1 h-px" style={{ background: line }} /> : null}
+                <div
+                  className="my-0.5 flex items-center justify-between gap-1 rounded-[8px] px-1.5 py-2 text-[9px] font-medium sm:text-[11px]"
+                  style={
+                    isActive
+                      ? { background: accent, color: '#fff' }
+                      : { color: '#777', background: 'transparent' }
+                  }
+                >
+                  <span className="truncate">{item}</span>
+                  <span className="shrink-0 opacity-90">{navIcons[item]}</span>
+                </div>
+              </div>
+            )
+          })}
+        </nav>
       </aside>
+
       <div className="min-w-0 flex-1">
-        <header className="flex items-center gap-2 border-b border-black/5 bg-white px-3 py-2">
-          <p className="min-w-0 flex-1 truncate text-[12px] font-semibold" style={{ color: ink }}>
+        <header className="flex items-center gap-2 border-b bg-white px-3 py-2.5" style={{ borderColor: line }}>
+          <p className="min-w-0 flex-1 truncate text-[13px] font-semibold sm:text-[15px]" style={{ color: ink }}>
             {title}
           </p>
           <button
             type="button"
-            className="hidden rounded-[8px] px-2 py-1 text-[10px] font-semibold text-white sm:inline"
+            className="rounded-[8px] px-2.5 py-1.5 text-[10px] font-semibold text-white sm:text-[11px]"
             style={{ background: accent }}
           >
             + New Bill
           </button>
-          <Avatar size={22} label="SA" />
+          <span className="hidden text-[#999] sm:inline" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9a6 6 0 0112 0c0 7 3 7 3 7H3s3 0 3-7" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+              <path d="M10 19a2 2 0 004 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </span>
+          <span className="hidden text-[#999] sm:inline" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </span>
+          <Avatar size={26} label="SA" />
         </header>
         <div className="p-2.5 sm:p-3">{children}</div>
       </div>
+    </div>
+  )
+}
+
+function SearchField({ placeholder = 'Search' }: { placeholder?: string }) {
+  return (
+    <div
+      className="flex items-center gap-1.5 rounded-[8px] border bg-white px-2 py-1 text-[9px] sm:text-[10px]"
+      style={{ borderColor: line, color: '#999' }}
+    >
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+      <span>{placeholder}</span>
     </div>
   )
 }
@@ -337,11 +349,11 @@ function FeatureBlock({
 }) {
   return (
     <div
-      className={`mx-auto grid max-w-[1100px] items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12 ${
+      className={`mx-auto grid max-w-[1180px] items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12 ${
         reverse ? 'lg:[&>*:first-child]:order-2' : ''
       }`}
     >
-      <div className={reverse ? 'lg:text-left' : ''}>
+      <div>
         <h3 className="text-[26px] font-semibold sm:text-[32px]" style={{ color: accent }}>
           {title}
         </h3>
@@ -357,92 +369,104 @@ function FeatureBlock({
 function DashboardScreen() {
   return (
     <AppChrome active="Dashboard" title="Dashboard">
-      <div className="grid grid-cols-3 gap-1.5">
-        {['View +7', 'Net +10.8k', 'Today +6.6k'].map((label) => (
-          <div key={label} className="rounded-[10px] bg-white p-2 shadow-sm">
-            <p className="text-[9px] text-[#888]">{label.split(' ')[0]}</p>
-            <p className="text-[12px] font-semibold" style={{ color: accent }}>
-              {label.split(' ').slice(1).join(' ')}
-            </p>
-            <div className="mt-1 h-6 rounded-sm" style={{ background: `${accent}33` }} />
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 grid grid-cols-2 gap-1.5">
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Total Sales</p>
-          <div className="mt-2 flex h-16 items-end gap-1">
-            {[40, 70, 55, 90, 65, 80, 50].map((h, i) => (
-              <div
-                key={i}
-                className="flex-1 rounded-t-[3px]"
-                style={{ height: `${h}%`, background: accent }}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Total Income</p>
-          <div
-            className="mx-auto mt-2 h-14 w-14 rounded-full"
-            style={{
-              background: `conic-gradient(${accent} 0 50%, ${accentMid} 50% 90%, #e5e5e5 90% 100%)`,
-            }}
-          />
-          <p className="mt-1 text-center text-[9px] text-[#888]">Done 50% · Pending 40%</p>
+      <div className="rounded-[12px] bg-white p-2 shadow-sm">
+        <p className="mb-1.5 text-[10px] font-medium" style={{ color: ink }}>
+          Statistics
+        </p>
+        <div className="grid grid-cols-3 gap-1.5">
+          {['', '', ''].map((_, i) => (
+            <div key={i} className="h-12 rounded-[10px]" style={{ background: canvas }} />
+          ))}
         </div>
       </div>
-      <div className="mt-2 rounded-[10px] bg-white p-2 shadow-sm">
-        <p className="text-[10px] font-medium">Products with reduced stock</p>
-        <table className="mt-1 w-full text-[9px]">
-          <thead>
-            <tr className="text-left text-[#888]">
-              <th className="py-0.5 font-medium">Product</th>
-              <th className="py-0.5 font-medium">Qty</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ['Spadol', '12'],
-              ['Rophan', '4'],
-              ['Panadol', '28'],
-            ].map(([name, qty]) => (
-              <tr key={name} className="border-t border-black/5">
-                <td className="py-0.5">{name}</td>
-                <td className="py-0.5">{qty}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </AppChrome>
-  )
-}
 
-function BillsScreen() {
-  return (
-    <AppChrome active="Bills" title="Bills">
-      <div className="grid grid-cols-[1.2fr_0.8fr] gap-2">
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">All bills</p>
-          <table className="mt-1 w-full text-[9px]">
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <p className="text-[10px] font-medium">Total Sales</p>
+            <span className="rounded-[6px] border px-1.5 py-0.5 text-[8px]" style={{ borderColor: line, color: muted }}>
+              Months ▾
+            </span>
+          </div>
+          <div className="mt-2 flex h-[72px] items-end gap-1">
+            {[36, 58, 44, 72, 52, 80].map((h, i) => (
+              <div key={i} className="flex flex-1 flex-col items-center gap-0.5">
+                <div
+                  className="w-full rounded-t-[3px]"
+                  style={{ height: `${h}%`, background: i % 2 === 0 ? accentLight : accent }}
+                />
+                <span className="text-[7px] text-[#999]">Mar 0{i + 1}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <p className="text-[10px] font-medium">Total Income</p>
+            <span className="rounded-[6px] border px-1.5 py-0.5 text-[8px]" style={{ borderColor: line, color: muted }}>
+              Months ▾
+            </span>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <div
+              className="relative h-14 w-14 shrink-0 rounded-full"
+              style={{
+                background: `conic-gradient(${accentLight} 0 47%, ${accentMid} 47% 60%, ${accentDark} 60% 97%, #eee 97% 100%)`,
+              }}
+            >
+              <div className="absolute inset-[18%] flex items-center justify-center rounded-full bg-white text-[8px] font-semibold">
+                Rs 10k
+              </div>
+            </div>
+            <ul className="space-y-0.5 text-[8px] text-[#666]">
+              <li>
+                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentLight }} />
+                Repairing 47%
+              </li>
+              <li>
+                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentMid }} />
+                Tyres 13%
+              </li>
+              <li>
+                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentDark }} />
+                Detailing 37%
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-2 grid grid-cols-[1.35fr_0.85fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <p className="text-[10px] font-medium">Product with reducing sales</p>
+          <table className="mt-1 w-full text-[8px]">
             <thead>
-              <tr className="text-left text-[#888]">
-                <th className="py-0.5">Bill no</th>
-                <th className="py-0.5">Date</th>
-                <th className="py-0.5">Total</th>
+              <tr className="text-left text-[#999]">
+                {['Category', 'Item Code', 'Item Name', 'Size', 'Qty'].map((h) => (
+                  <th key={h} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {[
-                ['#1042', '12 Nov', 'AED 420'],
-                ['#1041', '11 Nov', 'AED 185'],
-                ['#1040', '10 Nov', 'AED 960'],
+                ['Instalments', '1234', 'Spoiler', 'M', '12'],
+                ['Instalments', '1235', 'Sidekits', 'L', '8'],
+                ['Safety', '2201', 'Helmet', 'L', '4'],
               ].map((row) => (
-                <tr key={row[0]} className="border-t border-black/5">
-                  {row.map((cell) => (
-                    <td key={cell} className="py-0.5">
-                      {cell}
+                <tr key={row.join('-')} className="border-t" style={{ borderColor: line }}>
+                  {row.map((cell, i) => (
+                    <td key={cell + i} className="py-0.5">
+                      {i === 0 ? (
+                        <span className="inline-flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+                          {cell}
+                        </span>
+                      ) : (
+                        cell
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -450,28 +474,133 @@ function BillsScreen() {
             </tbody>
           </table>
         </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Current Bill</p>
-          <ul className="mt-2 space-y-1 text-[9px] text-[#666]">
-            <li className="flex justify-between">
-              <span>Brake pads</span>
-              <span>120</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Oil filter</span>
-              <span>45</span>
-            </li>
-            <li className="flex justify-between border-t border-black/5 pt-1 font-semibold text-[#111]">
-              <span>Total</span>
-              <span>AED 165</span>
-            </li>
-          </ul>
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <p className="text-[10px] font-medium">Low Stock</p>
+          <table className="mt-1 w-full text-[8px]">
+            <thead>
+              <tr className="text-left text-[#999]">
+                <th className="py-0.5 font-medium">Item Code</th>
+                <th className="py-0.5 font-medium">Item Name</th>
+                <th className="py-0.5 font-medium">Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['9001', 'Oil Filter', '0'],
+                ['9002', 'Brake Pad', '3'],
+                ['9003', 'Spark Plug', '2'],
+                ['9004', 'Air Filter', '2'],
+              ].map((row) => (
+                <tr key={row[0]} className="border-t" style={{ borderColor: line }}>
+                  <td className="py-0.5">{row[0]}</td>
+                  <td className="py-0.5">{row[1]}</td>
+                  <td className="py-0.5 font-semibold" style={{ color: accent }}>
+                    {row[2]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </AppChrome>
+  )
+}
+
+function BillsScreen() {
+  const bills = [
+    ['94657382', '18/03/24', '09:45', 'Rs 60k'],
+    ['94657381', '17/03/24', '14:20', 'Rs 22k'],
+    ['94657380', '16/03/24', '11:05', 'Rs 15k'],
+    ['94657379', '15/03/24', '16:40', 'Rs 41k'],
+  ]
+  return (
+    <AppChrome active="Bills" title="Bills">
+      <div className="grid grid-cols-[1.15fr_0.85fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium">List</p>
+            <SearchField />
+          </div>
+          <table className="w-full text-[8px]">
+            <thead>
+              <tr className="text-left text-[#999]">
+                {['Bill no', 'Date', 'Time', 'Total Sales', ''].map((h) => (
+                  <th key={h || 'more'} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bills.map((row, i) => (
+                <tr
+                  key={row[0]}
+                  className="border-t"
+                  style={{
+                    borderColor: line,
+                    background: i === 0 ? accent : undefined,
+                    color: i === 0 ? '#fff' : ink,
+                  }}
+                >
+                  {row.map((cell) => (
+                    <td key={cell} className="py-1 pl-0.5">
+                      {cell}
+                    </td>
+                  ))}
+                  <td className="pr-1 text-right">⋮</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center gap-2">
+            <Avatar size={28} label="SA" />
+            <div>
+              <p className="text-[10px] font-semibold">Sara Ahmed</p>
+              <p className="text-[8px] text-[#888]">+92 331 5229416</p>
+            </div>
+          </div>
+          <div className="mt-2 rounded-[10px] border p-2" style={{ borderColor: line }}>
+            <p className="text-center text-[9px] font-bold" style={{ color: accent }}>
+              BABER AUTOS
+            </p>
+            <p className="mt-1 text-[8px] text-[#888]">Bill No: 94657382</p>
+            <div className="mt-2 space-y-1 text-[8px]">
+              <div className="flex justify-between">
+                <span>Item Name</span>
+                <span>Tyre</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Item No</span>
+                <span>907854</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Issue Date</span>
+                <span>18/03/24</span>
+              </div>
+              <div className="flex justify-between border-t pt-1" style={{ borderColor: line }}>
+                <span>Amount</span>
+                <span>50k</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Tax</span>
+                <span>10k</span>
+              </div>
+              <p className="pt-1 text-center text-[10px] font-semibold" style={{ color: accent }}>
+                50k + 10k = 60k
+              </p>
+            </div>
+            <div className="mx-auto mt-2 h-4 w-16 bg-[repeating-linear-gradient(90deg,#222_0_1px,transparent_1px_3px)] opacity-70" />
+          </div>
           <button
             type="button"
-            className="mt-3 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            className="mt-2 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
             style={{ background: accent }}
           >
-            Print
+            Print Bill
           </button>
         </div>
       </div>
@@ -480,29 +609,93 @@ function BillsScreen() {
 }
 
 function CustomersScreen() {
+  const customers = [
+    ['AHMED BUX', '123@gmail.com', '26/03/24'],
+    ['SARA AHMED', 'sara@mail.com', '25/03/24'],
+    ['OMAR KHAN', 'omar@mail.com', '24/03/24'],
+    ['LAYLA NOOR', 'layla@mail.com', '22/03/24'],
+  ]
   return (
     <AppChrome active="Customers" title="Customers">
-      <div className="grid grid-cols-[0.9fr_1.1fr] gap-2">
-        <div className="space-y-1.5">
-          {['Sara Ahmed', 'Omar Khan', 'Layla Noor'].map((name, i) => (
-            <div
-              key={name}
-              className="flex items-center gap-2 rounded-[10px] bg-white px-2 py-1.5 shadow-sm"
-              style={i === 0 ? { outline: `2px solid ${accent}` } : undefined}
-            >
-              <Avatar size={22} label={name.slice(0, 2).toUpperCase()} />
-              <span className="text-[10px] font-medium">{name}</span>
-            </div>
-          ))}
-        </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[11px] font-semibold">Sara Ahmed</p>
-          <p className="mt-1 text-[9px] text-[#888]">Avg order · AED 310</p>
-          <p className="mt-2 text-[10px] font-medium">Previous bills</p>
-          <ul className="mt-1 space-y-1 text-[9px] text-[#666]">
-            <li>#1042 — AED 420</li>
-            <li>#1028 — AED 190</li>
+      <div className="grid grid-cols-[0.95fr_1.05fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium">Customers</p>
+            <SearchField placeholder="Search Customers" />
+          </div>
+          <ul className="space-y-1">
+            {customers.map((c, i) => (
+              <li
+                key={c[0]}
+                className="flex items-center gap-2 rounded-[8px] px-1.5 py-1.5"
+                style={i === 0 ? { background: accentSoft } : undefined}
+              >
+                <Avatar size={22} label={c[0].slice(0, 2)} tone={i % 2 ? 'cool' : 'warm'} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[9px] font-semibold">{c[0]}</p>
+                  <p className="truncate text-[8px] text-[#888]">{c[1]}</p>
+                </div>
+                <span className="text-[8px] text-[#999]">{c[2]}</span>
+              </li>
+            ))}
           </ul>
+        </div>
+
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center gap-2 border-b pb-2" style={{ borderColor: line }}>
+            <Avatar size={32} label="AB" />
+            <div>
+              <p className="text-[11px] font-semibold">AHMED BUX</p>
+              <p className="text-[8px] text-[#888]">123@gmail.com · +923315229416</p>
+            </div>
+          </div>
+          <p className="mt-2 text-[9px] font-medium">Bills</p>
+          <table className="mt-1 w-full text-[8px]">
+            <thead>
+              <tr className="text-left text-[#999]">
+                {['Bill no', 'Date', 'Time', 'Total Sales'].map((h) => (
+                  <th key={h} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t" style={{ borderColor: line }}>
+                <td className="py-0.5">18765</td>
+                <td className="py-0.5">13/03/24</td>
+                <td className="py-0.5">09:45</td>
+                <td className="py-0.5">Rs 1900</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-2 text-[9px] font-medium">Items Bought</p>
+          <table className="mt-1 w-full text-[8px]">
+            <thead>
+              <tr className="text-left text-[#999]">
+                {['Item Name', 'Item Code', 'Qty', 'Sale Price'].map((h) => (
+                  <th key={h} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t" style={{ borderColor: line }}>
+                <td className="py-0.5">Engine</td>
+                <td className="py-0.5">0987</td>
+                <td className="py-0.5">2</td>
+                <td className="py-0.5">Rs 150k</td>
+              </tr>
+            </tbody>
+          </table>
+          <button
+            type="button"
+            className="mt-3 flex w-full items-center justify-center gap-1 rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            ✈ Message
+          </button>
         </div>
       </div>
     </AppChrome>
@@ -510,42 +703,112 @@ function CustomersScreen() {
 }
 
 function InventoryScreen() {
+  const categories = ['Instalments', 'Safety and Security', 'Navigation', 'Entertainment']
+  const items = [
+    ['123456', 'Spoiler', '23', '14,000'],
+    ['123456', 'Sidekits', '13', '10,000'],
+    ['123457', 'Bumper', '9', '22,000'],
+    ['123458', 'Mirror', '18', '6,500'],
+  ]
   return (
-    <AppChrome active="Inventory" title="Inventory">
-      <div className="grid grid-cols-[0.7fr_1.3fr] gap-2">
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Categories</p>
-          <ul className="mt-1 space-y-1 text-[9px]">
-            {['Electronics', 'Safety', 'Smartphones', 'Filters'].map((c, i) => (
+    <AppChrome active="Inventory" title="Items">
+      <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-col rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium">Categories</p>
+            <SearchField />
+          </div>
+          <ul className="flex-1 space-y-1">
+            {categories.map((c, i) => (
               <li
                 key={c}
-                className="rounded-[6px] px-1.5 py-1"
-                style={i === 0 ? { background: accentSoft, color: accent } : { color: '#666' }}
+                className="flex items-center justify-between rounded-[8px] px-2 py-1.5 text-[9px]"
+                style={i === 0 ? { background: accentSoft, color: accent } : { color: '#555' }}
               >
-                {c}
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="text-[11px]" aria-hidden="true">
+                    ▦
+                  </span>
+                  {c}
+                </span>
+                <span>›</span>
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className="mt-2 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            Add Category
+          </button>
         </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Items</p>
-          <table className="mt-1 w-full text-[9px]">
+
+        <div className="flex flex-col rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium">Instalments</p>
+            <SearchField />
+          </div>
+          <table className="w-full flex-1 text-[8px]">
             <thead>
-              <tr className="text-left text-[#888]">
-                <th className="py-0.5">Code</th>
-                <th className="py-0.5">Name</th>
-                <th className="py-0.5">Qty</th>
+              <tr className="text-left text-[#999]">
+                {['Item Code', 'Item Name', 'Quantity', 'Sale Price'].map((h) => (
+                  <th key={h} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {[
-                ['EL-01', 'LED Kit', '34'],
-                ['SF-12', 'Helmet', '18'],
-                ['FL-03', 'Oil Filter', '52'],
-              ].map((row) => (
-                <tr key={row[0]} className="border-t border-black/5">
+              {items.map((row) => (
+                <tr key={row.join('-')} className="border-t" style={{ borderColor: line }}>
                   {row.map((cell) => (
-                    <td key={cell} className="py-0.5">
+                    <td key={cell} className="py-1">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button
+            type="button"
+            className="mt-2 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            + Add Item
+          </button>
+        </div>
+      </div>
+    </AppChrome>
+  )
+}
+
+function SalesScreen() {
+  const sales = Array.from({ length: 5 }, () => ['Engine', '0987', '50', '60k', '150.1k'])
+  const buys = Array.from({ length: 4 }, () => ['Brake', '2233', '290', '200'])
+  return (
+    <AppChrome active="Sales" title="Sales">
+      <div className="grid grid-cols-[1.2fr_0.8fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex justify-end">
+            <SearchField placeholder="Search Q" />
+          </div>
+          <table className="w-full text-[8px]">
+            <thead>
+              <tr className="text-left text-[#999]">
+                {['Item', 'Code', 'Sales', 'Price', 'Earns'].map((h) => (
+                  <th key={h} className="py-0.5 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sales.map((row, i) => (
+                <tr key={i} className="border-t" style={{ borderColor: line }}>
+                  {row.map((cell) => (
+                    <td key={cell + i} className="py-1">
                       {cell}
                     </td>
                   ))}
@@ -554,43 +817,64 @@ function InventoryScreen() {
             </tbody>
           </table>
         </div>
-      </div>
-    </AppChrome>
-  )
-}
 
-function SalesScreen() {
-  return (
-    <AppChrome active="Sales" title="Sales">
-      <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Item Sales</p>
-          <ul className="mt-2 space-y-1 text-[9px] text-[#666]">
-            <li className="flex justify-between">
-              <span>Brake pads</span>
-              <span>42 sold</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Oil filter</span>
-              <span>67 sold</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Spark plugs</span>
-              <span>29 sold</span>
-            </li>
-          </ul>
-        </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Total Income</p>
-          <div
-            className="mx-auto mt-3 h-16 w-16 rounded-full"
-            style={{
-              background: `conic-gradient(${accent} 0 62%, ${accentSoft} 62% 100%)`,
-            }}
-          />
-          <p className="mt-2 text-center text-[11px] font-semibold" style={{ color: accent }}>
-            AED 48,200
-          </p>
+        <div className="space-y-2">
+          <div className="rounded-[12px] bg-white p-2 shadow-sm">
+            <div className="mb-1 flex justify-end">
+              <SearchField />
+            </div>
+            <table className="w-full text-[8px]">
+              <thead>
+                <tr className="text-left text-[#999]">
+                  {['Item', 'Code', 'Buys', 'Price'].map((h) => (
+                    <th key={h} className="py-0.5 font-medium">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {buys.map((row, i) => (
+                  <tr key={i} className="border-t" style={{ borderColor: line }}>
+                    {row.map((cell) => (
+                      <td key={cell + i} className="py-1">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="rounded-[12px] bg-white p-2 shadow-sm">
+            <p className="text-[10px] font-medium">Total Income</p>
+            <div className="mt-2 flex items-center gap-2">
+              <div
+                className="relative h-14 w-14 shrink-0 rounded-full"
+                style={{
+                  background: `conic-gradient(${accentLight} 0 47%, ${accentMid} 47% 64%, ${accentDark} 64% 100%)`,
+                }}
+              >
+                <div className="absolute inset-[18%] flex items-center justify-center rounded-full bg-white text-[7px] font-semibold">
+                  Rs 400k
+                </div>
+              </div>
+              <ul className="space-y-0.5 text-[8px] text-[#666]">
+                <li>
+                  <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentLight }} />
+                  Engine 47%
+                </li>
+                <li>
+                  <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentMid }} />
+                  Gear 17%
+                </li>
+                <li>
+                  <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full" style={{ background: accentDark }} />
+                  Lights 37%
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </AppChrome>
@@ -598,33 +882,78 @@ function SalesScreen() {
 }
 
 function MessagesScreen() {
+  const threads = [
+    ['AHMED BUX', 'You...', '02/04/14'],
+    ['SARA AHMED', 'Thanks...', '01/04/14'],
+    ['OMAR KHAN', 'Ok done', '30/03/14'],
+    ['LAYLA NOOR', 'Available?', '28/03/14'],
+  ]
   return (
     <AppChrome active="Messages" title="Messages">
-      <div className="grid grid-cols-[0.8fr_1.2fr] gap-2">
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Inbox</p>
-          {['Omar Khan', 'Layla Noor', 'Workshop A'].map((name, i) => (
-            <p
-              key={name}
-              className="mt-1 rounded-[6px] px-1.5 py-1 text-[9px]"
-              style={i === 0 ? { background: accentSoft, color: accent } : { color: '#666' }}
-            >
-              {name}
-            </p>
-          ))}
+      <div className="grid grid-cols-[0.9fr_1.1fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium">Messages</p>
+            <SearchField />
+          </div>
+          <div className="mb-2 flex gap-3 border-b text-[9px]" style={{ borderColor: line }}>
+            <span className="border-b-2 pb-1 font-semibold" style={{ borderColor: ink }}>
+              Inbox
+            </span>
+            <span className="pb-1 text-[#999]">Email</span>
+            <span className="pb-1 text-[#999]">Leads</span>
+          </div>
+          <ul className="space-y-1">
+            {threads.map((t, i) => (
+              <li
+                key={t[0]}
+                className="flex items-center gap-2 rounded-[8px] px-1 py-1.5"
+                style={i === 0 ? { background: accentSoft } : undefined}
+              >
+                <Avatar size={22} label={t[0].slice(0, 2)} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[9px] font-semibold">{t[0]}</p>
+                  <p className="truncate text-[8px] text-[#888]">{t[1]}</p>
+                </div>
+                <span className="text-[8px] text-[#999]">{t[2]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="rounded-[10px] bg-white p-2 shadow-sm">
-          <p className="text-[10px] font-medium">Omar Khan</p>
-          <div className="mt-2 space-y-1.5">
-            <p className="max-w-[85%] rounded-[10px] bg-[#f0f0f0] px-2 py-1 text-[9px]">
-              Do you have brake pads for Civic 2019?
-            </p>
+
+        <div className="flex flex-col rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: line }}>
+            <div>
+              <p className="text-[11px] font-semibold">AHMED BUX</p>
+              <p className="text-[8px] text-[#888]">ID 229416</p>
+            </div>
+            <span className="text-[#999]">⋮</span>
+          </div>
+          <div className="mt-2 flex-1 space-y-2">
+            <p className="text-center text-[8px] text-[#bbb]">02/04/2024</p>
+            <div className="flex items-end gap-1">
+              <Avatar size={18} label="AB" />
+              <p className="max-w-[80%] rounded-[12px] bg-[#f0f0f0] px-2.5 py-1.5 text-[9px]">
+                Do you have brake pads available today?
+              </p>
+            </div>
             <p
-              className="ml-auto max-w-[85%] rounded-[10px] px-2 py-1 text-[9px] text-white"
+              className="ml-auto max-w-[80%] rounded-[12px] px-2.5 py-1.5 text-[9px] text-white"
               style={{ background: accent }}
             >
               Yes — 4 in stock. Shall I reserve them?
             </p>
+          </div>
+          <div className="mt-2 flex items-center gap-2 rounded-[20px] border px-2 py-1" style={{ borderColor: line }}>
+            <Avatar size={18} label="SA" />
+            <span className="flex-1 text-[9px] text-[#999]">Start typing...</span>
+            <span
+              className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white"
+              style={{ background: accent }}
+              aria-hidden="true"
+            >
+              ✈
+            </span>
           </div>
         </div>
       </div>
@@ -635,17 +964,20 @@ function MessagesScreen() {
 function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
   const tabs = ['Customers', 'Item Detail', 'Payment'] as const
   return (
-    <AppChrome active="Bills" title="New Bill">
-      <div className="rounded-[12px] bg-white p-2 shadow-sm">
-        <div className="flex gap-1 border-b border-black/5 pb-2">
+    <AppChrome active="Bills" title="Bills">
+      <div className="rounded-[12px] bg-white p-2.5 shadow-sm">
+        <p className="text-[11px] font-semibold">New Bill</p>
+        <div className="mt-2 flex gap-4 border-b text-[9px]" style={{ borderColor: line }}>
           {tabs.map((tab, i) => {
             const active = i + 1 === step
             return (
               <span
                 key={tab}
-                className="rounded-[8px] px-2 py-1 text-[9px] font-medium"
+                className="pb-1.5 font-medium"
                 style={
-                  active ? { background: accent, color: '#fff' } : { color: '#888' }
+                  active
+                    ? { color: accent, borderBottom: `2px solid ${accent}` }
+                    : { color: '#999' }
                 }
               >
                 {tab}
@@ -655,68 +987,242 @@ function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
         </div>
 
         {step === 1 ? (
-          <div className="mt-2 space-y-2">
-            {['Name', 'Phone', 'Address'].map((field) => (
-              <label key={field} className="block text-[9px] text-[#888]">
-                {field}
+          <div className="mt-2 grid grid-cols-[0.95fr_1.05fr] gap-2">
+            <div>
+              <SearchField placeholder="Search" />
+              <ul className="mt-2 space-y-1">
+                {['AHMED BUX', 'SARA AHMED', 'OMAR KHAN'].map((name, i) => (
+                  <li
+                    key={name}
+                    className="flex items-center gap-2 rounded-[8px] px-1.5 py-1.5"
+                    style={i === 0 ? { background: accentSoft } : undefined}
+                  >
+                    <Avatar size={22} label={name.slice(0, 2)} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[9px] font-semibold">{name}</p>
+                      <p className="text-[8px] text-[#888]">000-111-000</p>
+                    </div>
+                    <span className="text-[8px] text-[#999]">26/03/24</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-2 text-[9px]">
+              <p className="font-medium">Customer Detail</p>
+              {['Ahmed Bux', '000-111-000', '123@gmail.com'].map((v) => (
                 <input
+                  key={v}
                   readOnly
-                  value={field === 'Name' ? 'Sara Ahmed' : field === 'Phone' ? '+971 50 123 4567' : 'Dubai Marina'}
-                  className="mt-0.5 w-full rounded-[8px] border border-black/10 px-2 py-1 text-[10px] text-[#222]"
+                  value={v}
+                  className="w-full rounded-[8px] border px-2 py-1.5 text-[9px]"
+                  style={{ borderColor: accent }}
                 />
-              </label>
-            ))}
+              ))}
+              <p className="pt-1 font-medium">Item Details</p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {['9900', 'Tyres', '4', '50k'].map((v) => (
+                  <input
+                    key={v}
+                    readOnly
+                    value={v}
+                    className="w-full rounded-[8px] border px-2 py-1.5 text-[9px]"
+                    style={{ borderColor: accent }}
+                  />
+                ))}
+              </div>
+              <button type="button" className="text-[9px] font-medium" style={{ color: accent }}>
+                + Add another item
+              </button>
+              <div className="space-y-1 border-t pt-2 text-[9px]" style={{ borderColor: line }}>
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span>Rs 50,000</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span>Discount</span>
+                  <span className="rounded border px-1" style={{ borderColor: line }}>
+                    10%
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span>Tax</span>
+                  <span className="rounded border px-1" style={{ borderColor: line }}>
+                    10%
+                  </span>
+                </div>
+                <div className="flex justify-between font-semibold">
+                  <span>Total</span>
+                  <span style={{ color: accent }}>Rs 39,000</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button
+                  type="button"
+                  className="rounded-[8px] border px-2.5 py-1.5 text-[9px] font-semibold"
+                  style={{ borderColor: accent, color: accent }}
+                >
+                  Discard Bill
+                </button>
+                <button
+                  type="button"
+                  className="rounded-[8px] px-2.5 py-1.5 text-[9px] font-semibold text-white"
+                  style={{ background: accent }}
+                >
+                  Proceed to Payment
+                </button>
+              </div>
+            </div>
           </div>
         ) : null}
 
         {step === 2 ? (
-          <div className="mt-2">
-            <table className="w-full text-[9px]">
-              <thead>
-                <tr className="text-left text-[#888]">
-                  <th className="py-0.5">Item</th>
-                  <th className="py-0.5">Qty</th>
-                  <th className="py-0.5">Price</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Brake pads', '2', '240'],
-                  ['Oil filter', '1', '45'],
-                ].map((row) => (
-                  <tr key={row[0]} className="border-t border-black/5">
-                    {row.map((cell) => (
-                      <td key={cell} className="py-0.5">
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
+          <div className="mt-2 grid grid-cols-[0.9fr_1.1fr] gap-2">
+            <div>
+              <SearchField />
+              <ul className="mt-2 space-y-1">
+                {['AHMED BUX', 'SARA AHMED', 'OMAR KHAN'].map((name) => (
+                  <li key={name} className="flex items-center gap-2 rounded-[8px] px-1.5 py-1.5">
+                    <Avatar size={22} label={name.slice(0, 2)} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[9px] font-semibold">{name}</p>
+                      <p className="text-[8px] text-[#888]">000-111-000</p>
+                    </div>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-            <p className="mt-2 text-right text-[11px] font-semibold" style={{ color: accent }}>
-              Total · AED 285
-            </p>
+              </ul>
+            </div>
+            <div className="text-[9px]">
+              <div className="flex flex-wrap gap-3 text-[8px] text-[#888]">
+                <span>Bill No: 23456</span>
+                <span>25/07/2024</span>
+                <span>12:45 PM</span>
+              </div>
+              <p className="mt-2 font-medium">Customer Detail</p>
+              <div className="mt-1 grid gap-1.5">
+                {['Ahmed Bux', '000-111-000', '123@gmail.com'].map((v) => (
+                  <input
+                    key={v}
+                    readOnly
+                    value={v}
+                    className="w-full rounded-[8px] border px-2 py-1.5"
+                    style={{ borderColor: accent }}
+                  />
+                ))}
+              </div>
+              <p className="mt-2 font-medium">Item Details</p>
+              <div className="mt-1 grid grid-cols-4 gap-1">
+                {['9900', 'Tyres', '4', '50k'].map((v) => (
+                  <input
+                    key={v}
+                    readOnly
+                    value={v}
+                    className="w-full rounded-[8px] border px-1.5 py-1.5 text-center"
+                    style={{ borderColor: accent }}
+                  />
+                ))}
+              </div>
+              <button type="button" className="mt-1 text-[9px] font-medium" style={{ color: accent }}>
+                + Add another item
+              </button>
+              <div className="mt-2 space-y-1 border-t pt-2" style={{ borderColor: line }}>
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span>Rs 50,000</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Discount</span>
+                  <span>10%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Tax</span>
+                  <span>10%</span>
+                </div>
+                <div className="flex justify-between text-[12px] font-semibold">
+                  <span>Total</span>
+                  <span style={{ color: accent }}>Rs 39,000</span>
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="rounded-[8px] border px-2.5 py-1.5 font-semibold"
+                  style={{ borderColor: accent, color: accent }}
+                >
+                  Discard Bill
+                </button>
+                <button
+                  type="button"
+                  className="rounded-[8px] px-2.5 py-1.5 font-semibold text-white"
+                  style={{ background: accent }}
+                >
+                  Proceed to Payment
+                </button>
+              </div>
+            </div>
           </div>
         ) : null}
 
         {step === 3 ? (
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <div className="rounded-[8px] border border-black/5 p-2 text-[9px]">
-              <p className="font-medium">Summary</p>
-              <p className="mt-1 text-[#666]">Sara Ahmed</p>
-              <p className="mt-1 font-semibold">AED 285</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="rounded-[12px] border p-3 text-[9px]" style={{ borderColor: line }}>
+              <p className="text-center text-[10px] font-bold" style={{ color: accent }}>
+                BABER AUTOS
+              </p>
+              <p className="mt-2 text-[#888]">Bill No 9465/382</p>
+              <p className="mt-2 font-medium">Item Details</p>
+              <div className="mt-1 grid grid-cols-3 gap-1">
+                {['Tyre', '1900', '4'].map((v) => (
+                  <div key={v} className="rounded-[6px] border px-1 py-1 text-center" style={{ borderColor: line }}>
+                    {v}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-1">
+                {['50k', '15%', '40%'].map((v) => (
+                  <div key={v} className="rounded-[6px] border px-1 py-1 text-center" style={{ borderColor: line }}>
+                    {v}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-right font-semibold" style={{ color: accent }}>
+                Total Bill: 39k
+              </p>
             </div>
-            <div className="rounded-[8px] border border-black/5 p-2 text-[9px]">
-              <p className="font-medium">Payment Method</p>
-              <div className="mt-2 space-y-1">
-                <div
-                  className="rounded-[6px] px-2 py-1 font-medium text-white"
+            <div className="rounded-[12px] border p-3 text-center text-[9px]" style={{ borderColor: line }}>
+              <button type="button" className="text-left text-[9px] font-medium" style={{ color: accent }}>
+                ← Back
+              </button>
+              <p className="mt-3 text-[#888]">To Pay</p>
+              <p className="text-[22px] font-semibold tracking-tight" style={{ color: ink }}>
+                39,000
+              </p>
+              <p className="mt-3 font-medium">Payment Method</p>
+              <div className="mt-2 flex justify-center gap-2">
+                {['Card', 'PayPal', 'Cash'].map((m) => (
+                  <div
+                    key={m}
+                    className="rounded-[8px] border px-2 py-2 text-[8px]"
+                    style={{ borderColor: accent, color: accent }}
+                  >
+                    {m}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  className="rounded-[8px] border py-1.5 font-semibold"
+                  style={{ borderColor: accent, color: accent }}
+                >
+                  Discard Bill
+                </button>
+                <button
+                  type="button"
+                  className="rounded-[8px] py-1.5 font-semibold text-white"
                   style={{ background: accent }}
                 >
-                  Cash
-                </div>
-                <div className="rounded-[6px] bg-[#f3f3f3] px-2 py-1 text-[#666]">Card</div>
+                  Proceed to Payment
+                </button>
               </div>
             </div>
           </div>
@@ -728,26 +1234,105 @@ function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
 
 function ProfileScreen() {
   return (
-    <AppChrome active="Dashboard" title="Settings · Profile">
-      <div className="mx-auto max-w-[240px] rounded-[12px] bg-white p-3 text-center shadow-sm">
-        <Avatar size={56} label="SA" />
-        <p className="mt-2 text-[12px] font-semibold">Sara Ahmed</p>
-        <p className="text-[9px] text-[#888]">sara@baber.ae</p>
-        <label className="mt-3 block text-left text-[9px] text-[#888]">
-          Display name
-          <input
-            readOnly
-            value="Sara Ahmed"
-            className="mt-0.5 w-full rounded-[8px] border border-black/10 px-2 py-1 text-[10px]"
-          />
-        </label>
-        <button
-          type="button"
-          className="mt-3 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
-          style={{ background: accent }}
-        >
-          Update
-        </button>
+    <AppChrome active="Dashboard" title="Settings">
+      <div className="grid grid-cols-[0.55fr_1.45fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div
+            className="flex items-center justify-between rounded-[8px] px-2 py-2 text-[10px] font-medium text-white"
+            style={{ background: accent }}
+          >
+            <span>Profile</span>
+            <span aria-hidden="true">👤</span>
+          </div>
+          <div className="mt-1 flex items-center justify-between rounded-[8px] px-2 py-2 text-[10px] text-[#666]">
+            <span>Appearance</span>
+            <span aria-hidden="true">🖥</span>
+          </div>
+        </div>
+        <div className="rounded-[12px] bg-white p-3 text-center shadow-sm">
+          <Avatar size={64} label="SA" />
+          <button type="button" className="mt-2 text-[10px] font-medium text-[#3B82F6]">
+            ✎ Edit Profile
+          </button>
+          <div className="mt-3 space-y-2 text-left text-[9px]">
+            {[
+              ['Name', 'Sara Ahmed'],
+              ['Phone number', '03315229496'],
+              ['Email ID', 'ahmedddturk@gmail.com'],
+            ].map(([label, value]) => (
+              <label key={label} className="block text-[#888]">
+                {label}
+                <input
+                  readOnly
+                  value={value}
+                  className="mt-0.5 w-full rounded-[8px] border px-2 py-1.5 text-[10px] text-[#222]"
+                  style={{ borderColor: line }}
+                />
+              </label>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="mt-3 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </AppChrome>
+  )
+}
+
+function AppearanceScreen() {
+  return (
+    <AppChrome active="Dashboard" title="Settings">
+      <div className="grid grid-cols-[0.55fr_1.45fr] gap-2">
+        <div className="rounded-[12px] bg-white p-2 shadow-sm">
+          <div className="flex items-center justify-between rounded-[8px] px-2 py-2 text-[10px] text-[#666]">
+            <span>Profile</span>
+            <span aria-hidden="true">👤</span>
+          </div>
+          <div
+            className="mt-1 flex items-center justify-between rounded-[8px] px-2 py-2 text-[10px] font-medium text-white"
+            style={{ background: accent }}
+          >
+            <span>Appearance</span>
+            <span aria-hidden="true">🖥</span>
+          </div>
+        </div>
+        <div className="rounded-[12px] bg-white p-3 shadow-sm">
+          <p className="text-[11px] font-semibold">Theme</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="rounded-[10px] border-2 p-2" style={{ borderColor: accent }}>
+              <div className="h-12 rounded-[6px] bg-[#f5f5f5]" />
+              <p className="mt-1 text-center text-[9px] font-medium">Light</p>
+            </div>
+            <div className="rounded-[10px] border p-2" style={{ borderColor: line }}>
+              <div className="h-12 rounded-[6px] bg-[#2a2a2a]" />
+              <p className="mt-1 text-center text-[9px] font-medium">Dark</p>
+            </div>
+          </div>
+          <p className="mt-3 text-[9px] text-[#888]">Text size</p>
+          <div className="relative mt-1 h-1.5 rounded-full bg-[#eee]">
+            <div className="absolute left-[18%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full" style={{ background: accent }} />
+          </div>
+          <p className="mt-3 text-[9px] text-[#888]">Language</p>
+          <div
+            className="mt-1 flex items-center justify-between rounded-[8px] border px-2 py-1.5 text-[10px]"
+            style={{ borderColor: line }}
+          >
+            <span>English</span>
+            <span>▾</span>
+          </div>
+          <button
+            type="button"
+            className="mt-3 w-full rounded-[8px] py-1.5 text-[10px] font-semibold text-white"
+            style={{ background: accent }}
+          >
+            Apply Changes
+          </button>
+        </div>
       </div>
     </AppChrome>
   )
@@ -779,14 +1364,14 @@ export function PosHifiDesign() {
 
       <FeatureBlock
         title="Dashboard"
-        body="Dashboard consists of Statistics, Total Sales, and Stock Management — plus the sidebar menu for easy navigation."
+        body="Dashboard consist of Statistics, Total Sales, and Stock Management, As well as the side bar menu for easy navigation."
         reverse
         screen={<DashboardScreen />}
       />
 
       <FeatureBlock
         title="Track your bills"
-        body="Record all your bills for a more effective system — with a digital bill copy that makes things easy for the shopkeeper."
+        body="Record all your bills to have a more effective and organized system for tracking customers with a digital bill copy that makes things easy for the shopkeeper."
         screen={<BillsScreen />}
       />
 
@@ -817,15 +1402,12 @@ export function PosHifiDesign() {
       />
 
       <div className="mx-auto max-w-[720px] px-5 py-10 text-center sm:px-8">
-        <span
-          className="inline-block rounded-full px-6 py-2 text-[18px] font-semibold text-white"
-          style={{ background: accent }}
-        >
-          New Bill
-        </span>
+        <h3 className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
+          New <span style={{ color: accent }}>Bill</span>
+        </h3>
         <p className="mx-auto mt-4 max-w-[560px] text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-          The New Bill button is accessible from the header in any tab. The process is divided into
-          three steps as follows.
+          The &apos;New Bill&apos; button is accessible from the header in any tab, facilitating quick and
+          efficient performance. The process is divided into three steps as follows.
         </p>
       </div>
 
@@ -837,14 +1419,14 @@ export function PosHifiDesign() {
 
       <FeatureBlock
         title="New Bill 2"
-        body="In this section, users can seamlessly add item details, ensuring a smooth process for bill calculation."
+        body="In this section, users can seamlessly add item details, ensuring a smooth and intuitive process for bill calculation."
         reverse
         screen={<NewBillScreen step={2} />}
       />
 
       <FeatureBlock
         title="New Bill 3"
-        body="In the final section, confirmation and payment method options appear — cash or card — before completing the transaction."
+        body="In the third and final section, the confirmation tab and payment method options will appear, allowing users to choose how to proceed with the payment or to cancel the transaction."
         screen={<NewBillScreen step={3} />}
       />
 
@@ -853,6 +1435,12 @@ export function PosHifiDesign() {
         body="Here, users can edit their personal information, such as their name, contact details, and profile image."
         reverse
         screen={<ProfileScreen />}
+      />
+
+      <FeatureBlock
+        title="Appearance"
+        body="In the Appearance menu, users can choose between dark and light modes for their comfort, as well as adjust text size and language settings."
+        screen={<AppearanceScreen />}
       />
     </div>
   )

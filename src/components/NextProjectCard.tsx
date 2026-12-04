@@ -4,7 +4,7 @@ import type { Project, TagTone } from '../data/content'
 const themeBg: Record<TagTone, string> = {
   blue: '#00A8C5',
   green: '#75B798',
-  orange: '#F39243',
+  orange: '#F49A4E',
 }
 
 /**

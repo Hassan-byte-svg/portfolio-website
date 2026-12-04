@@ -1165,7 +1165,7 @@ export function PosCaseStudy({
       </div>
 
       {nextProject ? (
-        <NextProjectCard project={nextProject} from={backTo} tone={project.tagTone} />
+        <NextProjectCard project={nextProject} from={backTo} tone="orange" />
       ) : null}
 
       <CaseStudyFloatControls tone={isDark ? 'dark' : 'orange'} />
