@@ -1,13 +1,10 @@
 /**
  * ThinkFlow mid-case-study block — ported from Downloads/case-study.html.
- * Problem/laptop stay on a fixed 1050 canvas; mint angled plate is full-bleed viewport width.
+ * Fixed 1050×3200 design canvas, scaled to container width (same technique as the HTML).
  */
 
-const STAGE_W = 1050
-const STAGE_H = 1400
-
-const MINT_W = 1440
-const MINT_H = 980
+const W = 1050
+const H = 3200
 
 function VsGlyph() {
   return (
@@ -95,182 +92,18 @@ function ToolCard({
   )
 }
 
-function AngledWorkspacePanel() {
-  return (
-    <div
-      className="absolute bg-white"
-      style={{
-        left: 220,
-        top: 40,
-        width: 1280,
-        height: 1180,
-        borderRadius: '0 0 0 40px',
-        transformOrigin: '0 100%',
-        transform: 'rotate(-15deg)',
-        boxShadow: '0 20px 60px rgba(40,90,70,.06)',
-      }}
-    >
-      <i className="absolute top-7 h-3.5 w-3.5 rounded-full" style={{ left: 17, background: '#ff4d4d' }} />
-      <i className="absolute top-7 h-3.5 w-3.5 rounded-full" style={{ left: 41, background: '#ffb81c' }} />
-      <i className="absolute top-7 h-3.5 w-3.5 rounded-full" style={{ left: 65, background: '#1fc15a' }} />
-      <div className="absolute top-0 h-full w-px bg-[#efefef]" style={{ left: 305 }} />
-
-      <span className="absolute whitespace-nowrap text-[23px] text-[#7b7b84]" style={{ left: 17, top: 78 }}>
-        Workspace
-      </span>
-
-      <div
-        className="absolute rounded-[14px]"
-        style={{ left: 12, top: 124, width: 292, height: 52, background: '#f2f2f7' }}
-      />
-      <i className="absolute h-[9px] w-[9px] rounded-full" style={{ left: 33, top: 145, background: '#2a8a6c' }} />
-      <i
-        className="absolute rounded-[5px] border-2 border-[#555]"
-        style={{ left: 58, top: 141, width: 18, height: 18 }}
-      />
-      <span
-        className="absolute whitespace-nowrap text-[20px] font-semibold text-[#111]"
-        style={{ left: 94, top: 141 }}
-      >
-        Product Design
-      </span>
-
-      <i className="absolute h-[9px] w-[9px] rounded-full" style={{ left: 33, top: 215, background: '#0e5f6a' }} />
-      <i
-        className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
-        style={{ left: 58, top: 211, width: 18, height: 18 }}
-      />
-      <span
-        className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]"
-        style={{ left: 94, top: 211 }}
-      >
-        Frontend
-      </span>
-
-      <i className="absolute h-[9px] w-[9px] rounded-full" style={{ left: 33, top: 273, background: '#1f7a62' }} />
-      <i
-        className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
-        style={{ left: 58, top: 269, width: 18, height: 18 }}
-      />
-      <span
-        className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]"
-        style={{ left: 94, top: 269 }}
-      >
-        Research
-      </span>
-
-      <i className="absolute h-[9px] w-[9px] rounded-full" style={{ left: 33, top: 331, background: '#f2c200' }} />
-      <i
-        className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
-        style={{ left: 58, top: 327, width: 18, height: 18 }}
-      />
-      <span
-        className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]"
-        style={{ left: 94, top: 327 }}
-      >
-        Marketing
-      </span>
-
-      <span className="absolute whitespace-nowrap text-[21px] text-[#777]" style={{ left: 31, top: 972 }}>
-        Create Workspace
-      </span>
-      <span
-        className="absolute whitespace-nowrap text-[30px] font-extralight text-[#777]"
-        style={{ left: 252, top: 970 }}
-      >
-        +
-      </span>
-
-      <span
-        className="absolute whitespace-nowrap text-[27px] font-semibold tracking-[-0.02em]"
-        style={{ left: 330, top: 105 }}
-      >
-        Product Design
-      </span>
-      <span
-        className="absolute h-8 rounded-full px-4 text-[15px] leading-8"
-        style={{ left: 342, top: 158, background: '#f0f0f4', color: '#444' }}
-      >
-        Apps
-      </span>
-      <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 442, top: 158 }}>
-        Layout
-      </span>
-      <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 545, top: 158 }}>
-        Settings
-      </span>
-
-      <span className="absolute whitespace-nowrap text-[13px] text-[#999]" style={{ left: 342, top: 222 }}>
-        Filter
-      </span>
-      <span
-        className="absolute h-8 rounded-full px-4 text-[15px] leading-8"
-        style={{ left: 415, top: 215, background: '#f0f0f4', color: '#555' }}
-      >
-        Verified
-      </span>
-      <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 520, top: 215 }}>
-        Running
-      </span>
-      <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 620, top: 215 }}>
-        Excluded
-      </span>
-
-      <ToolCard
-        left={341}
-        top={272}
-        title="Visual Studio"
-        badge="Primary"
-        badgeClass="bg-[#e2eefc] text-[#2b7de9]"
-        sub="Development · Pipeline"
-        live="● Recently Run"
-        icon="vs"
-        tags={[
-          { label: 'Active Use', className: 'bg-[#fdeed8] text-[#e8920e]', left: 300, top: 158 },
-          { label: 'Developer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 },
-          { label: 'Productive', className: 'bg-[#e0f6ea] text-[#1fa75a]', left: 132, top: 190 },
-        ]}
-      />
-      <ToolCard
-        left={341}
-        top={534}
-        title="Visual Studio"
-        badge="Not used"
-        badgeClass="bg-[#f0f0f4] text-[#888]"
-        sub="Development · Pipeline"
-        live="● Recently Run"
-        icon="vs"
-        tags={[
-          { label: 'Active Use', className: 'bg-[#fdeed8] text-[#e8920e]', left: 300, top: 158 },
-          { label: 'Developer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 },
-          { label: 'Productive', className: 'bg-[#e0f6ea] text-[#1fa75a]', left: 132, top: 190 },
-        ]}
-      />
-      <ToolCard
-        left={770}
-        top={272}
-        title="Figma"
-        sub="Design Tool"
-        icon="figma"
-        tags={[{ label: 'Designer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 }]}
-      />
-      <ToolCard left={770} top={534} title="Figma" icon="figma" />
-    </div>
-  )
-}
-
-function ProblemLaptopStage() {
+export function ThinkFlowDesignStage() {
   return (
     <div
       className="relative mx-auto w-full max-w-[1050px] overflow-hidden"
-      style={{ containerType: 'inline-size', aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
+      style={{ containerType: 'inline-size', aspectRatio: `${W} / ${H}` }}
     >
       <div
         className="absolute left-0 top-0 origin-top-left bg-white text-[#111]"
         style={{
-          width: STAGE_W,
-          height: STAGE_H,
-          transform: `scale(calc(100cqw / ${STAGE_W}))`,
+          width: W,
+          height: H,
+          transform: `scale(calc(100cqw / ${W}))`,
           fontFamily: 'inherit',
         }}
       >
@@ -379,6 +212,7 @@ function ProblemLaptopStage() {
             style={{ left: 135, top: 117, width: 690, height: 450 }}
           >
             <div className="flex h-full">
+              {/* Empty-state sidebar — matches SS2 */}
               <aside className="flex w-[148px] shrink-0 flex-col border-r border-[#eee] px-3.5 pt-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <i className="h-[7px] w-[7px] rounded-full" style={{ background: '#ff5f57' }} />
@@ -511,64 +345,206 @@ function ProblemLaptopStage() {
             aria-hidden="true"
           />
         </div>
-      </div>
-    </div>
-  )
-}
 
-/** Edge-to-edge mint plate — escapes the case-study shell. */
-function AngledMintFullBleed() {
-  return (
-    <div
-      className="case-study-screen relative left-1/2 mt-[clamp(2.5rem,6vw,5rem)] w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden"
-      style={{
-        containerType: 'inline-size',
-        aspectRatio: `${MINT_W} / ${MINT_H}`,
-        background: '#dfece5',
-      }}
-    >
-      <div
-        className="absolute left-0 top-0 origin-top-left"
-        style={{
-          width: MINT_W,
-          height: MINT_H,
-          transform: `scale(calc(100cqw / ${MINT_W}))`,
-        }}
-      >
-        <AngledWorkspacePanel />
-      </div>
-    </div>
-  )
-}
+        {/* ---------- Mint angled workspace ---------- */}
+        <div
+          className="case-study-screen absolute overflow-hidden"
+          style={{ left: 55, top: 1457, width: 960, height: 1416, background: '#dfece5' }}
+        >
+          <div
+            className="absolute bg-white"
+            style={{
+              left: 265,
+              top: 277,
+              width: 1100,
+              height: 1081,
+              borderRadius: '0 0 0 40px',
+              transformOrigin: '0 100%',
+              transform: 'rotate(-15deg)',
+              boxShadow: '0 20px 60px rgba(40,90,70,.06)',
+            }}
+          >
+            <i
+              className="absolute top-7 h-3.5 w-3.5 rounded-full"
+              style={{ left: 17, background: '#ff4d4d' }}
+            />
+            <i
+              className="absolute top-7 h-3.5 w-3.5 rounded-full"
+              style={{ left: 41, background: '#ffb81c' }}
+            />
+            <i
+              className="absolute top-7 h-3.5 w-3.5 rounded-full"
+              style={{ left: 65, background: '#1fc15a' }}
+            />
+            <div className="absolute top-0 h-full w-px bg-[#efefef]" style={{ left: 305 }} />
 
-function VisualIdentityBlock() {
-  return (
-    <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-4 md:grid-cols-[minmax(0,0.32fr)_minmax(0,1fr)] md:gap-[6%]">
-      <p className="text-[14px] font-normal text-[#222]">Visual Identity</p>
-      <div>
+            <span className="absolute whitespace-nowrap text-[23px] text-[#7b7b84]" style={{ left: 17, top: 78 }}>
+              Workspace
+            </span>
+
+            <div
+              className="absolute rounded-[14px]"
+              style={{ left: 12, top: 124, width: 292, height: 52, background: '#f2f2f7' }}
+            />
+            <i
+              className="absolute h-[9px] w-[9px] rounded-full"
+              style={{ left: 33, top: 145, background: '#2a8a6c' }}
+            />
+            <i
+              className="absolute rounded-[5px] border-2 border-[#555]"
+              style={{ left: 58, top: 141, width: 18, height: 18 }}
+            />
+            <span
+              className="absolute whitespace-nowrap text-[20px] font-semibold text-[#111]"
+              style={{ left: 94, top: 141 }}
+            >
+              Product Design
+            </span>
+
+            <i
+              className="absolute h-[9px] w-[9px] rounded-full"
+              style={{ left: 33, top: 215, background: '#0e5f6a' }}
+            />
+            <i
+              className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
+              style={{ left: 58, top: 211, width: 18, height: 18 }}
+            />
+            <span className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]" style={{ left: 94, top: 211 }}>
+              Frontend
+            </span>
+
+            <i
+              className="absolute h-[9px] w-[9px] rounded-full"
+              style={{ left: 33, top: 273, background: '#1f7a62' }}
+            />
+            <i
+              className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
+              style={{ left: 58, top: 269, width: 18, height: 18 }}
+            />
+            <span className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]" style={{ left: 94, top: 269 }}>
+              Research
+            </span>
+
+            <i
+              className="absolute h-[9px] w-[9px] rounded-full"
+              style={{ left: 33, top: 331, background: '#f2c200' }}
+            />
+            <i
+              className="absolute rounded-[5px] border-2 border-[#b8b8c0]"
+              style={{ left: 58, top: 327, width: 18, height: 18 }}
+            />
+            <span className="absolute whitespace-nowrap text-[20px] font-normal text-[#8a8a92]" style={{ left: 94, top: 327 }}>
+              Marketing
+            </span>
+
+            <span className="absolute whitespace-nowrap text-[21px] text-[#777]" style={{ left: 31, top: 972 }}>
+              Create Workspace
+            </span>
+            <span
+              className="absolute whitespace-nowrap text-[30px] font-extralight text-[#777]"
+              style={{ left: 252, top: 970 }}
+            >
+              +
+            </span>
+
+            <span
+              className="absolute whitespace-nowrap text-[27px] font-semibold tracking-[-0.02em]"
+              style={{ left: 330, top: 105 }}
+            >
+              Product Design
+            </span>
+            <span
+              className="absolute h-8 rounded-full px-4 text-[15px] leading-8"
+              style={{ left: 342, top: 158, background: '#f0f0f4', color: '#444' }}
+            >
+              Apps
+            </span>
+            <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 442, top: 158 }}>
+              Layout
+            </span>
+            <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 545, top: 158 }}>
+              Settings
+            </span>
+
+            <span className="absolute whitespace-nowrap text-[13px] text-[#999]" style={{ left: 342, top: 222 }}>
+              Filter
+            </span>
+            <span
+              className="absolute h-8 rounded-full px-4 text-[15px] leading-8"
+              style={{ left: 415, top: 215, background: '#f0f0f4', color: '#555' }}
+            >
+              Verified
+            </span>
+            <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 520, top: 215 }}>
+              Running
+            </span>
+            <span className="absolute h-8 rounded-full px-4 text-[15px] leading-8 text-[#999]" style={{ left: 620, top: 215 }}>
+              Excluded
+            </span>
+
+            <ToolCard
+              left={341}
+              top={272}
+              title="Visual Studio"
+              badge="Primary"
+              badgeClass="bg-[#e2eefc] text-[#2b7de9]"
+              sub="Development · Pipeline"
+              live="● Recently Run"
+              icon="vs"
+              tags={[
+                { label: 'Active Use', className: 'bg-[#fdeed8] text-[#e8920e]', left: 300, top: 158 },
+                { label: 'Developer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 },
+                { label: 'Productive', className: 'bg-[#e0f6ea] text-[#1fa75a]', left: 132, top: 190 },
+              ]}
+            />
+            <ToolCard
+              left={341}
+              top={534}
+              title="Visual Studio"
+              badge="Not used"
+              badgeClass="bg-[#f0f0f4] text-[#888]"
+              sub="Development · Pipeline"
+              live="● Recently Run"
+              icon="vs"
+              tags={[
+                { label: 'Active Use', className: 'bg-[#fdeed8] text-[#e8920e]', left: 300, top: 158 },
+                { label: 'Developer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 },
+                { label: 'Productive', className: 'bg-[#e0f6ea] text-[#1fa75a]', left: 132, top: 190 },
+              ]}
+            />
+            <ToolCard
+              left={770}
+              top={272}
+              title="Figma"
+              sub="Design Tool"
+              icon="figma"
+              tags={[{ label: 'Designer', className: 'bg-[#e2eefc] text-[#2b7de9]', left: 28, top: 190 }]}
+            />
+            <ToolCard left={770} top={534} title="Figma" icon="figma" />
+          </div>
+        </div>
+
+        {/* ---------- Visual identity ---------- */}
+        <p className="absolute text-[14px] font-normal text-[#222]" style={{ left: 55, top: 3033 }}>
+          Visual Identity
+        </p>
         <h2
-          className="text-[clamp(1.6rem,3.2vw,2.125rem)] font-normal leading-[1.32] tracking-[-0.025em]"
-          style={{ color: '#8d9099' }}
+          className="absolute whitespace-nowrap text-[34px] font-normal leading-[45px] tracking-[-0.025em]"
+          style={{ left: 345, top: 3025, width: 640, color: '#8d9099' }}
         >
           Building a Cohesive Experience
           <br />
           Through <b className="font-medium text-[#0d0d0d]">Typography and Color</b>
         </h2>
-        <p className="mt-4 max-w-[42rem] text-[14px] font-normal leading-[25px] text-[#555]">
-          A carefully crafted typography system and purposeful color palette work together to
-          establish visual hierarchy, enhance readability and strengthen brand identity.
+        <p
+          className="absolute whitespace-nowrap text-[14px] font-normal leading-[25px] text-[#555]"
+          style={{ left: 345, top: 3132, width: 680 }}
+        >
+          A carefully crafted typography system and purposeful color palette work together
+          <br />
+          to establish visual hierarchy, enhance readability and strengthen brand identity.
         </p>
       </div>
     </div>
-  )
-}
-
-export function ThinkFlowDesignStage() {
-  return (
-    <>
-      <ProblemLaptopStage />
-      <AngledMintFullBleed />
-      <VisualIdentityBlock />
-    </>
   )
 }
