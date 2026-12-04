@@ -573,73 +573,73 @@ export function AiReplyCaseStudy({
             </dl>
           </div>
 
-          {/* Your AI Assistant — Figma ss1: same CCW tilt, arrow bot → title */}
-          <div className="relative mx-auto h-[440px] w-full max-w-[500px] lg:mx-0 lg:ml-auto">
+          {/* Your AI Assistant — match Figma ss1 composition */}
+          <div className="relative mx-auto h-[430px] w-full max-w-[480px] lg:mx-0 lg:ml-auto">
             <p
-              className="absolute left-[18%] top-[1%] z-20 text-[16px] font-bold tracking-[-0.01em] text-white sm:text-[18px]"
-              style={{ transform: 'rotate(-10deg)' }}
+              className="absolute left-[14%] top-[0%] z-20 whitespace-nowrap text-[15px] font-bold text-white sm:text-[16px]"
+              style={{ transform: 'rotate(-9deg)' }}
             >
               Your AI Assistant
             </p>
 
-            {/* Hand-drawn curve from robot up to the title */}
+            {/* Curved arrow: robot → title */}
             <svg
-              className="pointer-events-none absolute left-[36%] top-[0%] z-10 h-[42%] w-[40%]"
-              viewBox="0 0 160 160"
+              className="pointer-events-none absolute left-[32%] top-[1%] z-10 h-[40%] w-[44%]"
+              viewBox="0 0 170 150"
               fill="none"
               aria-hidden="true"
             >
               <path
-                d="M78 148C118 128 138 78 96 28"
-                stroke={accent}
-                strokeWidth="3"
+                d="M86 142C128 118 152 72 112 26"
+                stroke="#3B82F6"
+                strokeWidth="2.8"
                 strokeLinecap="round"
               />
               <path
-                d="M84 18l12 22M84 18l28 8"
-                stroke={accent}
-                strokeWidth="3"
+                d="M98 14l-2 24M98 14l26 10"
+                stroke="#3B82F6"
+                strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
 
-            {/* Incoming — behind, top-left */}
+            {/* Incoming Message — back, top-left */}
             <div
-              className="absolute left-[0%] top-[18%] z-[1] w-[68%] rounded-[14px] border px-5 pb-6 pt-4 shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+              className="absolute left-[0%] top-[16%] z-[1] w-[70%] rounded-[12px] border px-5 pb-5 pt-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
               style={{
-                transform: 'rotate(-10deg)',
-                borderColor: accent,
-                background: '#2A3348',
+                transform: 'rotate(-9deg)',
+                borderColor: '#3B82F6',
+                background: '#2D364D',
               }}
             >
-              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.72)' }}>
+              <p className="text-[11px] font-normal" style={{ color: 'rgba(255,255,255,0.7)' }}>
                 Incoming Message
               </p>
-              <p className="mt-1.5 text-[17px] font-normal leading-snug text-white">
+              <p className="mt-1 text-[16px] font-normal leading-snug text-white sm:text-[17px]">
                 Hello how are you doing?
               </p>
             </div>
 
-            {/* Bot reply — front, bottom-right, same tilt */}
+            {/* Bot Reply — front, bottom-right, same tilt */}
             <div
-              className="absolute right-[1%] top-[50%] z-[2] w-[72%] rounded-[14px] border px-5 pb-5 pt-8 shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+              className="absolute right-[0%] top-[48%] z-[2] w-[74%] rounded-[12px] border px-5 pb-5 pt-7 shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
               style={{
-                transform: 'rotate(-10deg)',
-                borderColor: accent,
-                background: '#2A3348',
+                transform: 'rotate(-9deg)',
+                borderColor: '#3B82F6',
+                background: '#2D364D',
               }}
             >
-              <p className="text-[12px] font-normal" style={{ color: 'rgba(255,255,255,0.72)' }}>
+              <p className="text-[11px] font-normal" style={{ color: 'rgba(255,255,255,0.7)' }}>
                 Bot Reply
               </p>
-              <p className="mt-1.5 text-[17px] font-normal leading-snug text-white">
+              <p className="mt-1 text-[16px] font-normal leading-snug text-white sm:text-[17px]">
                 Hi, thanks i am doing great what about you? do yo have any plans?
               </p>
             </div>
 
-            <div className="absolute left-[46%] top-[40%] z-30 -translate-x-1/2">
-              <AiAssistantBot className="h-[70px] w-[70px] shadow-[0_8px_24px_rgba(0,0,0,0.4)]" />
+            <div className="absolute left-[44%] top-[38%] z-30 -translate-x-1/2">
+              <AiAssistantBot className="h-[68px] w-[68px] shadow-[0_8px_22px_rgba(0,0,0,0.35)]" />
             </div>
           </div>
         </div>
