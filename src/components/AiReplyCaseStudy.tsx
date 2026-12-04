@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '../data/content'
 import { useTheme } from '../theme/ThemeProvider'
-import { AiAssistantBot } from './AiAssistantBot'
 import {
   AiReplySettingsScreen,
   AutoReplyContactsScreen,
@@ -426,6 +425,146 @@ function ControlPhone() {
   )
 }
 
+/**
+ * AI Assistant hero diagram — exact layout from Downloads/index.html (703×343 stage).
+ * Right crop (x≈440+) scaled with container queries; .case-study-screen keeps card colors in light mode.
+ */
+function AiAssistantDiagram() {
+  const DW = 263
+  const DH = 270
+  return (
+    <div
+      className="relative mx-auto w-full max-w-[340px] lg:mx-0 lg:ml-auto lg:max-w-[380px]"
+      style={{ containerType: 'inline-size', aspectRatio: `${DW} / ${DH}` }}
+    >
+      <div
+        className="absolute left-0 top-0"
+        style={{
+          width: DW,
+          height: DH,
+          transform: `scale(calc(100cqw / ${DW}))`,
+          transformOrigin: 'top left',
+        }}
+      >
+        {/* Title outside .case-study-screen → light mode flips to black */}
+        <p
+          className="pointer-events-none absolute z-20 whitespace-nowrap font-bold leading-none text-white"
+          style={{ left: 38, top: 8, fontSize: 12 }}
+        >
+          Your AI Assistant
+        </p>
+
+        <div className="case-study-screen absolute inset-0 overflow-hidden">
+          <svg
+            className="pointer-events-none absolute inset-0 z-[5]"
+            width={DW}
+            height={DH}
+            viewBox="440 40 263 270"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M585 143 C 640 125, 640 75, 600 50"
+              stroke="#1f6fff"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M601 40 L 589 48 L 603 55"
+              stroke="#1f6fff"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+          </svg>
+
+          <div
+            className="absolute z-[1]"
+            style={{
+              left: 0,
+              top: 46,
+              width: 208,
+              height: 70,
+              background: '#363c4f',
+              border: '2px solid #2f7bff',
+              borderRadius: 6,
+              transform: 'rotate(-3deg)',
+              transformOrigin: 'center',
+              padding: '10px 0 0 18px',
+            }}
+          >
+            <small className="block text-[10.5px] leading-none" style={{ color: '#b7bac6' }}>
+              Incoming Message
+            </small>
+            <p
+              className="mt-[5px] whitespace-nowrap text-[13px] font-medium tracking-[-0.01em] text-white"
+              style={{ lineHeight: '22px' }}
+            >
+              Hello how are you doing?
+            </p>
+          </div>
+
+          <div
+            className="absolute z-[2]"
+            style={{
+              left: 23,
+              top: 98,
+              width: 217,
+              height: 128,
+              background: '#363c4f',
+              border: '2px solid #2f7bff',
+              borderRadius: 6,
+              transform: 'rotate(-3deg)',
+              transformOrigin: 'center',
+              padding: '42px 0 0 16px',
+            }}
+          >
+            <small className="block text-[10.5px] leading-none" style={{ color: '#b7bac6' }}>
+              Bot Reply
+            </small>
+            <p
+              className="mt-[5px] text-[13px] font-medium tracking-[-0.02em] text-white"
+              style={{ lineHeight: '23px' }}
+            >
+              Hi, thanks i am doing great what
+              <br />
+              about you? do yo have any
+              <br />
+              plans?
+            </p>
+          </div>
+
+          <div
+            className="absolute z-[4] flex items-center justify-center rounded-full"
+            style={{
+              left: 95,
+              top: 90,
+              width: 46,
+              height: 46,
+              background: '#3f465b',
+              border: '3px solid #000',
+            }}
+            aria-hidden="true"
+          >
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <line x1="20" y1="7" x2="20" y2="11" stroke="#e6e9f2" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="20" cy="6.5" r="2" fill="#e6e9f2" />
+              <rect x="11" y="11" width="18" height="15" rx="5" fill="#e6e9f2" />
+              <rect x="7" y="16" width="3" height="6" rx="1.5" fill="#e6e9f2" />
+              <rect x="30" y="16" width="3" height="6" rx="1.5" fill="#e6e9f2" />
+              <circle cx="16" cy="18" r="2" fill="#3f465b" />
+              <circle cx="24" cy="18" r="2" fill="#3f465b" />
+              <rect x="15" y="22" width="10" height="2" rx="1" fill="#3f465b" />
+              <rect x="14" y="27" width="12" height="5" rx="2" fill="#e6e9f2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function PersonaCard({
   name,
   tone,
@@ -573,90 +712,7 @@ export function AiReplyCaseStudy({
             </dl>
           </div>
 
-          {/* Your AI Assistant — dark diagram (double-inverts in light mode so cards stay as designed) */}
-          <div className="relative mx-auto h-[400px] w-full max-w-[440px] lg:mx-0 lg:ml-auto">
-            {/* Title sits outside .case-study-screen so light mode flips it to black on white */}
-            <p
-              className="absolute z-20 whitespace-nowrap text-[15px] font-bold leading-none text-white"
-              style={{
-                left: 52,
-                top: 10,
-                transform: 'rotate(-10deg)',
-                transformOrigin: 'left center',
-              }}
-            >
-              Your AI Assistant
-            </p>
-
-            <div className="case-study-screen absolute inset-0 overflow-hidden rounded-[4px]">
-              <svg
-                className="pointer-events-none absolute inset-0 z-[25] h-full w-full overflow-visible"
-                viewBox="0 0 440 400"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M223 155C270 125 285 78 195 38"
-                  stroke="#3B82F6"
-                  strokeWidth="2.75"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M195 38L185 52M195 38L212 50"
-                  stroke="#3B82F6"
-                  strokeWidth="2.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              <div
-                className="absolute z-[1] rounded-[12px] border-[1.5px]"
-                style={{
-                  left: 10,
-                  top: 58,
-                  width: 298,
-                  transform: 'rotate(-10deg)',
-                  borderColor: '#3B82F6',
-                  background: '#2D364D',
-                  padding: '20px 24px 24px',
-                  boxShadow: '0 12px 32px rgba(0,0,0,0.4)',
-                }}
-              >
-                <p className="m-0 text-[12px] leading-none" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                  Incoming Message
-                </p>
-                <p className="m-0 mt-[8px] text-[17px] leading-[1.35] text-white">
-                  Hello how are you doing?
-                </p>
-              </div>
-
-              <div
-                className="absolute z-[2] rounded-[12px] border-[1.5px]"
-                style={{
-                  left: 108,
-                  top: 190,
-                  width: 312,
-                  transform: 'rotate(-10deg)',
-                  borderColor: '#3B82F6',
-                  background: '#2D364D',
-                  padding: '32px 24px 24px',
-                  boxShadow: '0 12px 32px rgba(0,0,0,0.4)',
-                }}
-              >
-                <p className="m-0 text-[12px] leading-none" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                  Bot Reply
-                </p>
-                <p className="m-0 mt-[8px] text-[17px] leading-[1.35] text-white">
-                  Hi, thanks i am doing great what about you? do yo have any plans?
-                </p>
-              </div>
-
-              <div className="absolute z-30" style={{ left: 188, top: 142 }}>
-                <AiAssistantBot className="h-[70px] w-[70px] shadow-[0_8px_20px_rgba(0,0,0,0.4)]" />
-              </div>
-            </div>
-          </div>
+          <AiAssistantDiagram />
         </div>
       </header>
 
