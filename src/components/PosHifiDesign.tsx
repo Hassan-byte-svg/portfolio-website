@@ -448,8 +448,8 @@ export function ComponentsKit() {
 const logoOrange = '#F0924C'
 
 /**
- * Official BABER AUTOS mark — car + speed-B wordmark + AUTOS.
- * Inline SVG keeps the brand mark crisp without a raster dependency.
+ * Official BABER AUTOS mark — car + readable BABER wordmark + AUTOS.
+ * Path-drawn letters previously rendered like “PADLA”; use real text.
  */
 function BaberLogo({
   className = 'mb-3 px-1',
@@ -458,11 +458,11 @@ function BaberLogo({
   className?: string
   height?: number
 }) {
-  const width = Math.round(height * 2.4)
+  const width = Math.round(height * 2.2)
   return (
     <div className={`flex w-full justify-center ${className}`}>
       <svg
-        viewBox="0 0 240 100"
+        viewBox="0 0 260 110"
         width={width}
         height={height}
         className="mx-auto block"
@@ -470,33 +470,45 @@ function BaberLogo({
         role="img"
         aria-label="BABER AUTOS"
       >
+        {/* Car outline sitting above BABER */}
         <g fill="none" stroke={logoOrange} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M28 38c18-16 48-22 78-18 22 3 42 12 58 22l18-6 8 10-14 8c2 4 3 8 2 12H40c-2-6-4-12-6-18l-10 4 4-14z" />
-          <path d="M52 54h108" />
-          <path d="M168 42l14-10M186 48l12-6" />
+          <path d="M42 42c8-10 24-20 44-24 22-4 48-2 70 8 16 7 32 18 46 26l14-5 5 7-11 5c1 3 1.5 6 1 9H54c-2-4-4-8-6-12l-10 2 4-16z" />
+          <path d="M68 54h110" />
         </g>
+
+        {/* Speed streaks attached to the leading B */}
         <g fill={logoOrange}>
-          <path d="M18 62h10v22H18z" />
-          <path d="M18 62h18c6 0 10 3 10 8s-4 8-10 8H28v6h-10V62zm10 4v8h7c3 0 5-1.5 5-4s-2-4-5-4h-7z" />
-          <path d="M52 62h10l8 22h-10l-1.2-4H55l-1.2 4H44l8-22zm3.2 12h4.6L58 66l-2.8 8z" />
-          <path d="M78 62h18c7 0 12 4 12 11s-5 11-12 11H78V62zm10 6v10h7c3.5 0 6-2 6-5s-2.5-5-6-5h-7z" />
-          <path d="M116 62h10v16h14v6h-24V62z" />
-          <path d="M148 62h10l8 22h-10l-1.2-4h-5.6L148 84h-10l8-22zm3.2 12h4.6L154 66l-2.8 8z" />
+          <path d="M8 64h26l-4 3.2H8z" />
+          <path d="M4 74h30l-4 3.2H4z" />
+          <path d="M8 84h26l-4 3.2H8z" />
         </g>
-        <line x1="48" y1="92" x2="88" y2="92" stroke={logoOrange} strokeWidth="2" strokeLinecap="round" />
+
         <text
-          x="120"
-          y="96"
+          x="36"
+          y="88"
+          fill={logoOrange}
+          fontSize="40"
+          fontFamily="Arial Black, Impact, Arial, sans-serif"
+          fontWeight="900"
+          letterSpacing="0.02em"
+        >
+          BABER
+        </text>
+
+        <line x1="52" y1="100" x2="88" y2="100" stroke={logoOrange} strokeWidth="1.8" strokeLinecap="round" />
+        <text
+          x="130"
+          y="104"
           textAnchor="middle"
           fill={logoOrange}
           fontSize="12"
-          fontFamily="system-ui, sans-serif"
-          fontWeight="500"
-          letterSpacing="0.28em"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="600"
+          letterSpacing="0.38em"
         >
           AUTOS
         </text>
-        <line x1="152" y1="92" x2="192" y2="92" stroke={logoOrange} strokeWidth="2" strokeLinecap="round" />
+        <line x1="172" y1="100" x2="208" y2="100" stroke={logoOrange} strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     </div>
   )
