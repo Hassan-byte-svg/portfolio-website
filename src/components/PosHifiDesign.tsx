@@ -15,7 +15,6 @@ const muted = '#666666'
 const line = '#E8E8E8'
 const canvas = '#F0F0F0'
 const dash = '#E8D4FF'
-const FIGMA_ASSETS = '/assets/images/projects/pde-auto-group/figma'
 
 function PillLabel({ children }: { children: string }) {
   return (
@@ -414,12 +413,11 @@ export function ComponentsKit() {
   )
 }
 
-const BABER_LOGO = '/assets/images/projects/pde-auto-group/baber-autos-logo.png'
 const logoOrange = '#E8A15B'
 
 /**
  * Official BABER AUTOS mark — car + speed-B wordmark + AUTOS.
- * Prefer the brand PNG; SVG fallback keeps the same layout if the asset fails.
+ * Inline SVG keeps the brand mark crisp without a raster dependency.
  */
 function BaberLogo({
   className = 'mb-3 px-1',
@@ -431,25 +429,11 @@ function BaberLogo({
   const width = Math.round(height * 2.4)
   return (
     <div className={`flex w-full justify-center ${className}`}>
-      <img
-        src={BABER_LOGO}
-        alt="BABER AUTOS"
-        width={width}
-        height={height}
-        draggable={false}
-        className="block object-contain object-center"
-        style={{ width: '100%', maxWidth: width, height: 'auto', aspectRatio: '2.4 / 1' }}
-        onError={(event) => {
-          event.currentTarget.style.display = 'none'
-          const sibling = event.currentTarget.nextElementSibling
-          if (sibling instanceof HTMLElement) sibling.style.display = 'block'
-        }}
-      />
       <svg
         viewBox="0 0 240 100"
         width={width}
         height={height}
-        className="mx-auto hidden"
+        className="mx-auto block"
         style={{ width: '100%', maxWidth: width, height: 'auto' }}
         role="img"
         aria-label="BABER AUTOS"
@@ -531,24 +515,15 @@ const navIcons: Record<string, ReactNode> = {
   ),
 }
 
-function TabletShell({
-  src,
-  alt,
-}: {
-  src: string
-  alt: string
-}) {
+function TabletShell({ children }: { children: ReactNode }) {
   return (
-    <figure className="mx-auto w-full max-w-[682px]">
-      <img
-        src={src}
-        alt={alt}
-        width={682}
-        height={497}
-        loading="lazy"
-        className="block h-auto w-full"
-      />
-    </figure>
+    <CaseStudyScreen plate="transparent" radius={28} className="mx-auto w-full max-w-[640px]">
+      <div className="rounded-[28px] border-[10px] border-[#1a1a1a] bg-[#1a1a1a] shadow-xl">
+        <div className="overflow-hidden rounded-[18px]" style={{ background: canvas }}>
+          {children}
+        </div>
+      </div>
+    </CaseStudyScreen>
   )
 }
 
@@ -641,12 +616,12 @@ function FeatureBlock({
   title,
   body,
   imageFirst = false,
-  image,
+  screen,
 }: {
   title: string
   body: string
   imageFirst?: boolean
-  image: string
+  screen: ReactNode
 }) {
   return (
     <div
@@ -661,10 +636,7 @@ function FeatureBlock({
         </p>
       </div>
       <div className={imageFirst ? 'lg:order-1' : undefined}>
-        <TabletShell
-          src={`${FIGMA_ASSETS}/${image}`}
-          alt={`${title} tablet interface`}
-        />
+        <TabletShell>{screen}</TabletShell>
       </div>
     </div>
   )
@@ -1729,7 +1701,7 @@ export function PosHifiDesign() {
         title="Log In"
         body="User will add their name and password provided by the company for easy access."
         imageFirst
-        image="screen-login.png"
+        screen={<LoginScreen />}
       />
 
       <div className="mx-auto max-w-[720px] px-5 pb-2 pt-6 text-center sm:px-8">
@@ -1751,39 +1723,39 @@ export function PosHifiDesign() {
         title="Dashboard"
         body="Dashboard consist of Statistics, Total Sales, and Stock Management, As well as the side bar menu for easy navigation."
         imageFirst
-        image="screen-dashboard.png"
+        screen={<DashboardScreen />}
       />
 
       <FeatureBlock
         title="Track your bills"
         body="Record all your bills to have a more effective and organized system for tracking customers with a digital bill copy that makes things easy for the shopkeeper."
-        image="screen-bills.png"
+        screen={<BillsScreen />}
       />
 
       <FeatureBlock
         title="Stay On Top Of Customer Data"
         body="Track each customer's average order value, previous bills, items bought, and previous messages."
         imageFirst
-        image="screen-customers.png"
+        screen={<CustomersScreen />}
       />
 
       <FeatureBlock
         title="Manage Inventory"
         body="Effortlessly categorize and track all your inventory dynamically."
-        image="screen-inventory.png"
+        screen={<InventoryScreen />}
       />
 
       <FeatureBlock
         title="Sales"
         body="Maintain and categorize your sales to manage your accounts effectively."
-        image="screen-sales.png"
+        screen={<SalesScreen />}
       />
 
       <FeatureBlock
         title="Messages"
         body="Reach out to customers with messages and new offers and maintain relationships."
         imageFirst
-        image="screen-messages.png"
+        screen={<MessagesScreen />}
       />
 
       <div className="mx-auto max-w-[720px] px-5 py-10 text-center sm:px-8">
@@ -1799,35 +1771,35 @@ export function PosHifiDesign() {
       <FeatureBlock
         title="New Bill"
         body="The first tab is dedicated to adding customer details, enabling efficient customer tracking and management."
-        image="screen-newbill-1.png"
+        screen={<NewBillScreen step={1} />}
       />
 
       <FeatureBlock
         title="New Bill 2"
         body="In this section, users can seamlessly add item details, ensuring a smooth and intuitive process for bill calculation."
         imageFirst
-        image="screen-newbill-2.png"
+        screen={<NewBillScreen step={2} />}
       />
 
       <FeatureBlock
         title="New Bill 3"
         body="In the third and final section, the confirmation tab and payment method options will appear, allowing users to choose how to proceed with the payment or to cancel the transaction."
         imageFirst
-        image="screen-newbill-3.png"
+        screen={<NewBillScreen step={3} />}
       />
 
       <FeatureBlock
         title="Profile"
         body="Here, users can edit their personal information, such as their name, contact details, and profile image."
         imageFirst
-        image="screen-profile.png"
+        screen={<ProfileScreen />}
       />
 
       <FeatureBlock
         title="Appearance"
         body="In the Appearance menu, users can choose between dark and light modes for their comfort, as well as adjust text size and language settings."
         imageFirst
-        image="screen-appearance.png"
+        screen={<AppearanceScreen />}
       />
     </div>
   )

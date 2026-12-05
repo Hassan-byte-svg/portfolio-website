@@ -1,14 +1,12 @@
 const accent = '#F5A623'
 const peach = '#FFF3E0'
 
-const IMG = '/assets/images/projects/pde-auto-group/figma'
-
 type Bubble = { text: string }
 
 type EmpathyPersona = {
   name: string
   pronoun: 'she' | 'he'
-  avatar: string
+  initials: string
   think: Bubble[]
   feel: Bubble[]
   say: Bubble[]
@@ -19,7 +17,7 @@ const personas: EmpathyPersona[] = [
   {
     name: 'Sara',
     pronoun: 'she',
-    avatar: `${IMG}/persona-sara.png`,
+    initials: 'SA',
     think: [
       { text: 'Thinks about delivering top-notch service and ensuring customer satisfaction.' },
       { text: 'Considers ways to streamline workshop operations for better efficiency.' },
@@ -40,7 +38,7 @@ const personas: EmpathyPersona[] = [
   {
     name: 'Ahmed',
     pronoun: 'he',
-    avatar: `${IMG}/persona-ahmed.png`,
+    initials: 'AH',
     think: [
       {
         text: 'Considers the reputation and reliability of different auto repair shops when seeking maintenance and repair services.',
@@ -132,14 +130,13 @@ function EmpathyDiagram({ persona }: { persona: EmpathyPersona }) {
 
         {/* Avatar */}
         <div className="col-start-2 row-start-2 flex items-center justify-center">
-          <img
-            src={persona.avatar}
-            alt=""
-            width={148}
-            height={148}
-            className="h-[148px] w-[148px] rounded-full object-cover object-top"
-            style={{ boxShadow: `0 0 0 6px ${accent}` }}
-          />
+          <div
+            className="flex h-[148px] w-[148px] items-center justify-center rounded-full text-[38px] font-semibold text-white"
+            style={{ background: accent, boxShadow: `0 0 0 6px ${peach}` }}
+            aria-label={persona.name}
+          >
+            {persona.initials}
+          </div>
         </div>
 
         {/* Feel */}
@@ -158,14 +155,13 @@ function EmpathyDiagram({ persona }: { persona: EmpathyPersona }) {
       {/* Mobile stacked */}
       <div className="space-y-8 md:hidden">
         <div className="flex justify-center">
-          <img
-            src={persona.avatar}
-            alt=""
-            width={120}
-            height={120}
-            className="h-[120px] w-[120px] rounded-full object-cover object-top"
-            style={{ boxShadow: `0 0 0 5px ${accent}` }}
-          />
+          <div
+            className="flex h-[120px] w-[120px] items-center justify-center rounded-full text-[32px] font-semibold text-white"
+            style={{ background: accent, boxShadow: `0 0 0 5px ${peach}` }}
+            aria-label={persona.name}
+          >
+            {persona.initials}
+          </div>
         </div>
         {(
           [

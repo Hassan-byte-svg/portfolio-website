@@ -15,8 +15,6 @@ import { NextProjectCard } from './NextProjectCard'
 /** Figma frame is 1200 wide — backgrounds run full-bleed, content sits in this shell. */
 const shell = 'mx-auto w-full max-w-[1200px] px-[clamp(1.25rem,3vw,3rem)]'
 
-const IMG = '/assets/images/projects/ai-supply-management/figma2'
-
 const accent = '#2F80FF'
 const amber = '#F5A524'
 const bgBlack = '#000000'
@@ -67,6 +65,56 @@ const loopSteps = [
   { n: '03', title: 'RESPONSE', body: 'Generate the AI response.' },
   { n: '04', title: 'SEND', body: 'Transmit the final response.' },
 ] as const
+
+function AutomationLoop() {
+  const nodes = [
+    { label: 'MESSAGE', position: 'left-1/2 top-0 -translate-x-1/2' },
+    { label: 'AI', position: 'right-0 top-1/2 -translate-y-1/2' },
+    { label: 'RESPONSE', position: 'bottom-0 left-1/2 -translate-x-1/2' },
+    { label: 'SEND', position: 'left-0 top-1/2 -translate-y-1/2' },
+  ] as const
+
+  return (
+    <div
+      className="relative mx-auto aspect-square w-full max-w-[400px]"
+      role="img"
+      aria-label="Automation loop: Message, AI, Response, Send"
+    >
+      <svg className="absolute inset-[12%] h-[76%] w-[76%]" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <defs>
+          <marker id="automation-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0 0L8 4L0 8Z" fill={accent} />
+          </marker>
+          <radialGradient id="automation-glow">
+            <stop offset="0" stopColor={accent} stopOpacity="0.2" />
+            <stop offset="1" stopColor={accent} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="112" fill="url(#automation-glow)" />
+        <path d="M150 28a122 122 0 01122 122" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
+        <path d="M272 150a122 122 0 01-122 122" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
+        <path d="M150 272A122 122 0 0128 150" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
+        <path d="M28 150A122 122 0 01150 28" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
+        <circle cx="150" cy="150" r="45" fill="#10182d" stroke="rgba(255,255,255,0.22)" />
+        <path d="M132 150h36M150 132v36" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+      </svg>
+      {nodes.map((node, index) => (
+        <div
+          key={node.label}
+          className={`absolute ${node.position} flex h-[82px] w-[82px] flex-col items-center justify-center rounded-full border bg-[#111827] text-center shadow-[0_0_30px_rgba(47,128,255,0.18)] sm:h-[92px] sm:w-[92px]`}
+          style={{ borderColor: accent }}
+        >
+          <span className="text-[10px] font-light tracking-[0.12em]" style={{ color: textDim }}>
+            0{index + 1}
+          </span>
+          <span className="mt-1 text-[11px] font-semibold tracking-[0.08em] text-white sm:text-[12px]">
+            {node.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 const risks = [
   'Wrong tone',
@@ -705,14 +753,7 @@ export function AiReplyCaseStudy({
         </p>
 
         <div className="mt-14 grid items-center gap-10 md:grid-cols-[400px_minmax(0,1fr)] md:gap-8 lg:ml-[10%] lg:grid-cols-[400px_minmax(0,360px)]">
-          <img
-            src={`${IMG}/loop.png`}
-            alt="Automation loop: message, AI, response, send"
-            width={400}
-            height={420}
-            loading="lazy"
-            className="mx-auto h-auto w-full max-w-[400px]"
-          />
+          <AutomationLoop />
           <ol className="space-y-4">
             {loopSteps.map((s) => (
               <li key={s.n} className="flex items-center gap-4">

@@ -4,12 +4,10 @@ import { useTheme } from '../theme/ThemeProvider'
 import { CaseStudyFloatControls } from './CaseStudyFloatControls'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
-import { PosHifiDesign } from './PosHifiDesign'
+import { ComponentsKit, PosHifiDesign } from './PosHifiDesign'
 import { PosEmpathyMaps } from './PosEmpathyMaps'
+import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
-
-const FIGMA_IMG = '/assets/images/projects/pde-auto-group/figma'
-const PERSONA_IMG = FIGMA_IMG
 
 const accent = '#F5A623'
 const peach = '#FFF3E0'
@@ -282,6 +280,51 @@ export function CustomerFlowMap() {
             </>
           }
         />
+        <FlowDown />
+        <FlowCircle label="End" />
+      </div>
+    </div>
+  )
+}
+
+/** Employee billing flow from receiving an order through stock checks and confirmation. */
+export function EmployeeFlowMap() {
+  return (
+    <div className="mx-auto mt-10 w-full max-w-[720px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[560px] flex-col items-center">
+        <FlowCircle label="Start" />
+        <FlowDown />
+        <FlowRect label="Receive customer order" />
+        <FlowDown />
+        <FlowRect label="Check inventory" />
+        <FlowDown />
+
+        <div className="relative mb-4 flex w-full items-center justify-center">
+          <div className="relative">
+            <FlowDiamond label="Items in stock?" />
+            <FlowYesDown />
+            <FlowNo side="right" />
+          </div>
+          <div className="absolute left-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
+            <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
+            <div className="flex flex-col items-center">
+              <FlowRect label="Request item from supplier" className="min-w-[150px] max-w-[180px]" />
+              <FlowDown />
+              <FlowRect label="Update inventory" className="min-w-[150px] max-w-[180px]" />
+            </div>
+          </div>
+        </div>
+        <FlowDown />
+
+        <FlowRect label="Create New Bill" />
+        <FlowDown />
+        <FlowRect label="Enter customer details" />
+        <FlowDown />
+        <FlowRect label="Add items and quantities" />
+        <FlowDown />
+        <FlowRect label="Select payment method" />
+        <FlowDown />
+        <FlowRect label="Confirm bill" />
         <FlowDown />
         <FlowCircle label="End" />
       </div>
@@ -582,7 +625,7 @@ const findings = [
 const personas = [
   {
     name: 'Sara Ahmed',
-    avatar: `${PERSONA_IMG}/persona-sara.png`,
+    initials: 'SA',
     quote:
       'I strive for excellence in every repair, but sourcing specific parts promptly is crucial; delays in availability hinder my efficiency.',
     meta: [
@@ -616,7 +659,7 @@ const personas = [
   },
   {
     name: 'Ahmed Car Enthusiast',
-    avatar: `${PERSONA_IMG}/persona-ahmed.png`,
+    initials: 'AH',
     quote:
       "I'm dedicated to maintaining peak performance for my sports car, but finding a reliable service that fits my busy schedule is a constant challenge.",
     meta: [
@@ -737,13 +780,7 @@ export function PosCaseStudy({
       {/* Aim / Problem / Scope — staggered like the Framer case study */}
       <section className="mx-auto max-w-[920px] space-y-16 px-5 py-10 sm:px-8 sm:space-y-20">
         <div className="flex max-w-[540px] gap-4">
-          <img
-            src={`${FIGMA_IMG}/icon-aim.png`}
-            alt=""
-            width={46}
-            height={56}
-            className="h-14 w-auto shrink-0 object-contain"
-          />
+          <FlagIcon />
           <div>
             <h2 className="text-[22px] font-medium" style={{ color: accent }}>
               Aim:
@@ -756,13 +793,7 @@ export function PosCaseStudy({
         </div>
 
         <div className="ml-auto flex max-w-[560px] gap-4 sm:mr-[4%]">
-          <img
-            src={`${FIGMA_IMG}/icon-problem.png`}
-            alt=""
-            width={56}
-            height={118}
-            className="h-[72px] w-auto shrink-0 object-contain"
-          />
+          <ProblemIcon />
           <div>
             <h2 className="text-[22px] font-medium" style={{ color: accent }}>
               Problem Statement:
@@ -779,13 +810,7 @@ export function PosCaseStudy({
         </div>
 
         <div className="flex max-w-[560px] gap-4 sm:ml-[2%]">
-          <img
-            src={`${FIGMA_IMG}/icon-scope.png`}
-            alt=""
-            width={60}
-            height={66}
-            className="h-[66px] w-auto shrink-0 object-contain"
-          />
+          <ScopeIcon />
           <div>
             <h2 className="text-[22px] font-medium" style={{ color: accent }}>
               Scope:
@@ -803,16 +828,39 @@ export function PosCaseStudy({
         </div>
       </section>
 
-      {/* Design Process — exact Figma visual */}
+      {/* Design Process */}
       <section className="mx-auto max-w-[920px] px-5 py-14 text-center sm:px-8">
         <AccentHeading>Design Process</AccentHeading>
-        <img
-          src={`${FIGMA_IMG}/design-process.png`}
-          alt="Design process: Empathize, Define, Ideate, Prototype, and Test"
-          width={1030}
-          height={180}
-          className="mt-8 block h-auto w-full"
-        />
+        <nav
+          className="mt-8 rounded-[22px] border-2 bg-white px-4 py-7 sm:px-7"
+          style={{ borderColor: accent }}
+          aria-label="Design process"
+        >
+          <ol className="grid gap-4 sm:grid-cols-5">
+            {processSteps.map((step, index) => (
+              <li key={step.label} className="relative">
+                <a
+                  href={step.href}
+                  className="flex h-full flex-col items-center justify-center gap-3 rounded-[14px] px-3 py-4 transition-colors hover:bg-[#FFF8F0]"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center">{step.icon}</span>
+                  <span className="text-[13px] font-semibold" style={{ color: ink }}>
+                    {step.label}
+                  </span>
+                </a>
+                {index < processSteps.length - 1 ? (
+                  <span
+                    className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[18px] sm:block"
+                    style={{ color: accent }}
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </nav>
       </section>
 
       {/* Primary Research — Empathize */}
@@ -908,14 +956,13 @@ export function PosCaseStudy({
               className="grid gap-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-6"
             >
               <article className="rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
-                <img
-                  src={persona.avatar}
-                  alt=""
-                  width={120}
-                  height={120}
-                  className="mx-auto h-[120px] w-[120px] rounded-full object-cover shadow-sm"
-                  style={{ boxShadow: `0 0 0 4px ${accent}` }}
-                />
+                <div
+                  className="mx-auto flex h-[120px] w-[120px] items-center justify-center rounded-full text-[32px] font-semibold text-white shadow-sm"
+                  style={{ background: accent, boxShadow: `0 0 0 4px ${peach}` }}
+                  aria-label={persona.name}
+                >
+                  {persona.initials}
+                </div>
                 <h3 className="mt-5 text-center text-[22px] font-semibold" style={{ color: accent }}>
                   {persona.name}
                 </h3>
@@ -983,7 +1030,7 @@ export function PosCaseStudy({
 
       <UserJourneyMap />
 
-      {/* Information Architecture — exact Figma diagram */}
+      {/* Information Architecture */}
       <section className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8">
         <PillTitle before="Information" highlight="Architecture" />
         <p
@@ -993,17 +1040,10 @@ export function PosCaseStudy({
           The product structure organizes onboarding, dashboard tools, billing, inventory,
           customers, messaging, and settings into clear task paths.
         </p>
-        <img
-          src={`${FIGMA_IMG}/ia-diagram.png`}
-          alt="Point of sale information architecture diagram"
-          width={740}
-          height={740}
-          loading="lazy"
-          className="mx-auto mt-10 block h-auto w-full max-w-[740px]"
-        />
+        <InformationArchitectureMap />
       </section>
 
-      {/* User flows — exact Figma diagrams with HTML context */}
+      {/* User flows */}
       <section
         id="ideate"
         className="mx-auto max-w-[1000px] scroll-mt-[80px] px-5 py-14 sm:px-8"
@@ -1017,8 +1057,8 @@ export function PosCaseStudy({
           locating parts through billing and payment.
         </p>
 
-        <div className="mt-12 grid items-start gap-14 lg:grid-cols-2 lg:gap-10">
-          <figure>
+        <div className="mt-12 space-y-20">
+          <figure className="mx-auto max-w-[760px]">
             <figcaption className="mb-6 text-center">
               <h3 className="text-[24px] font-semibold" style={{ color: accent }}>
                 Employee Flow
@@ -1027,17 +1067,10 @@ export function PosCaseStudy({
                 Staff move from sign-in through customer selection, item entry, billing, and payment.
               </p>
             </figcaption>
-            <img
-              src={`${FIGMA_IMG}/employee-flow.png`}
-              alt="Employee point of sale task flow"
-              width={580}
-              height={1360}
-              loading="lazy"
-              className="mx-auto block h-auto w-full max-w-[580px]"
-            />
+            <EmployeeFlowMap />
           </figure>
 
-          <figure>
+          <figure className="mx-auto max-w-[760px]">
             <figcaption className="mb-6 text-center">
               <h3 className="text-[24px] font-semibold" style={{ color: accent }}>
                 Customer Flow
@@ -1046,14 +1079,7 @@ export function PosCaseStudy({
                 Customers search for parts, review availability, complete checkout, and choose a payment method.
               </p>
             </figcaption>
-            <img
-              src={`${FIGMA_IMG}/customer-flow.png`}
-              alt="Customer auto parts purchase flow"
-              width={580}
-              height={1750}
-              loading="lazy"
-              className="mx-auto block h-auto w-full max-w-[580px]"
-            />
+            <CustomerFlowMap />
           </figure>
         </div>
       </section>
@@ -1118,78 +1144,57 @@ export function PosCaseStudy({
           <h3 className="text-center text-[24px] font-semibold" style={{ color: accent }}>
             Spacing &amp; Layout Grid
           </h3>
-          <img
-            src={`${FIGMA_IMG}/spacing-card.png`}
-            alt="Spacing system used across the point of sale interface"
-            width={700}
-            height={310}
-            loading="lazy"
-            className="mx-auto mt-6 block h-auto w-full max-w-[700px]"
-          />
-          <div className="mx-auto mt-8 grid max-w-[520px] grid-cols-2 gap-6">
-            <figure className="text-center">
-              <img
-                src={`${FIGMA_IMG}/grid-1440.png`}
-                alt="1440 pixel desktop layout grid"
-                width={165}
-                height={360}
-                loading="lazy"
-                className="mx-auto block h-auto w-full max-w-[165px]"
-              />
-              <figcaption className="mt-3 text-[14px] font-medium" style={{ color: accent }}>
-                Desktop 1440
-              </figcaption>
-            </figure>
-            <figure className="text-center">
-              <img
-                src={`${FIGMA_IMG}/grid-1024.png`}
-                alt="1024 pixel desktop layout grid"
-                width={165}
-                height={360}
-                loading="lazy"
-                className="mx-auto block h-auto w-full max-w-[165px]"
-              />
-              <figcaption className="mt-3 text-[14px] font-medium" style={{ color: accent }}>
-                Desktop 1024
-              </figcaption>
-            </figure>
+          <div className="mx-auto mt-6 max-w-[860px] overflow-x-auto rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
+            <div className="flex min-w-[760px] items-end justify-between gap-4">
+              {[8, 16, 24, 32, 40, 48, 64, 80, 96, 120].map((size) => (
+                <div key={size} className="flex flex-col items-center gap-2">
+                  <div
+                    className="rounded-[3px] bg-[#D9D9D9]"
+                    style={{ width: size, height: size }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11px] font-medium text-[#777]">{size}px</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mx-auto mt-8 grid max-w-[760px] gap-6 sm:grid-cols-2">
+            {[
+              { label: 'Desktop 1440', columns: 12, margin: '80px', gutter: '24px' },
+              { label: 'Desktop 1024', columns: 8, margin: '64px', gutter: '20px' },
+            ].map((grid) => (
+              <figure
+                key={grid.label}
+                className="rounded-[22px] border border-black/5 bg-white p-5 text-center shadow-sm"
+              >
+                <div
+                  className="grid h-[230px] gap-1.5 overflow-hidden rounded-[12px] border border-black/10 bg-[#F7F7F7] p-4"
+                  style={{ gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))` }}
+                  aria-label={`${grid.label} column grid`}
+                >
+                  {Array.from({ length: grid.columns }, (_, index) => (
+                    <span
+                      key={index}
+                      className="h-full rounded-[2px]"
+                      style={{ background: 'rgba(245,166,35,0.22)' }}
+                    />
+                  ))}
+                </div>
+                <figcaption className="mt-4 text-[14px] font-semibold" style={{ color: accent }}>
+                  {grid.label}
+                </figcaption>
+                <p className="mt-1 text-[11px] text-[#777]">
+                  {grid.columns} columns · {grid.margin} margin · {grid.gutter} gutter
+                </p>
+              </figure>
+            ))}
           </div>
         </div>
 
-        <div className="mt-16">
-          <h3 className="text-center text-[28px] font-semibold" style={{ color: accent }}>
-            Components
-          </h3>
-          <p className="mx-auto mt-3 max-w-[620px] text-center text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-            Reusable buttons, fields, navigation states, avatars, tables, and actions keep the
-            product consistent across every workflow.
-          </p>
-          <img
-            src={`${FIGMA_IMG}/components-board.png`}
-            alt="Point of sale component library"
-            width={970}
-            height={790}
-            loading="lazy"
-            className="mx-auto mt-8 block h-auto w-full max-w-[970px]"
-          />
-        </div>
+        <ComponentsKit />
       </section>
 
-      {/* Low-fidelity wireframes — exact Figma collage */}
-      <section className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8">
-        <PillTitle before="Low-Fidelity" highlight="Wireframes" />
-        <p className="mx-auto mt-4 max-w-[640px] text-center text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
-          Early wireframes established the hierarchy and task flow before visual styling was applied.
-        </p>
-        <img
-          src={`${FIGMA_IMG}/lofi-collage.png`}
-          alt="Low-fidelity point of sale wireframe collage"
-          width={780}
-          height={580}
-          loading="lazy"
-          className="mx-auto mt-10 block h-auto w-full max-w-[780px]"
-        />
-      </section>
+      <PosLofiWireframes />
 
       {/* High-fidelity — Prototyping */}
       <div id="prototype" className="scroll-mt-[80px]">
