@@ -13,18 +13,17 @@ const cardBg = '#222328'
 const line = 'rgba(255,255,255,0.55)'
 const muted = 'rgba(255,255,255,0.55)'
 const dim = 'rgba(255,255,255,0.38)'
-const chassis = '#2C2C30'
-const chassisEdge = '#3A3A40'
+const chassis = '#414148'
+const chassisEdge = '#55555E'
 
 const contacts = [
   { name: 'Waleed khan', phone: '03329236705', color: '#E08A3C' },
-  { name: 'Kevin', phone: '03329236705', color: '#3D9A6A' },
-  { name: 'Waleed Ahmed', phone: '03329236705', color: '#4AA3A8' },
-  { name: 'Kevin James', phone: '03329236705', color: '#3B82F6' },
-  { name: 'Waleed Ali', phone: '03329236705', color: '#E25555' },
-  { name: 'Kevin Smith', phone: '03329236705', color: '#D46AA8' },
-  { name: 'Waleed Khan', phone: '03314567890', color: '#8B5CF6' },
-  { name: 'Kevin Brown', phone: '03319876543', color: '#14B8A6' },
+  { name: 'Waleed khan', phone: '03329236705', color: '#3D9A6A' },
+  { name: 'Kevin', phone: '03329236705', color: '#4AA3A8' },
+  { name: 'Cristian', phone: '03329236705', color: '#5B9BD5' },
+  { name: 'Ronaldo', phone: '03329236705', color: '#E25555' },
+  { name: 'Brooo', phone: '03329236705', color: '#D46AA8' },
+  { name: 'Wife', phone: '03329236705', color: '#3B5BDB' },
 ] as const
 
 function PersonSilhouette() {
@@ -129,11 +128,10 @@ function PhoneDevice({
       />
 
       <div
-        className="relative overflow-hidden rounded-[42px] p-[11px]"
+        className="relative overflow-hidden rounded-[38px] p-[8px]"
         style={{
-          background: `linear-gradient(165deg, #4a4a50 0%, ${chassis} 28%, #1a1a1e 72%, #121214 100%)`,
-          boxShadow:
-            '0 28px 56px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.12)',
+          background: chassis,
+          boxShadow: '0 0 0 1px #5C5C65',
         }}
       >
         {/* Earpiece / camera strip */}
@@ -146,7 +144,7 @@ function PhoneDevice({
         </div>
 
         <div
-          className="relative flex flex-col overflow-hidden rounded-[32px]"
+          className="relative flex flex-col overflow-hidden rounded-[30px]"
           style={{ height, background: screenBg }}
         >
           {children}
@@ -164,7 +162,7 @@ function PhoneDevice({
 
 export function AutoReplyContactsScreen({ allOn }: { allOn: boolean }) {
   return (
-    <PhoneDevice>
+    <PhoneDevice height={610}>
       <div className="flex items-start gap-2 px-3.5 pb-2 pt-5" style={{ background: barBg }}>
         <span className="pt-0.5 text-[16px] leading-none text-white" aria-hidden="true">
           ←
@@ -225,9 +223,9 @@ export function AutoReplyContactsScreen({ allOn }: { allOn: boolean }) {
         <span className="pr-[52px]">Reply Delay</span>
       </div>
 
-      <ul className="flex-1 space-y-0 overflow-hidden px-1.5 pb-5">
-        {contacts.map((c) => (
-          <li key={c.name} className="flex items-center gap-2 px-2 py-2.5">
+      <ul className="flex-1 space-y-0 overflow-hidden px-1.5 pb-2">
+        {contacts.map((c, index) => (
+          <li key={`${c.name}-${c.color}-${index}`} className="flex items-center gap-2 px-2 py-2">
             <span
               className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full"
               style={{ background: c.color }}

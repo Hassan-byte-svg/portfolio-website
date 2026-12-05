@@ -160,7 +160,7 @@ function LayoutProfileCard({
               className="inline-flex items-center rounded-full border bg-white px-3.5 py-1.5 text-[12px] font-medium"
               style={{ borderColor: line, color: ink }}
             >
-              Resume
+              Rename
             </span>
           </div>
         </div>
@@ -436,8 +436,6 @@ export function ThinkFlowCaseStudy({
                     stroke="#DADADA"
                     strokeWidth="22"
                     strokeLinecap="round"
-                    strokeDasharray={`${donutLength * 0.1} ${donutLength}`}
-                    transform="rotate(61 200 200)"
                   />
                   <circle
                     cx="200"
@@ -447,7 +445,7 @@ export function ThinkFlowCaseStudy({
                     stroke={accent}
                     strokeWidth="22"
                     strokeLinecap="round"
-                    strokeDasharray={`${donutLength * 0.8} ${donutLength}`}
+                    strokeDasharray={`${donutLength * 0.87} ${donutLength}`}
                     transform="rotate(90 200 200)"
                   />
                   <circle cx="200" cy="200" r="82" fill="#FFFFFF" />
@@ -517,7 +515,7 @@ export function ThinkFlowCaseStudy({
 
           {/* 8–11. Solution intro → Problem / Solution → laptop → mint angled → Visual Identity */}
           <section className={sectionGap}>
-            <TwoCol label="Solution">
+            <TwoCol label={<>Problem and<br className="hidden md:block" /> Solution</>}>
               <h2
                 className="max-w-[640px] text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.03em]"
                 style={{ color: ink }}

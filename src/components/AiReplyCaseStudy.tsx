@@ -994,7 +994,7 @@ export function AiReplyCaseStudy({
         </Muted>
       </section>
 
-      <section className="w-full py-14">
+      <section className="w-full py-16" style={{ background: '#121212' }}>
         <div className={`${shell} grid items-start gap-14 sm:grid-cols-2`}>
           {[
             { on: true, caption: 'Reply delay is set for all the contacts.' },

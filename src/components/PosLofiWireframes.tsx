@@ -7,7 +7,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { CaseStudyScreen } from './CaseStudyScreen'
 
 const peach = '#FFF3E0'
-const accent = '#F5A623'
+const accent = '#F0924C'
 const ink = '#2A2A2A'
 const side = '#5E5E5E'
 const soft = '#F2F2F2'
@@ -21,11 +21,13 @@ function PillTitle() {
   return (
     <h2 className="text-center text-[36px] font-light tracking-[-0.02em] sm:text-[44px]">
       Low-Fidelity{' '}
-      <span
-        className="rounded-full px-5 py-1 font-normal"
-        style={{ background: peach, color: accent }}
-      >
-        Wireframes
+      <span className="relative inline-block px-1 font-normal" style={{ color: accent }}>
+        <span
+          className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]"
+          style={{ background: peach }}
+          aria-hidden="true"
+        />
+        <span className="relative">Wireframes</span>
       </span>
     </h2>
   )

@@ -47,9 +47,9 @@ const rows = [
   },
 ] as const
 
-const orange = '#F5A623'
+const orange = '#F0924C'
 const peach = '#FFF3E0'
-const headerBg = '#FFA726'
+const headerBg = '#F0924C'
 
 /**
  * Sharp HTML/CSS rebuild of the Figma “User Journey Map” (not a raster image).
@@ -59,11 +59,13 @@ export function UserJourneyMap() {
     <section className="mx-auto max-w-[1120px] px-5 py-14 sm:px-8">
       <h2 className="text-center text-[32px] font-normal tracking-[-0.02em] text-[#0F172B] sm:text-[40px]">
         User Journey{' '}
-        <span
-          className="rounded-full px-4 py-1 font-normal"
-          style={{ background: peach, color: orange }}
-        >
-          Map
+        <span className="relative inline-block px-1 font-normal" style={{ color: orange }}>
+          <span
+            className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]"
+            style={{ background: peach }}
+            aria-hidden="true"
+          />
+          <span className="relative">Map</span>
         </span>
       </h2>
       <p className="mx-auto mt-3 max-w-[720px] text-center text-[15px] font-medium" style={{ color: orange }}>

@@ -5,10 +5,10 @@
 import type { ReactNode } from 'react'
 import { CaseStudyScreen } from './CaseStudyScreen'
 
-const accent = '#F49A4E'
-const accentDark = '#E07A2F'
-const accentMid = '#F5B46A'
-const accentLight = '#F8C98A'
+const accent = '#F0924C'
+const accentDark = '#D97832'
+const accentMid = '#F3AB73'
+const accentLight = '#F8CDAA'
 const accentSoft = '#FFF3E0'
 const ink = '#1a1a1a'
 const muted = '#666666'
@@ -19,11 +19,9 @@ const dash = '#E8D4FF'
 function PillLabel({ children }: { children: string }) {
   return (
     <h3 className="text-center">
-      <span
-        className="inline-block rounded-full px-8 py-2 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]"
-        style={{ background: accentSoft, color: accent }}
-      >
-        {children}
+      <span className="relative inline-block px-1 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]" style={{ color: accent }}>
+        <span className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]" style={{ background: accentSoft }} aria-hidden="true" />
+        <span className="relative">{children}</span>
       </span>
     </h3>
   )
@@ -120,7 +118,7 @@ function Avatar({
         fontWeight: 600,
         background:
           tone === 'warm'
-            ? 'linear-gradient(145deg, #F5B46A 0%, #E07A2F 100%)'
+            ? 'linear-gradient(145deg, #F3AB73 0%, #D97832 100%)'
             : 'linear-gradient(145deg, #7EB8E8 0%, #3B6FA0 100%)',
       }}
       aria-hidden="true"
@@ -413,7 +411,7 @@ export function ComponentsKit() {
   )
 }
 
-const logoOrange = '#E8A15B'
+const logoOrange = '#F0924C'
 
 /**
  * Official BABER AUTOS mark — car + speed-B wordmark + AUTOS.
@@ -651,11 +649,11 @@ export function LoginScreen() {
       >
         <svg viewBox="0 0 200 140" className="h-auto w-full max-w-[180px]" aria-hidden="true">
           <rect x="28" y="48" width="88" height="58" rx="6" fill="#fff" stroke="#1a1a1a" strokeWidth="2" />
-          <rect x="38" y="58" width="48" height="30" rx="3" fill="#F49A4E" opacity="0.85" />
+          <rect x="38" y="58" width="48" height="30" rx="3" fill="#F0924C" opacity="0.85" />
           <circle cx="58" cy="38" r="14" fill="#1a1a1a" />
           <path d="M44 72h28v28H44z" fill="#2F80ED" />
           <circle cx="148" cy="52" r="16" fill="#1a1a1a" />
-          <path d="M128 70h40v46h-40z" fill="#F5A623" />
+          <path d="M128 70h40v46h-40z" fill="#F0924C" />
           <path d="M136 70v-10h24v10" fill="#27AE60" />
           <rect x="10" y="110" width="180" height="8" rx="2" fill="#E8E8E8" />
         </svg>
@@ -1681,11 +1679,9 @@ export function PosHifiDesign() {
       <div className="mx-auto max-w-[920px] px-5 pt-14 text-center sm:px-8">
         <h2 className="text-[36px] font-light tracking-[-0.02em] sm:text-[44px]">
           High-Fidelity{' '}
-          <span
-            className="rounded-full px-5 py-1 font-normal"
-            style={{ background: accentSoft, color: accent }}
-          >
-            Design
+          <span className="relative inline-block px-1 font-normal" style={{ color: accent }}>
+            <span className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]" style={{ background: accentSoft }} aria-hidden="true" />
+            <span className="relative">Design</span>
           </span>
         </h2>
         <p
@@ -1707,11 +1703,9 @@ export function PosHifiDesign() {
       <div className="mx-auto max-w-[720px] px-5 pb-2 pt-6 text-center sm:px-8">
         <h3 className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
           POS{' '}
-          <span
-            className="rounded-full px-4 py-1 font-normal"
-            style={{ background: accentSoft, color: accent }}
-          >
-            Dashboard
+          <span className="relative inline-block px-1 font-normal" style={{ color: accent }}>
+            <span className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]" style={{ background: accentSoft }} aria-hidden="true" />
+            <span className="relative">Dashboard</span>
           </span>
         </h3>
         <p className="mx-auto mt-3 max-w-[480px] text-[14px] font-light" style={{ color: muted }}>

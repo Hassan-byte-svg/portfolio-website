@@ -1,4 +1,4 @@
-const accent = '#F5A623'
+const accent = '#F0924C'
 const peach = '#FFF3E0'
 
 type Bubble = { text: string }
@@ -188,11 +188,13 @@ export function PosEmpathyMaps() {
     <section className="mx-auto max-w-[1000px] px-5 py-14 sm:px-8">
       <h2 className="text-center text-[32px] font-light tracking-[-0.02em] sm:text-[44px]">
         Empathy{' '}
-        <span
-          className="rounded-full px-5 py-1 font-normal"
-          style={{ background: peach, color: accent }}
-        >
-          Map
+        <span className="relative inline-block px-1 font-normal" style={{ color: accent }}>
+          <span
+            className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]"
+            style={{ background: peach }}
+            aria-hidden="true"
+          />
+          <span className="relative">Map</span>
         </span>
       </h2>
       <p className="mt-3 text-center text-[15px] font-medium" style={{ color: accent }}>
@@ -202,8 +204,10 @@ export function PosEmpathyMaps() {
         className="mx-auto mt-4 max-w-[720px] text-center text-[15px] font-light leading-[1.7]"
         style={{ color: '#555555' }}
       >
-        By creating empathy maps for Sara and Ahmed, we gain deeper insight into what they think,
-        feel, say, and do — so the POS experience can meet them where they actually are.
+        By creating empathy maps for individuals like Sara and Ahmed, we delve into their thoughts,
+        feelings, and actions, gaining valuable insights into their needs and frustrations. This
+        deeper understanding allows us to tailor our offerings to better meet their preferences and
+        enhance their overall experiences.
       </p>
 
       <div className="mt-14 space-y-20">

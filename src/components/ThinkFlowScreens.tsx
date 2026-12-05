@@ -198,6 +198,74 @@ function WsIcon({ kind, color }: { kind: string; color: string }) {
   return <BriefcaseIcon className="text-[#75B798]" />
 }
 
+function WorkspaceChoiceIcon({ kind }: { kind: 'pencil' | 'briefcase' | 'book' | 'megaphone' | 'code' | 'grid' }) {
+  const shared = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    'aria-hidden': true,
+  } as const
+
+  if (kind === 'pencil') {
+    return (
+      <svg {...shared}>
+        <path d="m5 16-1 4 4-1L19 8l-3-3L5 16Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="m14.5 6.5 3 3" stroke="currentColor" strokeWidth="1.7" />
+      </svg>
+    )
+  }
+  if (kind === 'briefcase') {
+    return <BriefcaseIcon className="h-[18px] w-[18px]" />
+  }
+  if (kind === 'book') {
+    return (
+      <svg {...shared}>
+        <path d="M4 5h6.5A2.5 2.5 0 0 1 13 7.5V20a2.5 2.5 0 0 0-2.5-2.5H4V5Zm16 0h-4.5A2.5 2.5 0 0 0 13 7.5V20a2.5 2.5 0 0 1 2.5-2.5H20V5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  if (kind === 'megaphone') {
+    return (
+      <svg {...shared}>
+        <path d="M4 10v4h4l8 4V6l-8 4H4Zm4 4 1 5h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  if (kind === 'code') {
+    return (
+      <svg {...shared}>
+        <path d="m9 7-5 5 5 5m6-10 5 5-5 5m-2-12-2 14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...shared}>
+      <rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  )
+}
+
+function DisplayLayoutIcon({ dual }: { dual: boolean }) {
+  return (
+    <span className="flex items-end gap-1" aria-hidden="true">
+      <svg width="25" height="19" viewBox="0 0 25 19" fill="none">
+        <rect x="2" y="2" width="21" height="13" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M9 18h7M12.5 15v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+      {dual ? (
+        <svg width="22" height="17" viewBox="0 0 22 17" fill="none">
+          <rect x="1.5" y="1.5" width="19" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8 15.5h6M11 12.5v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      ) : null}
+    </span>
+  )
+}
+
 function Sidebar({ createOnly = false, active = 'Product Design' }: { createOnly?: boolean; active?: string }) {
   return (
     <aside
@@ -878,7 +946,7 @@ export function TfAppPickerAll() {
 
 export function TfCreateWorkspaceScreen() {
   const colors = ['#75B798', '#1E3A5F', '#7EC8B2', '#E2B340', '#D97757', '#E08A8A']
-  const icons = ['✎', '💼', '📖', '📣', '</>', '▦']
+  const icons = ['pencil', 'briefcase', 'book', 'megaphone', 'code', 'grid'] as const
   return (
     <MacWindow createOnlySidebar>
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -916,13 +984,13 @@ export function TfCreateWorkspaceScreen() {
             Icon Selection
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {icons.map((ic, i) => (
+            {icons.map((icon, i) => (
               <span
-                key={ic}
+                key={icon}
                 className="flex h-9 w-9 items-center justify-center rounded-[8px] border text-[12px]"
                 style={{ borderColor: i === 4 ? green : line, background: i === 4 ? '#EAF6F0' : '#fff', color: ink }}
               >
-                {ic}
+                <WorkspaceChoiceIcon kind={icon} />
               </span>
             ))}
           </div>
@@ -1037,8 +1105,8 @@ export function TfLayoutsScreen() {
             style={{ borderColor: p.selected ? green : line }}
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2 text-[18px]" aria-hidden="true">
-                💻{p.selected ? ' 🖥️' : ''}
+              <div className="flex items-center gap-2 text-[#6B7280]">
+                <DisplayLayoutIcon dual={p.selected} />
               </div>
               <span style={{ color: muted }}>···</span>
             </div>

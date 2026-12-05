@@ -9,9 +9,10 @@ import { PosEmpathyMaps } from './PosEmpathyMaps'
 import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
 
-const accent = '#F49A4E'
+const accent = '#F0924C'
 const peach = '#FFF3E0'
 const ink = '#0F172B'
+const navy = '#1F394A'
 const muted = '#555555'
 const soft = '#FFF8F0'
 
@@ -27,11 +28,13 @@ function PillTitle({ before, highlight }: { before: string; highlight: string })
   return (
     <h2 className="text-center text-[36px] font-light tracking-[-0.02em] sm:text-[44px]">
       {before}{' '}
-      <span
-        className="rounded-full px-5 py-1 font-normal"
-        style={{ background: peach, color: accent }}
-      >
-        {highlight}
+      <span className="relative inline-block px-1 font-normal" style={{ color: accent }}>
+        <span
+          className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]"
+          style={{ background: peach }}
+          aria-hidden="true"
+        />
+        <span className="relative">{highlight}</span>
       </span>
     </h2>
   )
@@ -130,27 +133,12 @@ function FlowDown() {
   )
 }
 
-function FlowYesDown() {
+function FlowRight() {
   return (
-    <span
-      className="absolute left-1/2 top-full -translate-x-1/2 pt-0.5 text-[11px] font-semibold"
-      style={{ color: '#27AE60' }}
-    >
-      Yes
-    </span>
-  )
-}
-
-function FlowNo({ side = 'right' }: { side?: 'left' | 'right' }) {
-  return (
-    <span
-      className={`absolute top-1/2 -translate-y-1/2 text-[11px] font-semibold ${
-        side === 'right' ? 'left-full ml-1.5' : 'right-full mr-1.5'
-      }`}
-      style={{ color: '#EB5757' }}
-    >
-      No
-    </span>
+    <div className="flex items-center px-1" aria-hidden="true">
+      <span className="h-px w-8 bg-[#C9C9C9]" />
+      <span className="text-[9px] leading-none text-[#C9C9C9]">▶</span>
+    </div>
   )
 }
 
@@ -171,96 +159,80 @@ function QuestionMark() {
 /** Customer purchase flow — Start → search → cart → checkout → pay → End. */
 export function CustomerFlowMap() {
   return (
-    <div className="mx-auto mt-10 w-full max-w-[720px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[560px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[760px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[680px] flex-col items-center">
         <FlowCircle label="Start" />
         <FlowDown />
         <FlowRect label="Search for Auto Spare Parts" />
         <FlowDown />
 
-        {/* Part available? */}
-        <div className="relative mb-4 flex w-full items-center justify-center">
-          <div className="relative">
-            <FlowDiamond label="Is the desired part available?" />
-            <FlowYesDown />
-            <FlowNo side="right" />
+        <FlowDiamond label="Is the desired part available?" />
+        <div className="grid w-[500px] grid-cols-2 gap-16">
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
+            <FlowDown />
+            <FlowRect label="Add parts to cart" className="min-w-[170px]" />
           </div>
-          <div className="absolute left-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
-            <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
-            <FlowRect label="Search for Alternative part" className="min-w-[140px] max-w-[160px]" />
-          </div>
-        </div>
-        <FlowDown />
-
-        <FlowRect label="Add parts to cart" />
-        <FlowDown />
-
-        {/* Cart complete? */}
-        <div className="relative mb-4 flex w-full items-center justify-center">
-          <div className="absolute right-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
-            <FlowRect label="Continue Shopping" className="min-w-[140px] max-w-[160px]" />
-            <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
-          </div>
-          <div className="relative">
-            <FlowDiamond label="Is the cart complete?" />
-            <FlowNo side="left" />
-            <FlowYesDown />
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
+            <FlowDown />
+            <FlowRect label="Search for alternative part" className="min-w-[170px]" />
+            <p className="mt-2 text-[10px] text-[#888]">Return to search</p>
           </div>
         </div>
         <FlowDown />
 
-        <FlowRect label="Proceed to checkout" />
+        <FlowDiamond label="Is the cart complete?" />
+        <div className="grid w-[500px] grid-cols-2 gap-16">
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
+            <FlowDown />
+            <FlowRect label="Continue Shopping" className="min-w-[170px]" />
+            <p className="mt-2 text-[10px] text-[#888]">Return to search</p>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
+            <FlowDown />
+            <FlowRect label="Proceed to checkout" className="min-w-[170px]" />
+          </div>
+        </div>
         <FlowDown />
+
         <FlowRect label="Enter your personal details" />
         <FlowDown />
 
-        {/* Details correct? */}
-        <div className="relative mb-4 flex w-full items-center justify-center">
-          <div className="absolute right-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
-            <FlowRect label="Re-enter your details" className="min-w-[140px] max-w-[160px]" />
-            <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
+        <FlowDiamond label="Are the details correct?" />
+        <div className="grid w-[500px] grid-cols-2 gap-16">
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
+            <FlowDown />
+            <FlowRect label="Re-enter your details" className="min-w-[170px]" />
           </div>
-          <div className="relative">
-            <FlowDiamond label="Are the details correct?" />
-            <FlowNo side="left" />
-            <FlowYesDown />
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
+            <FlowDown />
+            <FlowRect label="Pay the Bill" className="min-w-[170px]" />
           </div>
         </div>
         <FlowDown />
 
-        <FlowRect label="Pay the bill" />
-        <FlowDown />
-
-        {/* Payment method */}
         <div className="relative w-full max-w-[520px]">
           <div className="flex justify-center">
-            <div className="relative">
-              <FlowDiamond label="Payment Method?" />
-              <span
-                className="absolute right-full top-1/2 mr-1 -translate-y-1/2 text-[11px] font-semibold"
-                style={{ color: accent }}
-              >
-                Cash
-              </span>
-              <span
-                className="absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[11px] font-semibold"
-                style={{ color: accent }}
-              >
-                Online
-              </span>
-            </div>
+            <FlowDiamond label="Payment Method" />
           </div>
 
           <div className="mt-2 grid grid-cols-2 gap-6 px-2">
             <div className="flex flex-col items-center">
-              <span className="h-3 w-px" style={{ background: '#C9C9C9' }} aria-hidden="true" />
-              <FlowRect label="Pay the bill" className="min-w-[130px]" />
+              <span className="text-[11px] font-semibold" style={{ color: accent }}>Cash</span>
+              <FlowDown />
+              <FlowRect label="Pays the bill" className="min-w-[150px]" />
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="h-3 w-px" style={{ background: '#C9C9C9' }} aria-hidden="true" />
-              <FlowRect label="Fill in Card Details" className="min-w-[130px]" />
+              <span className="text-[11px] font-semibold" style={{ color: accent }}>Online</span>
               <FlowDown />
-              <FlowRect label="Pay the bill" className="min-w-[130px]" />
+              <FlowRect label="Add Card Details" className="min-w-[150px]" />
+              <FlowDown />
+              <FlowRect label="Pays the bill" className="min-w-[150px]" />
             </div>
           </div>
 
@@ -297,35 +269,36 @@ export function CustomerFlowMap() {
 export function EmployeeFlowMap() {
   return (
     <div className="mx-auto mt-10 w-full max-w-[760px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[620px] flex-col items-center">
-        <FlowCircle label="Start" />
-        <FlowDown />
-        <FlowRect label="Receive customer order" />
-        <FlowDown />
-        <FlowRect label="Check Inventory" />
-        <FlowDown />
-
-        <div className="relative mb-4 flex w-full items-center justify-center">
-          <div className="relative">
-            <FlowDiamond label="Is the part in stock?" />
-            <FlowYesDown />
-            <FlowNo side="right" />
-          </div>
-          <div className="absolute left-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
-            <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
-            <div className="flex flex-col items-center">
-              <FlowRect label="Place order with supplier" className="min-w-[150px] max-w-[180px]" />
-              <FlowDown />
-              <FlowRect label="Receive part from supplier" className="min-w-[150px] max-w-[180px]" />
-            </div>
-          </div>
-          <div className="pointer-events-none absolute left-1/2 top-[132px] h-[2px] w-[190px]" style={{ background: accent }} aria-hidden="true" />
-          <div className="pointer-events-none absolute left-[calc(50%+190px)] top-[112px] h-5 w-[2px]" style={{ background: accent }} aria-hidden="true" />
+      <div className="mx-auto flex min-w-[700px] flex-col items-center">
+        <div className="flex items-center">
+          <FlowCircle label="Start" />
+          <FlowRight />
+          <FlowRect label="Receive customer order" />
+          <FlowRight />
+          <FlowRect label="Check Inventory" />
         </div>
         <FlowDown />
 
-        <FlowRect label="Receive part from inventory" />
-        <FlowDown />
+        <FlowDiamond label="Is the part in stock?" />
+        <div className="grid w-[520px] grid-cols-2 gap-20">
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
+            <FlowDown />
+            <FlowRect label="Receive part from inventory" className="min-w-[180px]" />
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
+            <FlowDown />
+            <FlowRect label="Place order with supplier" className="min-w-[180px]" />
+            <FlowDown />
+            <FlowRect label="Receive part from supplier" className="min-w-[180px]" />
+          </div>
+        </div>
+
+        <div className="mt-2 flex w-[260px] flex-col items-center" aria-hidden="true">
+          <span className="h-px w-full bg-[#C9C9C9]" />
+          <FlowDown />
+        </div>
         <FlowRect label="New Bill" />
         <FlowDown />
         <FlowRect label="Customer’s Detail" />
@@ -335,23 +308,17 @@ export function EmployeeFlowMap() {
 
         <div className="relative w-full max-w-[540px]">
           <div className="flex justify-center">
-            <div className="relative">
-              <FlowDiamond label="Payment Method?" />
-              <span className="absolute right-full top-1/2 mr-1 -translate-y-1/2 text-[11px] font-semibold" style={{ color: accent }}>
-                Cash
-              </span>
-              <span className="absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[11px] font-semibold" style={{ color: accent }}>
-                Online
-              </span>
-            </div>
+            <FlowDiamond label="Payment Method" />
           </div>
           <div className="mt-2 grid grid-cols-2 gap-10 px-4">
             <div className="flex flex-col items-center">
-              <span className="h-3 w-px bg-[#C9C9C9]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold" style={{ color: accent }}>Cash</span>
+              <FlowDown />
               <FlowRect label="Confirm Order" className="min-w-[145px]" />
             </div>
             <div className="flex flex-col items-center">
-              <span className="h-3 w-px bg-[#C9C9C9]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold" style={{ color: accent }}>Online</span>
+              <FlowDown />
               <FlowRect label="Add Card Details" className="min-w-[145px]" />
               <FlowDown />
               <FlowRect label="Confirm Order" className="min-w-[145px]" />
@@ -378,45 +345,88 @@ export function EmployeeFlowMap() {
   )
 }
 
-/** Figma-style IA tree — On-boarding → Dashboard → three branches. */
+/** Figma-style IA tree — On-boarding → Dashboard → nested product areas. */
 export function InformationArchitectureMap() {
-  const branches = [
-    { label: 'New Bill', children: [] },
-    { label: 'Settings', children: ['Profile', 'Appearance', 'Notification', 'Profile'] },
-    { label: 'Messages', children: ['Live Chat', 'Emails', 'Leads'] },
-    { label: 'Bills', children: ['List', 'Current Bill'] },
-    { label: 'Items', children: ['Items Category', 'Add Item', 'New Category', 'Item List', 'Update Stock'] },
-    { label: 'Customers', children: [] },
-    { label: 'Sales', children: [] },
-  ]
-
   return (
-    <div className="mx-auto mt-10 w-full max-w-[1080px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[980px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[1000px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[920px] flex-col items-center">
         <IaNode label="On-boarding" solid />
         <IaArrowDown />
         <IaNode label="Dashboard" solid />
-        <div className="relative mt-1 flex w-full max-w-[930px] flex-col items-center" aria-hidden="true">
-          <span className="h-5 w-px" style={{ background: '#C9C9C9' }} />
-          <span className="h-px w-[86%]" style={{ background: '#C9C9C9' }} />
-          <div className="grid w-[86%] grid-cols-7">
-            {branches.map((branch) => (
-              <span key={branch.label} className="mx-auto h-5 w-px" style={{ background: '#C9C9C9' }} />
-            ))}
-          </div>
-        </div>
-        <div className="grid w-full max-w-[1060px] grid-cols-7 gap-2">
-          {branches.map((branch) => (
-            <div key={branch.label} className="flex flex-col items-center">
-              <IaNode label={branch.label} />
-              {branch.children.map((child, index) => (
-                <div key={`${branch.label}-${child}-${index}`} className="flex flex-col items-center">
+
+        <div className="relative mt-5 grid w-[880px] grid-cols-[220px_160px_440px] items-start gap-[30px]">
+          <svg
+            className="pointer-events-none absolute -top-5 left-0 h-[70px] w-full overflow-visible"
+            viewBox="0 0 880 70"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g stroke="#C9C9C9" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M440 0V18H110V46M440 18V46M440 18H660V46" />
+            </g>
+          </svg>
+
+          <div className="relative z-[1] flex flex-col items-center gap-5">
+            <IaNode label="New Bill" />
+            <div className="flex flex-col items-center">
+              <IaNode label="Settings" />
+              {['Profile', 'Appearance', 'Notification'].map((label) => (
+                <div key={label} className="flex flex-col items-center">
                   <IaArrowDown />
-                  <IaNode label={child} className="min-w-[112px]" />
+                  <IaNode label={label} />
                 </div>
               ))}
             </div>
-          ))}
+          </div>
+
+          <div className="relative z-[1] flex flex-col items-center">
+            <IaNode label="Messages" />
+            {['Live Chat', 'Emails', 'Leads'].map((label) => (
+              <div key={label} className="flex flex-col items-center">
+                <IaArrowDown />
+                <IaNode label={label} />
+              </div>
+            ))}
+          </div>
+
+          <div className="relative z-[1] flex flex-col items-start">
+            <div className="ml-[30px] flex flex-col items-center">
+              <IaNode label="Bills" />
+              {['List', 'Current Bill'].map((label) => (
+                <div key={label} className="flex flex-col items-center">
+                  <IaArrowDown />
+                  <IaNode label={label} />
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 ml-[30px] flex flex-col items-center">
+              <div className="flex items-center gap-7">
+                <IaNode label="Items" />
+                <div className="flex items-center gap-2">
+                  <span className="h-px w-5 bg-[#C9C9C9]" aria-hidden="true" />
+                  <IaNode label="Items Category" />
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-[120px_28px_120px] items-center">
+                <IaNode label="Add Item" />
+                <span className="h-px w-7 bg-[#C9C9C9]" aria-hidden="true" />
+                <IaNode label="New Category" />
+              </div>
+              <IaArrowDown />
+              <div className="grid grid-cols-[120px_28px_120px] items-center">
+                <IaNode label="Item List" />
+                <span className="h-px w-7 bg-[#C9C9C9]" aria-hidden="true" />
+                <IaNode label="Update Stock" />
+              </div>
+            </div>
+
+            <div className="ml-[30px] mt-5 flex flex-col items-center">
+              <IaNode label="Customers" />
+              <IaArrowDown />
+              <IaNode label="Sales" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -710,8 +720,8 @@ const personas = [
 ] as const
 
 const colors = [
-  { name: 'Primary', hex: '#F49A4E' },
-  { name: 'Secondary', hex: '#0F2944' },
+  { name: 'Primary', hex: '#F0924C' },
+  { name: 'Secondary', hex: '#1F394A' },
   { name: 'Black 1', hex: '#000000' },
   { name: 'Black 2', hex: '#1D1D1D' },
   { name: 'Black 3', hex: '#282828' },
@@ -789,11 +799,9 @@ export function PosCaseStudy({
       <header className="mx-auto max-w-[920px] px-5 pb-4 pt-14 text-center sm:px-8">
         <h1 className="text-[42px] font-light tracking-[-0.03em] sm:text-[56px]">
           UX UI{' '}
-          <span
-            className="inline-block rounded-full px-5 py-1 font-semibold"
-            style={{ background: peach, color: accent }}
-          >
-            Project
+          <span className="relative inline-block px-1 font-semibold" style={{ color: accent }}>
+            <span className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]" style={{ background: peach }} aria-hidden="true" />
+            <span className="relative">Project</span>
           </span>
         </h1>
       </header>
@@ -972,13 +980,17 @@ export function PosCaseStudy({
         className="mx-auto max-w-[1000px] scroll-mt-[80px] px-5 py-14 sm:px-8"
       >
         <PillTitle before="User" highlight="Personas" />
+        <h3 className="mx-auto mt-10 max-w-[720px] text-[18px] font-semibold" style={{ color: accent }}>
+          User Persona
+        </h3>
         <p
-          className="mx-auto mt-5 max-w-[720px] text-center text-[15px] font-light leading-[1.7]"
+          className="mx-auto mt-3 max-w-[720px] text-[15px] font-light leading-[1.7]"
           style={{ color: muted }}
         >
-          Crafting user personas was pivotal in understanding the diverse needs and motivations of
-          our target audience. By delving into the lives of individuals like Sara Ahmed and Ahmed,
-          we gained invaluable insights into their goals, frustrations, and aspirations.
+          By crafting user personas, we gain invaluable insights into the diverse needs,
+          motivations, and frustrations of our target audience. These detailed profiles allow us to
+          empathize with our users, tailor our products and services to their specific requirements,
+          and ultimately deliver a more satisfying and effective user experience.
         </p>
 
         <div className="mt-12 space-y-14">
@@ -1065,13 +1077,6 @@ export function PosCaseStudy({
       {/* Information Architecture */}
       <section className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8">
         <PillTitle before="Information" highlight="Architecture" />
-        <p
-          className="mx-auto mt-4 max-w-[680px] text-center text-[15px] font-light leading-[1.7]"
-          style={{ color: muted }}
-        >
-          The product structure organizes onboarding, dashboard tools, billing, inventory,
-          customers, messaging, and settings into clear task paths.
-        </p>
         <InformationArchitectureMap />
       </section>
 
@@ -1119,39 +1124,32 @@ export function PosCaseStudy({
 
       {/* Style guide */}
       <section className="mx-auto max-w-[1000px] px-5 py-14 sm:px-8">
-        <AccentHeading>Style Guide</AccentHeading>
-        <p
-          className="mx-auto mt-4 max-w-[640px] text-center text-[15px] font-light leading-[1.7]"
-          style={{ color: muted }}
-        >
-          Poppins type scale, brand palette, spacing, and responsive grid rules used across the POS product screens.
-        </p>
+        <PillTitle before="Style" highlight="Guide" />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
-          <div className="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm">
-            <h3 className="text-[20px] font-semibold" style={{ color: accent }}>
-              Colors
-            </h3>
-            <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
+        <div className="mt-12 space-y-10">
+          <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Colors</h3>
+            <div className="mt-7 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-5 lg:grid-cols-7">
               {colors.map((swatch) => (
                 <div key={swatch.hex} className="text-center">
                   <div
-                    className="mx-auto h-12 w-12 rounded-[12px] border border-black/10"
+                    className={`mx-auto border border-black/10 ${swatch.name === 'Primary' || swatch.name === 'Secondary' ? 'h-24 w-full max-w-[112px] rounded-[8px]' : 'h-14 w-14 rounded-[7px]'}`}
                     style={{ background: swatch.hex }}
                   />
-                  <p className="mt-2 text-[11px] font-medium">{swatch.name}</p>
+                  <p className="mt-2 text-[11px] font-semibold" style={{ color: swatch.name === 'Secondary' ? navy : ink }}>{swatch.name}</p>
                   <p className="text-[10px] font-light text-[#888]">{swatch.hex}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </article>
 
-          <div className="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm">
-            <h3 className="text-[20px] font-semibold" style={{ color: accent }}>
-              Typography — Poppins
-            </h3>
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[320px] text-left text-[13px]">
+          <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Typography</h3>
+            <p className="mt-3 text-[30px] font-semibold" style={{ color: navy }}>Poppins</p>
+            <div className="mt-6 grid gap-8 lg:grid-cols-2">
+              <div className="overflow-x-auto">
+                <h4 className="mb-3 text-[15px] font-semibold" style={{ color: navy }}>Heading styles</h4>
+                <table className="w-full min-w-[320px] text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-black/10 text-[#888]">
                     <th className="py-2 font-medium">Name</th>
@@ -1169,10 +1167,10 @@ export function PosCaseStudy({
                   ))}
                 </tbody>
               </table>
-            </div>
-            <h4 className="mt-6 text-[14px] font-semibold" style={{ color: ink }}>Body styles</h4>
-            <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[320px] text-left text-[13px]">
+              </div>
+              <div className="overflow-x-auto">
+                <h4 className="mb-3 text-[15px] font-semibold" style={{ color: navy }}>Body styles</h4>
+                <table className="w-full min-w-[320px] text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-black/10 text-[#888]">
                     <th className="py-2 font-medium">Name</th>
@@ -1190,59 +1188,49 @@ export function PosCaseStudy({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div className="mt-10">
-          <h3 className="text-center text-[24px] font-semibold" style={{ color: accent }}>
-            Spacing &amp; Layout Grid
-          </h3>
-          <div className="mx-auto mt-6 max-w-[860px] overflow-x-auto rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
-            <div className="flex min-w-[760px] items-end justify-between gap-4">
-              {[8, 16, 24, 32, 40, 48, 64, 80, 96, 120].map((size) => (
-                <div key={size} className="flex flex-col items-center gap-2">
+          <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Grid Systems</h3>
+            <div className="mt-7 grid gap-6 sm:grid-cols-2">
+              {[
+                { label: 'Desktop 1440', columns: 12, column: '65px', gutter: '30px' },
+                { label: 'Desktop 1024', columns: 12, column: '50px', gutter: '30px' },
+              ].map((grid) => (
+                <figure key={grid.label} className="bg-[#F7F7F7] p-5 text-center">
                   <div
-                    className="rounded-[3px] bg-[#D9D9D9]"
-                    style={{ width: size, height: size }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[11px] font-medium text-[#777]">{size}px</span>
-                </div>
+                    className="grid h-[230px] gap-1.5 overflow-hidden bg-white p-4"
+                    style={{ gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))` }}
+                    aria-label={`${grid.label} column grid`}
+                  >
+                    {Array.from({ length: grid.columns }, (_, index) => (
+                      <span key={index} className="h-full" style={{ background: 'rgba(240,146,76,0.22)' }} />
+                    ))}
+                  </div>
+                  <figcaption className="mt-4 text-[14px] font-semibold" style={{ color: navy }}>{grid.label}</figcaption>
+                  <p className="mt-1 text-[11px] text-[#777]">
+                    {grid.columns} columns · {grid.column} column · {grid.gutter} gutter
+                  </p>
+                </figure>
               ))}
             </div>
-          </div>
-          <div className="mx-auto mt-8 grid max-w-[760px] gap-6 sm:grid-cols-2">
-            {[
-              { label: 'Desktop 1440', columns: 12, column: '65px', gutter: '30px' },
-              { label: 'Desktop 1024', columns: 12, column: '50px', gutter: '30px' },
-            ].map((grid) => (
-              <figure
-                key={grid.label}
-                className="rounded-[22px] border border-black/5 bg-white p-5 text-center shadow-sm"
-              >
-                <div
-                  className="grid h-[230px] gap-1.5 overflow-hidden rounded-[12px] border border-black/10 bg-[#F7F7F7] p-4"
-                  style={{ gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))` }}
-                  aria-label={`${grid.label} column grid`}
-                >
-                  {Array.from({ length: grid.columns }, (_, index) => (
-                    <span
-                      key={index}
-                      className="h-full rounded-[2px]"
-                      style={{ background: 'rgba(245,166,35,0.22)' }}
-                    />
-                  ))}
-                </div>
-                <figcaption className="mt-4 text-[14px] font-semibold" style={{ color: accent }}>
-                  {grid.label}
-                </figcaption>
-                <p className="mt-1 text-[11px] text-[#777]">
-                  {grid.columns} columns · {grid.column} column · {grid.gutter} gutter
-                </p>
-              </figure>
-            ))}
-          </div>
+          </article>
+
+          <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Spacing</h3>
+            <div className="mt-7 overflow-x-auto">
+              <div className="flex min-w-[760px] items-end justify-between gap-4">
+                {[8, 16, 24, 32, 40, 56, 72, 80, 96, 120].map((size) => (
+                  <div key={size} className="flex flex-col items-center gap-2">
+                    <div className="bg-[#BDBDBD]" style={{ width: size, height: size }} aria-hidden="true" />
+                    <span className="text-[11px] font-medium text-[#777]">{size}px</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
         </div>
 
         <ComponentsKit />
@@ -1262,7 +1250,7 @@ export function PosCaseStudy({
       {/* Figma end plate — Thank You */}
       <section
         className="flex min-h-[220px] w-full items-center justify-center px-6 py-16 sm:min-h-[280px] sm:py-20"
-        style={{ background: '#F49A4E' }}
+        style={{ background: accent }}
         aria-label="Thank you"
       >
         <p className="text-center text-[clamp(2.5rem,8vw,4.5rem)] font-semibold tracking-[-0.02em] text-white">
