@@ -15,6 +15,7 @@ const muted = '#666666'
 const line = '#E8E8E8'
 const canvas = '#F0F0F0'
 const dash = '#E8D4FF'
+const FIGMA_ASSETS = '/assets/images/projects/pde-auto-group/figma'
 
 function PillLabel({ children }: { children: string }) {
   return (
@@ -530,15 +531,24 @@ const navIcons: Record<string, ReactNode> = {
   ),
 }
 
-function TabletShell({ children }: { children: ReactNode }) {
+function TabletShell({
+  src,
+  alt,
+}: {
+  src: string
+  alt: string
+}) {
   return (
-    <CaseStudyScreen plate="transparent" radius={28} className="mx-auto w-full max-w-[640px]">
-      <div className="rounded-[28px] border-[10px] border-[#1a1a1a] bg-[#1a1a1a] shadow-xl">
-        <div className="overflow-hidden rounded-[18px]" style={{ background: canvas }}>
-          {children}
-        </div>
-      </div>
-    </CaseStudyScreen>
+    <figure className="mx-auto w-full max-w-[682px]">
+      <img
+        src={src}
+        alt={alt}
+        width={682}
+        height={497}
+        loading="lazy"
+        className="block h-auto w-full"
+      />
+    </figure>
   )
 }
 
@@ -630,21 +640,19 @@ function SearchField({ placeholder = 'Search' }: { placeholder?: string }) {
 function FeatureBlock({
   title,
   body,
-  reverse,
-  screen,
+  imageFirst = false,
+  image,
 }: {
   title: string
   body: string
-  reverse?: boolean
-  screen: ReactNode
+  imageFirst?: boolean
+  image: string
 }) {
   return (
     <div
-      className={`mx-auto grid max-w-[1180px] items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12 ${
-        reverse ? 'lg:[&>*:first-child]:order-2' : ''
-      }`}
+      className="mx-auto grid max-w-[1180px] items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12"
     >
-      <div>
+      <div className={imageFirst ? 'lg:order-2' : undefined}>
         <h3 className="text-[26px] font-semibold sm:text-[32px]" style={{ color: accent }}>
           {title}
         </h3>
@@ -652,12 +660,17 @@ function FeatureBlock({
           {body}
         </p>
       </div>
-      <TabletShell>{screen}</TabletShell>
+      <div className={imageFirst ? 'lg:order-1' : undefined}>
+        <TabletShell
+          src={`${FIGMA_ASSETS}/${image}`}
+          alt={`${title} tablet interface`}
+        />
+      </div>
     </div>
   )
 }
 
-function LoginScreen() {
+export function LoginScreen() {
   return (
     <div className="flex min-h-[380px] text-left sm:min-h-[420px]">
       <div
@@ -863,7 +876,7 @@ export function DashboardScreen() {
   )
 }
 
-function BillsScreen() {
+export function BillsScreen() {
   const bills = [
     ['94657382', '18/03/24', '09:45', 'Rs 60k'],
     ['94657381', '17/03/24', '14:20', 'Rs 22k'],
@@ -962,7 +975,7 @@ function BillsScreen() {
   )
 }
 
-function CustomersScreen() {
+export function CustomersScreen() {
   const customers = [
     ['AHMED BUX', '123@gmail.com', '26/03/24'],
     ['SARA AHMED', 'sara@mail.com', '25/03/24'],
@@ -1056,7 +1069,7 @@ function CustomersScreen() {
   )
 }
 
-function InventoryScreen() {
+export function InventoryScreen() {
   const categories = ['Instalments', 'Safety and Security', 'Navigation', 'Entertainment']
   const items = [
     ['123456', 'Spoiler', '23', '14,000'],
@@ -1138,7 +1151,7 @@ function InventoryScreen() {
   )
 }
 
-function SalesScreen() {
+export function SalesScreen() {
   const sales = Array.from({ length: 5 }, () => ['Engine', '0987', '50', '60k', '150.1k'])
   const buys = Array.from({ length: 4 }, () => ['Brake', '2233', '290', '200'])
   return (
@@ -1235,7 +1248,7 @@ function SalesScreen() {
   )
 }
 
-function MessagesScreen() {
+export function MessagesScreen() {
   const threads = [
     ['AHMED BUX', 'You...', '02/04/14'],
     ['SARA AHMED', 'Thanks...', '01/04/14'],
@@ -1315,7 +1328,7 @@ function MessagesScreen() {
   )
 }
 
-function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
+export function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
   const tabs = ['Customers', 'Item Detail', 'Payment'] as const
   return (
     <AppChrome active="Bills" title="Bills">
@@ -1584,7 +1597,7 @@ function NewBillScreen({ step }: { step: 1 | 2 | 3 }) {
   )
 }
 
-function ProfileScreen() {
+export function ProfileScreen() {
   return (
     <AppChrome active="Dashboard" title="Settings">
       <div className="grid grid-cols-[0.55fr_1.45fr] gap-2">
@@ -1636,7 +1649,7 @@ function ProfileScreen() {
   )
 }
 
-function AppearanceScreen() {
+export function AppearanceScreen() {
   return (
     <AppChrome active="Dashboard" title="Settings">
       <div className="grid grid-cols-[0.55fr_1.45fr] gap-2">
@@ -1715,7 +1728,8 @@ export function PosHifiDesign() {
       <FeatureBlock
         title="Log In"
         body="User will add their name and password provided by the company for easy access."
-        screen={<LoginScreen />}
+        imageFirst
+        image="screen-login.png"
       />
 
       <div className="mx-auto max-w-[720px] px-5 pb-2 pt-6 text-center sm:px-8">
@@ -1736,40 +1750,40 @@ export function PosHifiDesign() {
       <FeatureBlock
         title="Dashboard"
         body="Dashboard consist of Statistics, Total Sales, and Stock Management, As well as the side bar menu for easy navigation."
-        reverse
-        screen={<DashboardScreen />}
+        imageFirst
+        image="screen-dashboard.png"
       />
 
       <FeatureBlock
         title="Track your bills"
         body="Record all your bills to have a more effective and organized system for tracking customers with a digital bill copy that makes things easy for the shopkeeper."
-        screen={<BillsScreen />}
+        image="screen-bills.png"
       />
 
       <FeatureBlock
         title="Stay On Top Of Customer Data"
         body="Track each customer's average order value, previous bills, items bought, and previous messages."
-        reverse
-        screen={<CustomersScreen />}
+        imageFirst
+        image="screen-customers.png"
       />
 
       <FeatureBlock
         title="Manage Inventory"
         body="Effortlessly categorize and track all your inventory dynamically."
-        screen={<InventoryScreen />}
+        image="screen-inventory.png"
       />
 
       <FeatureBlock
         title="Sales"
         body="Maintain and categorize your sales to manage your accounts effectively."
-        reverse
-        screen={<SalesScreen />}
+        image="screen-sales.png"
       />
 
       <FeatureBlock
         title="Messages"
         body="Reach out to customers with messages and new offers and maintain relationships."
-        screen={<MessagesScreen />}
+        imageFirst
+        image="screen-messages.png"
       />
 
       <div className="mx-auto max-w-[720px] px-5 py-10 text-center sm:px-8">
@@ -1785,33 +1799,35 @@ export function PosHifiDesign() {
       <FeatureBlock
         title="New Bill"
         body="The first tab is dedicated to adding customer details, enabling efficient customer tracking and management."
-        screen={<NewBillScreen step={1} />}
+        image="screen-newbill-1.png"
       />
 
       <FeatureBlock
         title="New Bill 2"
         body="In this section, users can seamlessly add item details, ensuring a smooth and intuitive process for bill calculation."
-        reverse
-        screen={<NewBillScreen step={2} />}
+        imageFirst
+        image="screen-newbill-2.png"
       />
 
       <FeatureBlock
         title="New Bill 3"
         body="In the third and final section, the confirmation tab and payment method options will appear, allowing users to choose how to proceed with the payment or to cancel the transaction."
-        screen={<NewBillScreen step={3} />}
+        imageFirst
+        image="screen-newbill-3.png"
       />
 
       <FeatureBlock
         title="Profile"
         body="Here, users can edit their personal information, such as their name, contact details, and profile image."
-        reverse
-        screen={<ProfileScreen />}
+        imageFirst
+        image="screen-profile.png"
       />
 
       <FeatureBlock
         title="Appearance"
         body="In the Appearance menu, users can choose between dark and light modes for their comfort, as well as adjust text size and language settings."
-        screen={<AppearanceScreen />}
+        imageFirst
+        image="screen-appearance.png"
       />
     </div>
   )

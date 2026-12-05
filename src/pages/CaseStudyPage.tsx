@@ -6,7 +6,7 @@ import { ThinkFlowCaseStudy } from '../components/ThinkFlowCaseStudy'
 import { getNextProject, getProject, projectRedirects } from '../data/content'
 
 /**
- * View Case Study — selectable HTML; POS rebuilt to match Figma as-it-is.
+ * View Case Study — all three coded as selectable HTML (Figma-faithful).
  * Theme toggle on each study inverts black ↔ white.
  */
 export function CaseStudyPage() {
