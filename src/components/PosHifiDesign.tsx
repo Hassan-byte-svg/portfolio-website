@@ -243,9 +243,15 @@ function MenuChip({
   const Icon = icon === 'grid' ? GridIcon : icon === 'user' ? UserIcon : MonitorIcon
   return (
     <div
-      className="inline-flex min-w-[120px] items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 text-[12px] font-medium"
+      className="relative inline-flex min-w-[120px] items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 text-[12px] font-medium"
       style={styles}
     >
+      {state === 'active' ? (
+        <span
+          className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-white/90"
+          aria-hidden="true"
+        />
+      ) : null}
       <span>{label}</span>
       <Icon color={state === 'active' ? '#fff' : muted} />
     </div>
@@ -282,7 +288,7 @@ export function ComponentsKit() {
               </div>
             </DashedBox>
             <DashedBox>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-center gap-2">
                 {btnColors.map((c) => (
                   <Fab key={`f-${c}`} bg={c} />
                 ))}
@@ -571,7 +577,7 @@ function AppChrome({
 
   return (
     <div className="flex min-h-[380px] text-left sm:min-h-[420px]">
-      <aside className="flex w-[104px] shrink-0 flex-col border-r bg-white px-1.5 py-3 sm:w-[140px] sm:px-2.5" style={{ borderColor: line }}>
+      <aside className="flex w-[104px] shrink-0 flex-col border-r px-1.5 py-3 sm:w-[140px] sm:px-2.5" style={{ borderColor: line, background: '#F5F5F5' }}>
         <BaberLogo height={48} className="mb-3 px-0.5" />
         <nav className="flex flex-col">
           {nav.map((item, index) => {
@@ -771,12 +777,13 @@ export function LoginScreen() {
       </div>
       <div className="relative flex min-w-0 w-1/2 flex-col items-center justify-center bg-white px-4 py-6 sm:px-8">
         <span
-          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center gap-0 rounded-[6px] border text-[9px] font-semibold leading-none text-[#888]"
+          className="absolute right-3 top-3 flex h-7 min-w-[28px] items-center justify-center gap-0.5 rounded-[6px] border px-1 text-[9px] font-semibold leading-none text-[#888]"
           style={{ borderColor: line }}
           aria-label="Language"
         >
           <span>A</span>
-          <span className="ml-0.5 opacity-70">ا</span>
+          <span className="opacity-50">/</span>
+          <span className="opacity-80">文</span>
         </span>
         <BaberLogo height={56} className="mb-5" />
         <p className="text-[10px] font-semibold tracking-[0.12em] text-[#777]">LOGIN TO CONTINUE</p>

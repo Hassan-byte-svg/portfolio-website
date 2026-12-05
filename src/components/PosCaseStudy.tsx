@@ -5,7 +5,7 @@ import { CaseStudyFloatControls } from './CaseStudyFloatControls'
 import { CaseStudyTopBar } from './CaseStudyTopBar'
 import { NextProjectCard } from './NextProjectCard'
 import { ComponentsKit, PosHifiDesign } from './PosHifiDesign'
-import { PosEmpathyMaps } from './PosEmpathyMaps'
+import { AhmedPortrait, PosEmpathyMaps, SaraPortrait } from './PosEmpathyMaps'
 import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
 
@@ -60,7 +60,7 @@ function IaNode({
   className?: string
 }) {
   const styles: Record<IaTier, { background: string; borderColor: string; color: string }> = {
-    root: { background: accent, borderColor: accent, color: '#fff' },
+    root: { background: '#E8843A', borderColor: '#E8843A', color: ink },
     mid: { background: peach, borderColor: accent, color: ink },
     leaf: { background: '#FFFFFF', borderColor: accent, color: ink },
   }
@@ -97,14 +97,14 @@ function IaArrowRight({ className = '' }: { className?: string }) {
 }
 
 const flowGrey = '#C9C9C9'
-const flowYes = '#6FCF97'
-const flowNo = '#EB5757'
+const flowYes = accent
+const flowNo = '#9CA3AF'
 
 function FlowCircle({ label }: { label: ReactNode }) {
   return (
     <div
-      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full text-center text-[12px] font-semibold leading-tight text-white sm:h-[84px] sm:w-[84px] sm:text-[13px]"
-      style={{ background: accent }}
+      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full text-center text-[12px] font-semibold leading-tight sm:h-[84px] sm:w-[84px] sm:text-[13px]"
+      style={{ background: accent, color: ink }}
     >
       {label}
     </div>
@@ -170,9 +170,16 @@ function BranchLabel({ children, color }: { children: ReactNode; color: string }
   )
 }
 
-function QuestionMark() {
+function FloatingQuestionMark({ className = '', size = 56 }: { className?: string; size?: number }) {
   return (
-    <svg viewBox="0 0 42 56" className="h-10 w-8 shrink-0" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 42 56"
+      width={size}
+      height={Math.round(size * (56 / 42))}
+      className={`shrink-0 ${className}`}
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M7 14.5C8.5 6.7 14 3 21.3 3 30 3 36 8.2 36 15.4c0 6.2-3.1 9.2-8.5 12.5-4.8 2.9-6.2 5.2-6.2 10.1"
         stroke={accent}
@@ -184,39 +191,91 @@ function QuestionMark() {
   )
 }
 
+/** Overlapping orange Q / A speech bubbles — Primary Research centerpiece. */
+function InterviewQAMark() {
+  return (
+    <svg width="120" height="100" viewBox="0 0 120 100" fill="none" aria-hidden="true" className="mx-auto">
+      {/* Q bubble (back-left) */}
+      <path
+        d="M18 18h52c11 0 20 9 20 20v10c0 11-9 20-20 20H40l-14 14V68H18C7 68 0 59 0 48V38c0-11 7-20 18-20Z"
+        stroke={accent}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <text
+        x="40"
+        y="52"
+        textAnchor="middle"
+        fill={accent}
+        fontSize="28"
+        fontWeight="700"
+        fontFamily="Poppins, system-ui, sans-serif"
+      >
+        Q
+      </text>
+      {/* A bubble (front-right) */}
+      <path
+        d="M50 8h52c11 0 18 8 18 18v10c0 10-7 18-18 18H78l-12 12V54H50c-10 0-18-8-18-18V26c0-10 8-18 18-18Z"
+        stroke={accent}
+        strokeWidth="4"
+        strokeLinejoin="round"
+        fill="#ffffff"
+      />
+      <text
+        x="76"
+        y="40"
+        textAnchor="middle"
+        fill={accent}
+        fontSize="26"
+        fontWeight="700"
+        fontFamily="Poppins, system-ui, sans-serif"
+      >
+        A
+      </text>
+    </svg>
+  )
+}
+
 /** Customer purchase flow — Start → search → cart → checkout → pay → End. */
 export function CustomerFlowMap() {
   return (
-    <div className="mx-auto mt-10 w-full max-w-[760px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[680px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[820px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[720px] flex-col items-center">
         <FlowCircle label="Start" />
         <FlowDown />
         <FlowRect label="Search for Auto Spare Parts" />
         <FlowDown />
 
+        {/* Availability decision — Yes continues; No loops via alternate search */}
         <FlowDiamond label="Is the Desired part available?" />
-        <div className="relative grid w-[520px] grid-cols-2 gap-16">
-          <div className="flex flex-col items-center">
+        <div className="relative mt-1 flex w-[640px] items-start justify-center gap-10">
+          <div className="flex w-[210px] flex-col items-center">
             <BranchLabel color={flowYes}>Yes</BranchLabel>
             <FlowDown color={flowYes} />
             <FlowRect label="Add parts to cart" className="min-w-[170px]" />
           </div>
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex w-[210px] flex-col items-center">
             <BranchLabel color={flowNo}>No</BranchLabel>
             <FlowDown color={flowNo} />
             <FlowRect label="Search for alternative part" className="min-w-[170px]" />
+            <p className="mt-2 text-center text-[10px] font-medium" style={{ color: flowNo }}>
+              ↻ loop to Search
+            </p>
           </div>
         </div>
         <FlowDown />
 
         <FlowDiamond label="Is the cart complete?" />
-        <div className="grid w-[520px] grid-cols-2 gap-16">
-          <div className="flex flex-col items-center">
+        <div className="relative mt-1 flex w-[640px] items-start justify-center gap-10">
+          <div className="flex w-[210px] flex-col items-center">
             <BranchLabel color={flowNo}>No</BranchLabel>
             <FlowDown color={flowNo} />
             <FlowRect label="Continue Shopping" className="min-w-[170px]" />
+            <p className="mt-2 text-center text-[10px] font-medium" style={{ color: flowNo }}>
+              ↻ loop to Search
+            </p>
           </div>
-          <div className="flex flex-col items-center">
+          <div className="flex w-[210px] flex-col items-center">
             <BranchLabel color={flowYes}>Yes</BranchLabel>
             <FlowDown color={flowYes} />
             <FlowRect label="Proceed to checkout" className="min-w-[170px]" />
@@ -228,13 +287,16 @@ export function CustomerFlowMap() {
         <FlowDown />
 
         <FlowDiamond label="Are the details correct?" />
-        <div className="grid w-[520px] grid-cols-2 gap-16">
-          <div className="flex flex-col items-center">
+        <div className="relative mt-1 flex w-[640px] items-start justify-center gap-10">
+          <div className="flex w-[210px] flex-col items-center">
             <BranchLabel color={flowNo}>No</BranchLabel>
             <FlowDown color={flowNo} />
             <FlowRect label="Re-enter your details" className="min-w-[170px]" />
+            <p className="mt-2 text-center text-[10px] font-medium" style={{ color: flowNo }}>
+              ↻ loop to Details
+            </p>
           </div>
-          <div className="flex flex-col items-center">
+          <div className="flex w-[210px] flex-col items-center">
             <BranchLabel color={flowYes}>Yes</BranchLabel>
             <FlowDown color={flowYes} />
             <FlowRect label="Pay the Bill" className="min-w-[170px]" />
@@ -242,19 +304,19 @@ export function CustomerFlowMap() {
         </div>
         <FlowDown />
 
-        <div className="relative w-full max-w-[520px]">
+        <div className="relative w-full max-w-[560px]">
           <div className="flex justify-center">
             <FlowDiamond label="Payment Method" />
           </div>
 
           <div className="mt-2 grid grid-cols-2 gap-6 px-2">
             <div className="flex flex-col items-center">
-              <BranchLabel color={accent}>Cash</BranchLabel>
+              <BranchLabel color={ink}>Cash</BranchLabel>
               <FlowDown />
               <FlowRect label="Pays the bill" className="min-w-[150px]" />
             </div>
             <div className="flex flex-col items-center gap-1">
-              <BranchLabel color={accent}>Online</BranchLabel>
+              <BranchLabel color={ink}>Online</BranchLabel>
               <FlowDown />
               <FlowRect label="Add Card Details" className="min-w-[150px]" />
               <FlowDown />
@@ -294,30 +356,33 @@ export function CustomerFlowMap() {
 /** Employee billing flow from receiving an order through stock checks and confirmation. */
 export function EmployeeFlowMap() {
   return (
-    <div className="mx-auto mt-10 w-full max-w-[760px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[700px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[820px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[720px] flex-col items-center">
         <div className="flex items-center">
           <FlowCircle label="Start" />
           <FlowRight />
           <FlowRect label="Receive customer order" />
-          <FlowRight />
-          <FlowRect label="Check Inventory" />
         </div>
+        <FlowDown />
+        <FlowRect label="Check Inventory" />
         <FlowDown />
 
         <FlowDiamond label="Is the part in stock?" />
-        <div className="relative grid w-[540px] grid-cols-2 gap-16">
-          <div className="flex flex-col items-center">
+        <div className="relative mt-1 flex w-[640px] items-start justify-center gap-10">
+          <div className="flex w-[220px] flex-col items-center">
             <BranchLabel color={flowYes}>Yes</BranchLabel>
             <FlowDown color={flowYes} />
             <FlowRect label="Receive part from inventory" className="min-w-[180px]" />
           </div>
-          <div className="flex flex-col items-center">
+          <div className="flex w-[220px] flex-col items-center">
             <BranchLabel color={flowNo}>No</BranchLabel>
             <FlowDown color={flowNo} />
             <FlowRect label="Place order with supplier" className="min-w-[180px]" />
             <FlowDown />
             <FlowRect label="Receive part from supplier" className="min-w-[180px]" />
+            <p className="mt-2 text-center text-[10px] font-medium" style={{ color: flowGrey }}>
+              → merge to inventory
+            </p>
           </div>
         </div>
 
@@ -332,18 +397,18 @@ export function EmployeeFlowMap() {
         <FlowRect label="Add Items" />
         <FlowDown />
 
-        <div className="relative w-full max-w-[540px]">
+        <div className="relative w-full max-w-[560px]">
           <div className="flex justify-center">
             <FlowDiamond label="Payment Method" />
           </div>
           <div className="mt-2 grid grid-cols-2 gap-10 px-4">
             <div className="flex flex-col items-center">
-              <BranchLabel color={accent}>Cash</BranchLabel>
+              <BranchLabel color={ink}>Cash</BranchLabel>
               <FlowDown />
               <FlowRect label="Confirm Order" className="min-w-[145px]" />
             </div>
             <div className="flex flex-col items-center">
-              <BranchLabel color={accent}>Online</BranchLabel>
+              <BranchLabel color={ink}>Online</BranchLabel>
               <FlowDown />
               <FlowRect label="Add Card Details" className="min-w-[145px]" />
               <FlowDown />
@@ -385,6 +450,9 @@ export function EmployeeFlowMap() {
 export function InformationArchitectureMap() {
   return (
     <div className="mx-auto mt-10 w-full max-w-[1000px] overflow-x-auto pb-2">
+      <p className="mb-4 text-[13px] font-semibold" style={{ color: accent }}>
+        Information Architecture
+      </p>
       <div className="mx-auto flex min-w-[920px] flex-col items-center">
         <IaNode label="On Boarding" tier="root" />
         <IaArrowDown />
@@ -468,50 +536,66 @@ export function InformationArchitectureMap() {
   )
 }
 
-/** Stick figure planting an orange flag on a hill — before Aim. */
+/** Solid silhouette: person on a hill with orange flag — Aim. */
 export function FlagIcon() {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
-      <path d="M6 46c7-7 16-11 22-11s15 4 22 11" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="28" cy="14" r="4.2" stroke="#1a1a1a" strokeWidth="2" fill="none" />
-      <path d="M28 18.5v9.5" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M22 36l6-8 6 8" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M28 20h13l-2.4 4.8L41 29.5H28" fill={accent} stroke={accent} strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M28 20v16" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
+      {/* hill */}
+      <ellipse cx="32" cy="54" rx="26" ry="10" fill="#111111" />
+      {/* legs */}
+      <rect x="24" y="36" width="6.5" height="16" rx="3.2" fill="#111111" />
+      <rect x="33.5" y="36" width="6.5" height="16" rx="3.2" fill="#111111" />
+      {/* torso */}
+      <rect x="23" y="24" width="18" height="16" rx="7" fill="#111111" />
+      {/* head */}
+      <circle cx="32" cy="17" r="8" fill="#111111" />
+      {/* flag pole */}
+      <rect x="44" y="10" width="2.4" height="28" rx="1.2" fill="#111111" />
+      {/* orange flag */}
+      <path d="M46.4 11h14l-3.2 5.2L60.4 21.5H46.4V11Z" fill={accent} />
     </svg>
   )
 }
 
-/** Stressed stick figure with scribble cloud — before Problem Statement. */
+/** Solid frustrated figure with stress cloud — Problem Statement. */
 export function ProblemIcon() {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="28" cy="16" r="4.2" stroke="#1a1a1a" strokeWidth="2" fill="none" />
-      <path d="M28 20.5v10" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M20 40l8-9.5 8 9.5" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M22 26h-6M34 26h6" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
+      {/* stress cloud */}
       <path
-        d="M34 10c1.2-2.2 3.2-3.2 5.2-2.8M40 8.5c1.4.4 2.6 1.6 2.4 3.2"
-        stroke="#1a1a1a"
-        strokeWidth="1.8"
-        strokeLinecap="round"
+        d="M42 10c2.2-3.4 6.2-4.2 9-2.2 2.2 1.6 2.8 4.2 1.8 6.4 2 .4 3.4 2.2 3.2 4.4-.2 2.4-2.4 4-4.8 3.8H40.5c-2.6.2-4.8-1.6-5-4.2-.2-2.4 1.6-4.6 4-5 0-1.2.6-2.4 1.5-3.2Z"
+        stroke="#111111"
+        strokeWidth="2"
+        fill="none"
+        strokeLinejoin="round"
       />
-      <path d="M37 7.5l1.5-3M41 9l2.5-1.2" stroke="#1a1a1a" strokeWidth="1.6" strokeLinecap="round" />
+      {/* legs */}
+      <rect x="22" y="42" width="8" height="16" rx="4" fill="#111111" />
+      <rect x="34" y="42" width="8" height="16" rx="4" fill="#111111" />
+      {/* slumped torso / arms */}
+      <path
+        d="M16 40c0-10 8-16 16-16s16 6 16 16c0 3-2 5-5 5H21c-3 0-5-2-5-5Z"
+        fill="#111111"
+      />
+      {/* head */}
+      <circle cx="32" cy="18" r="9" fill="#111111" />
+      {/* frown (cutout) */}
+      <path d="M27.5 21.5c2.5 2.2 6.5 2.2 9 0" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }
 
-/** Target / crosshair — before Scope. */
+/** Target / crosshair — Scope (all black). */
 export function ScopeIcon() {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="28" cy="28" r="15" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
-      <circle cx="28" cy="28" r="7.5" stroke="#1a1a1a" strokeWidth="2.2" fill="none" />
-      <circle cx="28" cy="28" r="2.8" fill={accent} />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
+      <circle cx="32" cy="32" r="18" stroke="#111111" strokeWidth="4" fill="none" />
+      <circle cx="32" cy="32" r="9" stroke="#111111" strokeWidth="4" fill="none" />
+      <circle cx="32" cy="32" r="3.5" fill="#111111" />
       <path
-        d="M28 8v5M28 43v5M8 28h5M43 28h5"
-        stroke="#1a1a1a"
-        strokeWidth="2.2"
+        d="M32 6v8M32 50v8M6 32h8M50 32h8"
+        stroke="#111111"
+        strokeWidth="4"
         strokeLinecap="round"
       />
     </svg>
@@ -523,26 +607,22 @@ export const processSteps = [
     label: 'Empathize',
     href: '#empathize',
     icon: (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        {/* profile head with handshake inside */}
         <path
-          d="M14 34c1.5-8 5.5-12 12-12 1.2 0 2.3.2 3.3.5"
+          d="M28 8c-7.2 0-12.5 5.2-12.5 12.2 0 4.2 2 7.4 4.8 9.6V38h15.4v-8.2c2.8-2.2 4.8-5.4 4.8-9.6C40.5 13.2 35.2 8 28 8Z"
           stroke={accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M26 8c-5.5 0-9.5 4-9.5 9.2 0 3.2 1.5 5.6 3.6 7.4V30h11.8v-5.4c2.1-1.8 3.6-4.2 3.6-7.4C35.5 12 31.5 8 26 8Z"
-          stroke={accent}
-          strokeWidth="2"
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
+        <path d="M15.5 36.5c2-8.5 7-12.5 14.5-12.5" stroke={accent} strokeWidth="2" strokeLinecap="round" />
         <path
-          d="M21.5 18.5c1.2-1.4 3-1.4 3.8 0 .5.8.2 1.6-1.2 2.7l-1.4 1.2-1.4-1.2c-1.4-1.1-1.7-1.9-1.2-2.7.4-.7 1.2-1.1 1.4 0z"
+          d="M22 20.5c1.4-1.6 3.6-1.6 4.6 0 .6.9.2 1.8-1.4 3L24 25l-1.2-1.5c-1.6-1.2-2-2.1-1.4-3 .5-.8 1.4-1.2 1.6 0z"
           stroke={accent}
-          strokeWidth="1.5"
+          strokeWidth="1.6"
           strokeLinejoin="round"
         />
-        <path d="M20 17.2c1.6 1.2 3.2 1.2 4.8 0" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M21 19c2 1.4 4 1.4 6 0" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -550,13 +630,13 @@ export const processSteps = [
     label: 'Define',
     href: '#define',
     icon: (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <rect x="8" y="8" width="16" height="22" rx="2" stroke={accent} strokeWidth="2" />
-        <path d="M12 14h8M12 18h8M12 22h5" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M28 10v24" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-        <path d="M25 10h6l-1.5 3L31 16h-6" stroke={accent} strokeWidth="1.6" strokeLinejoin="round" />
-        <circle cx="30" cy="28" r="7" stroke={accent} strokeWidth="2" />
-        <path d="M35 33l4 4" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="7" y="8" width="18" height="26" rx="2.5" stroke={accent} strokeWidth="2.2" />
+        <path d="M12 15h8M12 20h8M12 25h5" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M30 8v28" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M27 8h6l-1.6 3.4L33 15h-6" stroke={accent} strokeWidth="1.7" strokeLinejoin="round" />
+        <circle cx="33" cy="30" r="7.5" stroke={accent} strokeWidth="2.2" />
+        <path d="M38.5 35.5 43 40" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -564,11 +644,15 @@ export const processSteps = [
     label: 'Ideate',
     href: '#ideate',
     icon: (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="18" r="11" stroke={accent} strokeWidth="2" />
-        <path d="M17 28.5c1.2 2.2 2.8 3.5 5 3.5s3.8-1.3 5-3.5" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-        <path d="M18 34h8M19.5 38h5" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-        <path d="M22 12c-3 2-4 5-3.5 8" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path
+          d="M24 6c-7.2 0-13 5.6-13 12.5 0 4.6 2.4 8.4 6 10.6V34h14v-4.9c3.6-2.2 6-6 6-10.6C37 11.6 31.2 6 24 6Z"
+          stroke={accent}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path d="M19 38h10M20.5 42h7" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M24 12c-3.2 2.2-4.4 5.4-3.8 8.6" stroke={accent} strokeWidth="1.7" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -576,13 +660,13 @@ export const processSteps = [
     label: 'Prototyping',
     href: '#prototype',
     icon: (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <rect x="6" y="10" width="24" height="18" rx="2" stroke={accent} strokeWidth="2" />
-        <path d="M12 28v4h12v-4" stroke={accent} strokeWidth="2" strokeLinejoin="round" />
-        <rect x="10" y="14" width="6" height="5" rx="0.5" stroke={accent} strokeWidth="1.4" />
-        <rect x="18" y="14" width="8" height="3" rx="0.5" stroke={accent} strokeWidth="1.4" />
-        <path d="M34 14h4M34 18h4M34 22h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M22 20l4 3" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="22" height="32" rx="3" stroke={accent} strokeWidth="2.2" />
+        <rect x="12" y="13" width="7" height="6" rx="1" stroke={accent} strokeWidth="1.5" />
+        <rect x="21" y="13" width="5" height="3" rx="0.8" stroke={accent} strokeWidth="1.5" />
+        <path d="M12 24h14M12 28h10M12 32h12" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="19" cy="18" r="1.2" fill={accent} />
+        <path d="M28 26l8 5 3-8" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -590,23 +674,23 @@ export const processSteps = [
     label: 'Testing',
     href: '#testing',
     icon: (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
-          d="M6 14h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 3.5V27H6a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Z"
+          d="M5 12h16a2.5 2.5 0 0 1 2.5 2.5v10A2.5 2.5 0 0 1 21 27h-5.5L10 32v-5H5a2.5 2.5 0 0 1-2.5-2.5v-10A2.5 2.5 0 0 1 5 12Z"
           stroke={accent}
-          strokeWidth="2"
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        <path d="M12.5 11v4M10.5 13h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M10 19h8M10 22h6" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M13 9.5v4M11 11.5h4" stroke={accent} strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M9 18h8M9 21.5h6" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
         <path
-          d="M23 18h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 3.5V31h-6a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"
+          d="M25 16h16a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-5.5L30 36v-5h-5a2.5 2.5 0 0 1-2.5-2.5v-10A2.5 2.5 0 0 1 25 16Z"
           stroke={accent}
-          strokeWidth="2"
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        <path d="M31.5 15h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M27 23h8M27 26h6" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M34.5 13.5h5" stroke={accent} strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M29 22h10M29 25.5h7" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -667,12 +751,12 @@ const findings = [
 const personas = [
   {
     name: 'Sara Ahmed',
-    initials: 'SA',
+    Portrait: SaraPortrait,
     quote:
       'I strive for excellence in every repair, but sourcing specific parts promptly is crucial; delays in availability hinder my efficiency.',
     meta: [
       ['Age', '28'],
-      ['Education', 'BE Engineer'],
+      ['Education', 'B.E Engineer'],
       ['Status', 'Single'],
       ['Occupation', 'Service Technician'],
       ['Location', 'Dubai'],
@@ -716,7 +800,7 @@ const personas = [
   },
   {
     name: 'Ahmed Car Enthusiast',
-    initials: 'AH',
+    Portrait: AhmedPortrait,
     quote:
       "I'm dedicated to maintaining peak performance for my sports car, but finding a reliable service that fits my busy schedule is a constant challenge.",
     meta: [
@@ -765,18 +849,27 @@ const personas = [
   },
 ] as const
 
-const colors = [
+const brandColors = [
   { name: 'Primary', hex: '#F0924C' },
   { name: 'Secondary', hex: '#1F394A' },
+] as const
+
+const blackColors = [
   { name: 'Black 1', hex: '#000000' },
   { name: 'Black 2', hex: '#1D1D1D' },
-  { name: 'Black 3', hex: '#282828' },
+  { name: 'Black 3', hex: '#2B2B2B' },
   { name: 'White', hex: '#FFFFFF' },
-  { name: 'Grey 1', hex: '#333333' },
-  { name: 'Grey 2', hex: '#4F4F4F' },
-  { name: 'Grey 3', hex: '#828282' },
-  { name: 'Grey 4', hex: '#BDBDBD' },
-  { name: 'Grey 5', hex: '#E0E0E0' },
+] as const
+
+const greyColors = [
+  { name: 'Gray 1', hex: '#333333' },
+  { name: 'Gray 2', hex: '#4F4F4F' },
+  { name: 'Gray 3', hex: '#828282' },
+  { name: 'Gray 4', hex: '#BDBDBD' },
+  { name: 'Gray 5', hex: '#E0E0E0' },
+] as const
+
+const systemColors = [
   { name: 'Info', hex: '#2F80ED' },
   { name: 'Success', hex: '#27AE60' },
   { name: 'Warning', hex: '#E2B93B' },
@@ -784,20 +877,101 @@ const colors = [
 ] as const
 
 const typeScale = [
-  { name: 'Heading 1', size: '56px', lh: '61.6px' },
-  { name: 'Heading 2', size: '48px', lh: '52.8px' },
-  { name: 'Heading 3', size: '40px', lh: '44px' },
-  { name: 'Heading 4', size: '32px', lh: '35.2px' },
-  { name: 'Heading 5', size: '24px', lh: '26.4px' },
-  { name: 'Heading 6', size: '20px', lh: '22px' },
+  { name: 'Heading 1', size: '56 px', lh: '61.6 px' },
+  { name: 'Heading 2', size: '48 px', lh: '52.8 px' },
+  { name: 'Heading 3', size: '40 px', lh: '44 px' },
+  { name: 'Heading 4', size: '32 px', lh: '35.2 px' },
+  { name: 'Heading 5', size: '24 px', lh: '26.4 px' },
+  { name: 'Heading 6', size: '20 px', lh: '22 px' },
 ] as const
 
 const bodyTypeScale = [
-  { name: 'Large Text', size: '20px', lh: '28px' },
-  { name: 'Medium Text', size: '18px', lh: '25.2px' },
-  { name: 'Normal Text', size: '16px', lh: '22.4px' },
-  { name: 'Small Text', size: '14px', lh: '19.6px' },
+  { name: 'Large Text Bold / Regular', size: '20 px', lh: '28 px' },
+  { name: 'Medium Text Bold / Regular', size: '18 px', lh: '25.2 px' },
+  { name: 'Normal Text Bold / Regular', size: '16 px', lh: '22.4 px' },
+  { name: 'Small Text Bold / Regular', size: '14 px', lh: '19.6 px' },
 ] as const
+
+const spacingScale = [8, 16, 24, 32, 40, 56, 72, 80, 96, 120] as const
+
+function GuideHeading({ number, title }: { number: string; title: string }) {
+  return (
+    <h3 className="text-[22px] font-semibold sm:text-[24px]">
+      <span style={{ color: ink }}>{number}. </span>
+      <span style={{ color: accent }}>{title}</span>
+    </h3>
+  )
+}
+
+function TypeSpecCard({
+  kind,
+  note,
+  rows,
+}: {
+  kind: 'Heading' | 'Body'
+  note: string
+  rows: readonly { name: string; size: string; lh: string }[]
+}) {
+  return (
+    <article className="w-full overflow-hidden rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
+      <GuideHeading number="02" title="Typography" />
+      <p className="mt-4 text-[28px] font-semibold sm:text-[32px]" style={{ color: navy }}>
+        Poppins
+      </p>
+      <p className="mt-0.5 text-[12px] font-light text-[#9a9a9a]">Google Fonts</p>
+
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[180px_minmax(0,1fr)]">
+        <div className="select-none text-center lg:text-left">
+          <p
+            className="text-[96px] font-semibold leading-none tracking-[-0.04em] sm:text-[112px]"
+            style={{ color: 'rgba(15,23,43,0.08)' }}
+            aria-hidden="true"
+          >
+            Aa
+          </p>
+          <p className="mt-1 text-[18px] font-medium" style={{ color: 'rgba(15,23,43,0.35)' }}>
+            {kind}
+          </p>
+          <p className="mt-3 max-w-[160px] text-[11px] font-light leading-[1.45] text-[#9a9a9a] mx-auto lg:mx-0">
+            {note}
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[300px] text-left text-[13px]" style={{ color: navy }}>
+            <thead>
+              <tr className="border-b border-black/10 text-[#888]">
+                <th className="py-2 font-medium">Name</th>
+                <th className="py-2 font-medium">Font size</th>
+                <th className="py-2 font-medium">Line Height</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.name} className="border-b border-black/5">
+                  <td className="py-2.5 font-medium">{row.name}</td>
+                  <td className="py-2.5 font-light">{row.size}</td>
+                  <td className="py-2.5 font-light">{row.lh}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function MonitorIconGuide() {
+  return (
+    <svg width="72" height="64" viewBox="0 0 72 64" fill="none" aria-hidden="true" className="shrink-0">
+      <rect x="6" y="4" width="60" height="40" rx="4" fill="#1a1a1a" />
+      <rect x="10" y="8" width="52" height="32" rx="2" fill="#2a2a2a" />
+      <rect x="30" y="44" width="12" height="6" fill="#C4C4C4" />
+      <rect x="22" y="50" width="28" height="4" rx="1" fill="#BDBDBD" />
+    </svg>
+  )
+}
 
 /**
  * Full POS case study in HTML (+ native-width screen exports).
@@ -843,11 +1017,17 @@ export function PosCaseStudy({
       >
 
       <header className="mx-auto max-w-[920px] px-5 pb-4 pt-14 text-center sm:px-8">
-        <h1 className="text-[42px] font-light tracking-[-0.03em] sm:text-[56px]">
-          UX UI{' '}
-          <span className="relative inline-block px-1 font-semibold" style={{ color: accent }}>
-            <span className="absolute inset-x-0 bottom-[0.08em] h-[0.34em] rounded-[3px]" style={{ background: peach }} aria-hidden="true" />
-            <span className="relative">Project</span>
+        <h1 className="relative inline-block px-6 py-2 text-[42px] tracking-[-0.03em] sm:px-10 sm:text-[56px]">
+          <span
+            className="absolute left-1/2 top-1/2 h-[78%] w-[108%] -translate-x-1/2 -translate-y-1/2 rounded-[999px]"
+            style={{ background: peach }}
+            aria-hidden="true"
+          />
+          <span className="relative font-light" style={{ color: ink }}>
+            UX UI{' '}
+          </span>
+          <span className="relative font-semibold" style={{ color: accent }}>
+            Project
           </span>
         </h1>
       </header>
@@ -903,23 +1083,23 @@ export function PosCaseStudy({
         </div>
       </section>
 
-      {/* Design Process */}
+      {/* Design Process — one stadium/pill, thick orange border, no arrows */}
       <section className="mx-auto max-w-[920px] px-5 py-14 text-center sm:px-8">
         <AccentHeading>Design Process</AccentHeading>
         <nav
-          className="mt-8 rounded-[22px] border-2 bg-white px-4 py-7 sm:px-7"
+          className="mt-8 rounded-full border-[3px] bg-white px-3 py-6 sm:px-6 sm:py-8"
           style={{ borderColor: accent }}
           aria-label="Design process"
         >
-          <ol className="grid gap-4 sm:grid-cols-5">
+          <ol className="grid grid-cols-2 gap-5 sm:grid-cols-5 sm:gap-2">
             {processSteps.map((step) => (
-              <li key={step.label} className="relative">
+              <li key={step.label}>
                 <a
                   href={step.href}
-                  className="flex h-full flex-col items-center justify-center gap-3 rounded-[14px] px-3 py-4 transition-colors hover:bg-[#FFF8F0]"
+                  className="flex h-full flex-col items-center justify-center gap-2.5 rounded-full px-2 py-2 transition-colors hover:bg-[#FFF8F0]"
                 >
                   <span className="flex h-12 w-12 items-center justify-center">{step.icon}</span>
-                  <span className="text-[13px] font-semibold" style={{ color: accent }}>
+                  <span className="text-[13px] font-semibold sm:text-[14px]" style={{ color: accent }}>
                     {step.label}
                   </span>
                 </a>
@@ -946,34 +1126,47 @@ export function PosCaseStudy({
           needs.
         </p>
 
-        <div className="relative mx-auto mt-14 max-w-[900px]">
-          <div className="mb-10 flex justify-center">
-            <div
-              className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 bg-white"
-              style={{ borderColor: accent }}
-            >
-              <span className="text-[22px] font-medium" style={{ color: accent }}>
-                Q&amp;A
-              </span>
-            </div>
+        <div className="relative mx-auto mt-14 max-w-[920px]">
+          <FloatingQuestionMark
+            size={64}
+            className="pointer-events-none absolute -left-1 top-8 opacity-90 sm:left-6 sm:top-4"
+          />
+          <FloatingQuestionMark
+            size={48}
+            className="pointer-events-none absolute right-2 top-28 opacity-80 sm:right-10 sm:top-16"
+          />
+          <FloatingQuestionMark
+            size={56}
+            className="pointer-events-none absolute bottom-24 left-[42%] hidden opacity-85 sm:block"
+          />
+
+          <div className="mb-12 flex justify-center">
+            <InterviewQAMark />
           </div>
-          <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
+
+          <div className="grid gap-12 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-16">
             {interviewQs.map((item, index) => (
               <article
                 key={item.question}
-                className={`relative text-left ${index === 2 ? 'sm:col-span-2 sm:mx-auto sm:max-w-[540px]' : ''}`}
+                className={`relative text-left ${
+                  index === 0
+                    ? 'sm:pr-4'
+                    : index === 1
+                      ? 'sm:mt-16 sm:pl-2'
+                      : 'sm:col-span-2 sm:mx-auto sm:mt-2 sm:max-w-[560px]'
+                }`}
               >
-                <div className="flex items-start gap-3">
-                  <QuestionMark />
-                  <p className="pt-1 text-[15px] font-medium leading-[1.55]" style={{ color: ink }}>
-                    {item.question}
-                  </p>
-                </div>
-                <blockquote
-                  className="ml-11 mt-4 border-l-2 pl-4 text-[14px] font-light leading-[1.7]"
-                  style={{ borderColor: accent, color: muted }}
-                >
-                  “{item.quote}”
+                <p className="text-[15px] font-semibold leading-[1.55]" style={{ color: ink }}>
+                  {item.question}
+                </p>
+                <blockquote className="mt-4 text-[14px] font-light leading-[1.75]" style={{ color: muted }}>
+                  <span className="mr-1 text-[22px] font-semibold leading-none" style={{ color: accent }}>
+                    “
+                  </span>
+                  {item.quote}
+                  <span className="ml-1 text-[22px] font-semibold leading-none" style={{ color: accent }}>
+                    ”
+                  </span>
                 </blockquote>
               </article>
             ))}
@@ -1031,79 +1224,87 @@ export function PosCaseStudy({
         </p>
 
         <div className="mt-12 space-y-14">
-          {personas.map((persona) => (
-            <div
-              key={persona.name}
-              className="grid gap-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-6"
-            >
-              <article className="rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
-                <div
-                  className="mx-auto flex h-[120px] w-[120px] items-center justify-center rounded-full text-[32px] font-semibold text-white shadow-sm"
-                  style={{ background: accent, boxShadow: `0 0 0 4px ${peach}` }}
-                  aria-label={persona.name}
-                >
-                  {persona.initials}
-                </div>
-                <h3 className="mt-5 text-center text-[22px] font-semibold" style={{ color: accent }}>
-                  {persona.name}
-                </h3>
-                <p
-                  className="mt-3 text-center text-[13px] font-light italic leading-[1.55]"
-                  style={{ color: '#E8A05A' }}
-                >
-                  “{persona.quote}”
-                </p>
-                <dl className="mt-5 space-y-2.5 text-[14px]">
-                  {persona.meta.map(([label, value]) => (
-                    <div key={label} className="flex items-baseline justify-between gap-3">
-                      <dt className="font-medium" style={{ color: accent }}>
-                        {label}
-                      </dt>
-                      <dd className="text-right font-light" style={{ color: muted }}>
-                        {value}
-                      </dd>
+          {personas.map((persona) => {
+            const Portrait = persona.Portrait
+            return (
+              <div
+                key={persona.name}
+                className="grid gap-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-6"
+              >
+                <article className="rounded-[22px] border border-black/5 bg-white p-6 shadow-sm">
+                  <div
+                    className="mx-auto overflow-hidden rounded-full"
+                    style={{ boxShadow: `0 0 0 4px ${peach}`, width: 120, height: 120 }}
+                    aria-label={persona.name}
+                  >
+                    <Portrait size={120} />
+                  </div>
+                  <h3 className="mt-5 text-center text-[22px] font-semibold" style={{ color: accent }}>
+                    {persona.name}
+                  </h3>
+                  <p
+                    className="mt-3 text-center text-[13px] font-light italic leading-[1.55]"
+                    style={{ color: '#E8A05A' }}
+                  >
+                    “{persona.quote}”
+                  </p>
+                  <dl className="mt-5 space-y-2.5 text-[14px]">
+                    {persona.meta.map(([label, value]) => (
+                      <div key={label} className="flex items-baseline justify-between gap-3">
+                        <dt className="font-medium" style={{ color: accent }}>
+                          {label}
+                        </dt>
+                        <dd className="text-right font-light" style={{ color: muted }}>
+                          {value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-5 flex flex-wrap justify-center gap-2">
+                    {persona.traits.map((trait) => (
+                      <span
+                        key={trait}
+                        className="rounded-full px-3.5 py-1.5 text-[12px] font-medium"
+                        style={{ background: peach, color: accent }}
+                      >
+                        {trait}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-5 border-t border-black/5 pt-4">
+                    <p className="text-[13px] font-semibold" style={{ color: accent }}>
+                      Background
+                    </p>
+                    <p className="mt-2 text-[13px] font-light leading-[1.65]" style={{ color: muted }}>
+                      {persona.background}
+                    </p>
+                  </div>
+                </article>
+
+                <div className="flex flex-col gap-4">
+                  {persona.panels.map((panel) => (
+                    <div
+                      key={panel.title}
+                      className="rounded-[18px] px-5 py-4 sm:px-6 sm:py-5"
+                      style={{ background: soft }}
+                    >
+                      <h4 className="text-[16px] font-semibold" style={{ color: accent }}>
+                        {panel.title}
+                      </h4>
+                      <ul
+                        className="mt-2 list-disc space-y-2 pl-5 text-[14px] font-light leading-[1.65]"
+                        style={{ color: muted }}
+                      >
+                        {panel.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
                     </div>
                   ))}
-                </dl>
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {persona.traits.map((trait) => (
-                    <span
-                      key={trait}
-                      className="rounded-full px-3.5 py-1.5 text-[12px] font-medium"
-                      style={{ background: peach, color: accent }}
-                    >
-                      {trait}
-                    </span>
-                  ))}
                 </div>
-                <div className="mt-5 border-t border-black/5 pt-4">
-                  <p className="text-[13px] font-semibold" style={{ color: accent }}>
-                    Background
-                  </p>
-                  <p className="mt-2 text-[13px] font-light leading-[1.65]" style={{ color: muted }}>
-                    {persona.background}
-                  </p>
-                </div>
-              </article>
-
-              <div className="flex flex-col gap-4">
-                {persona.panels.map((panel) => (
-                  <div
-                    key={panel.title}
-                    className="rounded-[18px] px-5 py-4 sm:px-6 sm:py-5"
-                    style={{ background: soft }}
-                  >
-                    <h4 className="text-[16px] font-semibold" style={{ color: accent }}>
-                      {panel.title}
-                    </h4>
-                    <ul className="mt-2 list-disc space-y-2 pl-5 text-[14px] font-light leading-[1.65]" style={{ color: muted }}>
-                      {panel.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                    </ul>
-                  </div>
-                ))}
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 
@@ -1159,110 +1360,156 @@ export function PosCaseStudy({
         </div>
       </section>
 
-      {/* Style guide */}
+      {/* Style guide — Colors → Typography (Aa cards) → Grid → Spacing */}
       <section className="mx-auto max-w-[1000px] px-5 py-14 sm:px-8">
         <PillTitle before="Style" highlight="Guide" />
 
         <div className="mt-12 space-y-10">
           <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Colors</h3>
-            <div className="mt-7 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-5 lg:grid-cols-7">
-              {colors.map((swatch) => (
+            <GuideHeading number="01" title="Colors" />
+
+            <div className="mt-8 flex flex-wrap gap-6">
+              {brandColors.map((swatch) => (
                 <div key={swatch.hex} className="text-center">
                   <div
-                    className={`mx-auto border border-black/10 ${swatch.name === 'Primary' || swatch.name === 'Secondary' ? 'h-24 w-full max-w-[112px] rounded-[8px]' : 'h-14 w-14 rounded-[7px]'}`}
+                    className="h-28 w-[120px] rounded-[10px] border border-black/10 sm:w-[140px]"
                     style={{ background: swatch.hex }}
                   />
-                  <p className="mt-2 text-[11px] font-semibold" style={{ color: swatch.name === 'Secondary' ? navy : ink }}>{swatch.name}</p>
+                  <p className="mt-2 text-[12px] font-semibold" style={{ color: swatch.name === 'Secondary' ? navy : ink }}>
+                    {swatch.name}
+                  </p>
+                  <p className="text-[11px] font-light text-[#888]">{swatch.hex}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-5">
+              {blackColors.map((swatch) => (
+                <div key={swatch.hex} className="text-center">
+                  <div
+                    className="mx-auto h-14 w-14 rounded-[8px] border border-black/10"
+                    style={{ background: swatch.hex }}
+                  />
+                  <p className="mt-2 text-[11px] font-semibold" style={{ color: ink }}>
+                    {swatch.name}
+                  </p>
                   <p className="text-[10px] font-light text-[#888]">{swatch.hex}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-5">
+              {greyColors.map((swatch) => (
+                <div key={swatch.hex} className="text-center">
+                  <div
+                    className="mx-auto h-14 w-14 rounded-[8px] border border-black/10"
+                    style={{ background: swatch.hex }}
+                  />
+                  <p className="mt-2 text-[11px] font-semibold" style={{ color: ink }}>
+                    {swatch.name}
+                  </p>
+                  <p className="text-[10px] font-light text-[#888]">{swatch.hex}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-6">
+              {systemColors.map((swatch) => (
+                <div key={swatch.hex} className="flex items-center gap-2">
+                  <span
+                    className="inline-block h-8 w-8 rounded-full border border-black/10"
+                    style={{ background: swatch.hex }}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] font-semibold" style={{ color: ink }}>
+                      {swatch.name}
+                    </p>
+                    <p className="text-[10px] font-light text-[#888]">{swatch.hex}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </article>
 
-          <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Typography</h3>
-            <p className="mt-3 text-[30px] font-semibold" style={{ color: navy }}>Poppins</p>
-            <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              <div className="overflow-x-auto">
-                <h4 className="mb-3 text-[15px] font-semibold" style={{ color: navy }}>Heading styles</h4>
-                <table className="w-full min-w-[320px] text-left text-[13px]">
-                <thead>
-                  <tr className="border-b border-black/10 text-[#888]">
-                    <th className="py-2 font-medium">Name</th>
-                    <th className="py-2 font-medium">Size</th>
-                    <th className="py-2 font-medium">Line height</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {typeScale.map((row) => (
-                    <tr key={row.name} className="border-b border-black/5">
-                      <td className="py-2 font-medium">{row.name}</td>
-                      <td className="py-2 font-light">{row.size}</td>
-                      <td className="py-2 font-light">{row.lh}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              </div>
-              <div className="overflow-x-auto">
-                <h4 className="mb-3 text-[15px] font-semibold" style={{ color: navy }}>Body styles</h4>
-                <table className="w-full min-w-[320px] text-left text-[13px]">
-                <thead>
-                  <tr className="border-b border-black/10 text-[#888]">
-                    <th className="py-2 font-medium">Name</th>
-                    <th className="py-2 font-medium">Weights</th>
-                    <th className="py-2 font-medium">Size / line height</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {bodyTypeScale.map((row) => (
-                    <tr key={row.name} className="border-b border-black/5">
-                      <td className="py-2 font-medium">{row.name}</td>
-                      <td className="py-2 font-light">Bold + Regular</td>
-                      <td className="py-2 font-light">{row.size} / {row.lh}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              </div>
-            </div>
-          </article>
+          <TypeSpecCard
+            kind="Heading"
+            note="Line height and paragraph spacing for heading is 1.1 × font size"
+            rows={typeScale}
+          />
+          <TypeSpecCard
+            kind="Body"
+            note="Line height and paragraph spacing for body text is 1.4 × font size"
+            rows={bodyTypeScale}
+          />
 
           <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Grid Systems</h3>
+            <GuideHeading number="03" title="Grid Systems" />
             <div className="mt-7 grid gap-6 sm:grid-cols-2">
               {[
-                { label: 'Desktop 1440', columns: 12, column: '65px', gutter: '30px' },
-                { label: 'Desktop 1024', columns: 12, column: '50px', gutter: '30px' },
+                { label: 'DEKSTOP HD', frame: 'Desktop 1440', columns: '12', column: '65 px', gutter: '30 px', cols: 12 },
+                { label: 'DEKSTOP MD', frame: 'Desktop 1024', columns: '12', column: '50 px', gutter: '30 px', cols: 12 },
               ].map((grid) => (
-                <figure key={grid.label} className="bg-[#F7F7F7] p-5 text-center">
+                <figure
+                  key={grid.frame}
+                  className="relative overflow-hidden rounded-[14px] border border-black/5 bg-[#FAFAFA] p-5 shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[12px] font-semibold tracking-[0.08em] text-[#888]">{grid.label}</p>
+                      <p className="mt-4 text-[12px] text-[#888]">Grid options</p>
+                      <dl className="mt-2 space-y-1.5 text-[13px]">
+                        <div className="flex gap-2">
+                          <dt className="text-[#888]">Frame:</dt>
+                          <dd className="font-semibold" style={{ color: navy }}>
+                            {grid.frame}
+                          </dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="text-[#888]">Number of columns:</dt>
+                          <dd className="font-semibold" style={{ color: navy }}>
+                            {grid.columns}
+                          </dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="text-[#888]">Column width:</dt>
+                          <dd className="font-semibold" style={{ color: navy }}>
+                            {grid.column}
+                          </dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="text-[#888]">Gutter width:</dt>
+                          <dd className="font-semibold" style={{ color: navy }}>
+                            {grid.gutter}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <MonitorIconGuide />
+                  </div>
                   <div
-                    className="grid h-[230px] gap-1.5 overflow-hidden bg-white p-4"
-                    style={{ gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))` }}
-                    aria-label={`${grid.label} column grid`}
+                    className="mt-5 grid h-[88px] gap-1 overflow-hidden rounded-[8px] bg-white p-2"
+                    style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))` }}
+                    aria-label={`${grid.frame} column grid`}
                   >
-                    {Array.from({ length: grid.columns }, (_, index) => (
-                      <span key={index} className="h-full" style={{ background: 'rgba(240,146,76,0.22)' }} />
+                    {Array.from({ length: grid.cols }, (_, index) => (
+                      <span key={index} className="h-full rounded-[2px]" style={{ background: 'rgba(240,146,76,0.22)' }} />
                     ))}
                   </div>
-                  <figcaption className="mt-4 text-[14px] font-semibold" style={{ color: navy }}>{grid.label}</figcaption>
-                  <p className="mt-1 text-[11px] text-[#777]">
-                    {grid.columns} columns · {grid.column} column · {grid.gutter} gutter
-                  </p>
                 </figure>
               ))}
             </div>
           </article>
 
           <article className="w-full rounded-[18px] border border-black/5 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-[24px] font-semibold" style={{ color: accent }}>Spacing</h3>
+            <GuideHeading number="04" title="Spacing" />
+            <p className="mt-2 text-[12px] font-light text-[#9a9a9a]">Levels</p>
             <div className="mt-7 overflow-x-auto">
               <div className="flex min-w-[760px] items-end justify-between gap-4">
-                {[8, 16, 24, 32, 40, 56, 72, 80, 96, 120].map((size) => (
+                {spacingScale.map((size) => (
                   <div key={size} className="flex flex-col items-center gap-2">
-                    <div className="bg-[#BDBDBD]" style={{ width: size, height: size }} aria-hidden="true" />
-                    <span className="text-[11px] font-medium text-[#777]">{size}px</span>
+                    <div className="bg-[#C4C4C4]" style={{ width: size, height: size }} aria-hidden="true" />
+                    <span className="text-[11px] font-medium text-[#555]">{size} px</span>
                   </div>
                 ))}
               </div>
@@ -1284,13 +1531,13 @@ export function PosCaseStudy({
       <div id="testing" className="scroll-mt-[80px]" aria-hidden="true" />
       </div>
 
-      {/* Figma end plate — Thank You */}
+      {/* Figma end plate — full-bleed Thank You */}
       <section
-        className="flex min-h-[220px] w-full items-center justify-center px-6 py-16 sm:min-h-[280px] sm:py-20"
+        className="flex min-h-[260px] w-full items-center justify-center px-6 py-20 sm:min-h-[320px] sm:py-24"
         style={{ background: accent }}
         aria-label="Thank you"
       >
-        <p className="text-center text-[clamp(2.5rem,8vw,4.5rem)] font-semibold tracking-[-0.02em] text-white">
+        <p className="text-center text-[clamp(2.75rem,9vw,5rem)] font-semibold tracking-[-0.03em] text-white">
           Thank You
         </p>
       </section>

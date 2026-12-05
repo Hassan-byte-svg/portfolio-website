@@ -464,35 +464,35 @@ export function PosLofiWireframes() {
         </div>
       </CaseStudyScreen>
 
-      {/* Desktop: overlapping collage like the Figma board */}
+      {/* Desktop: overlapping fan collage matching Figma board */}
       <CaseStudyScreen
         plate="#ffffff"
         radius={24}
-        className="relative mx-auto mt-10 hidden min-h-[720px] w-full max-w-[980px] lg:block"
+        className="relative mx-auto mt-10 hidden min-h-[780px] w-full max-w-[980px] lg:block"
       >
-        <div className="absolute left-[2%] top-[8%] z-[2] h-[210px] w-[300px] -rotate-2">
+        <div className="absolute left-[1%] top-[10%] z-[2] h-[220px] w-[290px] -rotate-[3deg] shadow-lg">
           <ItemsWire />
         </div>
-        <div className="absolute left-[28%] top-[0%] z-[4] h-[230px] w-[340px] rotate-1">
+        <div className="absolute left-[26%] top-[-1%] z-[5] h-[250px] w-[360px] rotate-[1deg] shadow-xl">
           <DashWire />
         </div>
-        <div className="absolute right-[4%] top-[6%] z-[3] h-[220px] w-[310px] rotate-2">
-          <MessagesWire />
-        </div>
-        <div className="absolute left-[0%] top-[38%] z-[5] h-[230px] w-[320px] -rotate-1">
-          <BillsWire />
-        </div>
-        <div className="absolute left-[30%] top-[36%] z-[6] h-[210px] w-[300px] rotate-[1.5deg]">
-          <DetailsWire />
-        </div>
-        <div className="absolute right-[2%] top-[36%] z-[4] h-[230px] w-[320px] -rotate-[1.5deg]">
-          <SalesWire />
-        </div>
-        <div className="absolute bottom-[2%] left-[18%] z-[3] h-[190px] w-[280px] rotate-1">
+        <div className="absolute right-[3%] top-[4%] z-[3] h-[230px] w-[300px] rotate-[3deg] shadow-lg">
           <CustomersWire />
         </div>
-        <div className="absolute bottom-[4%] right-[16%] z-[5] h-[200px] w-[260px] -rotate-2">
+        <div className="absolute left-[-1%] top-[40%] z-[4] h-[240px] w-[310px] -rotate-[2deg] shadow-lg">
+          <BillsWire />
+        </div>
+        <div className="absolute left-[28%] top-[38%] z-[6] h-[220px] w-[300px] rotate-[2deg] shadow-xl">
+          <DetailsWire />
+        </div>
+        <div className="absolute right-[1%] top-[34%] z-[4] h-[240px] w-[310px] -rotate-[1deg] shadow-lg">
+          <MessagesWire />
+        </div>
+        <div className="absolute bottom-[1%] left-[14%] z-[3] h-[200px] w-[280px] rotate-[1.5deg] shadow-md">
           <ReceiptWire />
+        </div>
+        <div className="absolute bottom-[0%] right-[12%] z-[5] h-[220px] w-[300px] -rotate-[2.5deg] shadow-lg">
+          <SalesWire />
         </div>
       </CaseStudyScreen>
     </section>

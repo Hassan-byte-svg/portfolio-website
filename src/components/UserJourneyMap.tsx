@@ -57,7 +57,7 @@ const headerBg = '#F0924C'
 export function UserJourneyMap() {
   return (
     <section className="mx-auto max-w-[1120px] px-5 py-14 sm:px-8">
-      <h2 className="text-center text-[32px] font-normal tracking-[-0.02em] text-[#0F172B] sm:text-[40px]">
+      <h2 className="text-center text-[36px] font-light tracking-[-0.02em] text-[#0F172B] sm:text-[44px]">
         User Journey{' '}
         <span className="relative inline-block px-1 font-normal" style={{ color: orange }}>
           <span
@@ -68,9 +68,6 @@ export function UserJourneyMap() {
           <span className="relative">Map</span>
         </span>
       </h2>
-      <p className="mx-auto mt-3 max-w-[720px] text-center text-[15px] font-medium" style={{ color: orange }}>
-        User Journey Mapping
-      </p>
       <p className="mx-auto mt-4 max-w-[760px] text-center text-[15px] font-light leading-[1.65] text-[#6B6B6B]">
         Through User Journey Mapping, we follow Sara&apos;s interactions with the POS system,
         unraveling her thoughts, actions, and emotions. This holistic view provides invaluable
@@ -79,10 +76,13 @@ export function UserJourneyMap() {
       </p>
 
       <div className="relative mt-10">
+        <p className="mb-3 text-[14px] font-semibold" style={{ color: orange }}>
+          User Journey Mapping
+        </p>
         <p className="mb-2 text-[13px] font-light text-[#9a9a9a] sm:hidden">
           Swipe horizontally to read all columns →
         </p>
-        <div className="overflow-x-auto rounded-[20px] border border-[#f0e0c8] bg-white shadow-sm [-webkit-overflow-scrolling:touch]">
+        <div className="overflow-x-auto rounded-[12px] border border-[#f0e0c8] bg-white shadow-sm [-webkit-overflow-scrolling:touch]">
           <div
             className="grid min-w-[1100px]"
             style={{
@@ -111,7 +111,7 @@ export function UserJourneyMap() {
                 {row.cells.map((cell, cellIndex) => (
                   <div
                     key={`${row.label}-${cellIndex}`}
-                    className="border-t border-[#f5e6d0] px-3 py-3 text-[14px] font-light leading-[1.45] text-[#333]"
+                    className="border-t border-[#f5e6d0] px-3 py-3 text-[13px] font-light leading-[1.45] text-[#333] sm:text-[14px]"
                     style={{
                       background: rowIndex % 2 === 0 ? peach : '#ffffff',
                     }}
