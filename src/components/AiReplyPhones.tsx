@@ -378,7 +378,7 @@ export function ControlChatScreen({ compact = false }: { compact?: boolean }) {
         <span className="min-w-0 flex-1 text-[11px] font-medium leading-[1.15] text-white">
           Waleed
           <br />
-          khan
+          Khan
         </span>
         <span className="flex flex-col items-center gap-0.5">
           <Toggle on />

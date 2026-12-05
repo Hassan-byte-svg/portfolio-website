@@ -67,91 +67,68 @@ const loopSteps = [
 ] as const
 
 function AutomationLoop() {
-  const nodes = [
-    { label: 'MESSAGE', icon: 'message', position: 'left-1/2 top-0 -translate-x-1/2' },
-    { label: 'AI', icon: 'ai', position: 'right-0 top-1/2 -translate-y-1/2' },
-    { label: 'RESPONSE', icon: 'response', position: 'bottom-0 left-1/2 -translate-x-1/2' },
-    { label: 'SEND', icon: 'send', position: 'left-0 top-1/2 -translate-y-1/2' },
-  ] as const
-
-  const icon = (type: (typeof nodes)[number]['icon']) => {
-    const shared = {
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 1.7,
-      strokeLinecap: 'round' as const,
-      strokeLinejoin: 'round' as const,
-    }
-
-    if (type === 'message') {
-      return (
-        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-          <path d="M10 14.5h28v21H10z" {...shared} />
-          <path d="m11 16 13 10 13-10M15 31h9" {...shared} />
-          <path d="M8.5 12.5h28" {...shared} opacity=".45" />
-        </svg>
-      )
-    }
-
-    if (type === 'ai') {
-      return (
-        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-          <path d="M14 17h20a4 4 0 0 1 4 4v14H10V21a4 4 0 0 1 4-4Z" {...shared} />
-          <path d="M24 17v-5m-2.5 0h5M15 35v4m18-4v4M17 25h.1M31 25h.1M18 30c3.5 2 8.5 2 12 0" {...shared} />
-          <circle cx="17" cy="25" r="1.5" fill="currentColor" />
-          <circle cx="31" cy="25" r="1.5" fill="currentColor" />
-        </svg>
-      )
-    }
-
-    if (type === 'response') {
-      return (
-        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-          <path d="M9 12h30v22H23l-8 6v-6H9z" {...shared} />
-          <path d="M15 20h18M15 26h12" {...shared} />
-          <path d="M11 10h30v21" {...shared} opacity=".4" />
-        </svg>
-      )
-    }
-
-    return (
-      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-        <path d="M7 22.5 41 8 29 40l-6-13Z" {...shared} />
-        <path d="m23 27 18-19M23 27l-10 5" {...shared} />
-      </svg>
-    )
-  }
-
   return (
-    <div
-      className="relative mx-auto aspect-square w-full max-w-[400px]"
+    <svg
+      className="mx-auto aspect-square w-full max-w-[400px]"
+      viewBox="0 0 400 400"
+      fill="none"
       role="img"
-      aria-label="Automation loop: Message, AI, Response, Send"
+      aria-labelledby="automation-loop-title"
     >
-      <svg className="absolute inset-[12%] h-[76%] w-[76%]" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-        <defs>
-          <marker id="automation-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
-            <path d="M1 1 7 4 1 7" fill="none" stroke="#fff" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-          </marker>
-        </defs>
-        <path d="M150 31C216 28 270 82 269 150" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
-        <path d="M269 150c2 67-52 120-119 119" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
-        <path d="M150 269C83 271 29 217 31 150" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
-        <path d="M31 150C28 83 83 29 150 31" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
-        <path d="M151 34C214 31 266 84 266 149" stroke="#fff" strokeWidth=".7" strokeLinecap="round" opacity=".38" />
-      </svg>
-      {nodes.map((node) => (
-        <div
-          key={node.label}
-          className={`absolute ${node.position} flex h-[86px] w-[86px] flex-col items-center justify-center bg-black text-center text-white sm:h-[96px] sm:w-[96px]`}
-        >
-          {icon(node.icon)}
-          <span className="mt-1.5 text-[10px] font-medium tracking-[0.13em] text-white sm:text-[11px]">
-            {node.label}
-          </span>
-        </div>
-      ))}
-    </div>
+      <title id="automation-loop-title">
+        A message enters an AI automation spiral, becomes a response, and is sent
+      </title>
+
+      <g
+        stroke="#fff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Nested loop — separate, slightly irregular paths preserve the Figma schematic feel. */}
+        <path d="M179 386C88 386 22 320 22 231 22 141 88 78 173 76 252 74 317 130 324 204" />
+        <path d="M179 348C110 348 59 300 59 235 59 172 105 121 166 119 224 117 270 157 273 213" />
+        <path d="M204 306C166 307 133 287 116 255 105 234 110 214 126 210 143 205 151 218 154 235 158 255 174 267 194 268 198 248 209 235 226 229" />
+        <path d="M324 204C329 276 276 337 204 347" />
+        <path d="M273 213C276 239 268 258 254 276" />
+
+        {/* The outer route rises into the oversized arrowhead. */}
+        <path d="M179 386C265 386 336 332 353 253 369 176 336 103 274 65L289 38 183 57 248 138 260 107C302 137 323 170 324 204" />
+
+        {/* Ring joins, visible in the original hand-drawn schematic. */}
+        <path d="M52 142 84 163M247 121l-4 38M289 344l-13-37" />
+
+        {/* Brain / AI pod */}
+        <path d="M137 90C137 73 150 60 167 60c16 0 28 11 30 26 12 4 20 15 20 28 0 18-14 32-32 32-13 0-24-7-29-18-17-1-30-14-30-31 0-13 7-24 18-29" fill="#000" />
+        <path d="M168 78v48M168 84c-5-8-16-5-16 4 0 3 2 6 5 7-8 1-10 12-3 16-2 8 8 13 14 7M168 84c5-8 16-5 16 4 0 3-2 6-5 7 8 1 10 12 3 16 2 8-8 13-14 7" />
+        <path d="M157 95h-7m29 0h7M157 110h-8m30 0h8M158 83v-6m20 6v-6M157 120v7m21-7v7" />
+        <circle cx="148" cy="95" r="2.4" fill="#000" />
+        <circle cx="188" cy="95" r="2.4" fill="#000" />
+        <circle cx="148" cy="110" r="2.4" fill="#000" />
+        <circle cx="188" cy="110" r="2.4" fill="#000" />
+        <circle cx="158" cy="75" r="2.4" fill="#000" />
+        <circle cx="178" cy="75" r="2.4" fill="#000" />
+        <circle cx="157" cy="129" r="2.4" fill="#000" />
+        <circle cx="179" cy="129" r="2.4" fill="#000" />
+
+        {/* Smartwatch / incoming message pod */}
+        <path d="M190 241c0-17 13-30 30-30 18 0 32 14 32 32 0 15-10 27-24 31-4 12-15 20-28 20-17 0-31-14-31-31 0-11 6-20 15-26 2 2 4 3 6 4Z" fill="#000" />
+        <path d="M206 229v-11h20v11M206 272v10h20v-10" />
+        <rect x="198" y="228" width="36" height="45" rx="5" fill="#000" />
+        <rect x="205" y="238" width="22" height="20" rx="3" />
+        <path d="M210 244h12M210 249h8M211 258l4 4 4-4" />
+
+        {/* Document / generated response pod */}
+        <path d="M61 286c13-8 30-6 41 4 11 10 14 26 8 39 5 6 7 13 7 21 0 19-16 35-35 35-18 0-33-13-35-31-9-6-15-16-15-27 0-18 13-34 29-37Z" fill="#000" />
+        <path d="M59 307h32l10 10v43H59Z" />
+        <path d="M91 307v11h10M67 326h25M67 334h25M67 342h25M67 350h19" />
+
+        {/* Paper plane / send pod */}
+        <path d="M319 177c18-4 36 7 41 25 3 11 0 22-6 31 3 6 4 13 2 20-5 18-24 29-42 24-12-3-21-13-24-24-12-6-19-20-15-34 4-15 18-25 33-24 2-8 6-14 11-18Z" fill="#000" />
+        <path d="m291 222 55-27-20 55-10-21Z" />
+        <path d="m316 229 30-34M316 229l-14 7" />
+      </g>
+    </svg>
   )
 }
 
@@ -366,9 +343,9 @@ function ReplyIsParagraph({ className = '' }: { className?: string }) {
     <Muted className={className}>
       It looks clean until you remember{' '}
       <strong className="text-[17px] font-semibold" style={{ color: textMain }}>
-        what a reply actually is
+        what a reply actually is.
       </strong>
-      . A reply isn’t just text — it represents the person sending it. The moment AI can send on
+      {' '}A reply isn’t just text — it represents the person sending it. The moment AI can send on
       someone’s behalf, every mistake becomes a mistake made as them, to someone they actually know.
     </Muted>
   )
@@ -816,21 +793,25 @@ export function AiReplyCaseStudy({
         <ReplyIsParagraph className="mt-14 max-w-[600px] !text-[14px] !leading-[1.5]" />
 
         {/* 8. Risk tags */}
-        <ul className="mt-12 flex flex-wrap gap-x-3.5 gap-y-4">
-          {risks.map((risk) => (
-            <li
-              key={risk}
-              className="rounded-full border px-4 py-2 text-[12px] font-normal tracking-[0.12em]"
-              style={{
-                borderColor: 'rgba(210,120,100,0.45)',
-                background: 'rgba(110,40,30,0.28)',
-                color: '#e7b3a6',
-              }}
-            >
-              {risk}
-            </li>
+        <div className="mt-12 space-y-3">
+          {[risks.slice(0, 4), risks.slice(4)].map((row, rowIndex) => (
+            <ul key={rowIndex} className="flex flex-wrap gap-2.5 sm:gap-3">
+              {row.map((risk) => (
+                <li
+                  key={risk}
+                  className="rounded-full border px-4 py-2 text-[12px] font-normal tracking-[0.12em]"
+                  style={{
+                    borderColor: '#4A2C2C',
+                    background: '#2A1616',
+                    color: '#E09A9A',
+                  }}
+                >
+                  {risk}
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
 
         {/* 9. Vs cards */}
         <div className="mt-20 flex flex-col items-stretch gap-5 md:flex-row md:items-center md:gap-8">
@@ -867,8 +848,10 @@ export function AiReplyCaseStudy({
       <section className="w-full" style={{ background: bgBlack }}>
         <div className={`${shell} pb-16 pt-14`}>
           <Label strong="Design principles" rest="— how the tension got resolved" />
-          <Heading className="mt-8 max-w-[480px]">
-            Five commitments the product had to keep, in every screen.
+          <Heading className="mt-8 max-w-[650px]">
+            Five commitments the product
+            <br />
+            had to keep, in every screen.
           </Heading>
         </div>
         <div style={{ background: bgNavy }}>
@@ -916,13 +899,13 @@ export function AiReplyCaseStudy({
         <Heading className="mt-8 max-w-[420px]">The most important time in the experience.</Heading>
         <ReplyIsParagraph className="mt-7 max-w-[640px] !text-[14px] !leading-[1.5]" />
 
-        <div className="mt-20 grid items-start gap-10 md:grid-cols-[300px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-20 grid items-start gap-10 md:grid-cols-[280px_minmax(0,1fr)] md:gap-16 lg:gap-[72px]">
           <ControlChatScreen />
           <ul className="border-t" style={{ borderColor: 'rgba(255,255,255,0.22)' }}>
             {controls.map((c) => (
               <li
                 key={c.title}
-                className="grid gap-3 border-b py-7 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-8"
+                className="grid gap-3 border-b py-7 sm:grid-cols-[84px_minmax(0,1fr)] sm:gap-8"
                 style={{ borderColor: 'rgba(255,255,255,0.22)' }}
               >
                 <h3 className="text-[20px] font-medium leading-tight text-white">{c.title}</h3>
@@ -1136,7 +1119,11 @@ export function AiReplyCaseStudy({
       {/* 19. Restraint */}
       <section className={`${shell} pb-6 pt-24`}>
         <Heading className="max-w-[420px]">
-          Knowing when not to reply is part of intelligence
+          Knowing when not to
+          <br />
+          reply is part of
+          <br />
+          intelligence
         </Heading>
         <Muted className="mt-6 max-w-[480px] !text-[14px] !leading-[1.5]">
           The hardest design decisions were about restraint — defining what AI should never do
