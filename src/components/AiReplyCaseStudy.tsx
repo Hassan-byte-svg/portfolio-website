@@ -68,11 +68,59 @@ const loopSteps = [
 
 function AutomationLoop() {
   const nodes = [
-    { label: 'MESSAGE', position: 'left-1/2 top-0 -translate-x-1/2' },
-    { label: 'AI', position: 'right-0 top-1/2 -translate-y-1/2' },
-    { label: 'RESPONSE', position: 'bottom-0 left-1/2 -translate-x-1/2' },
-    { label: 'SEND', position: 'left-0 top-1/2 -translate-y-1/2' },
+    { label: 'MESSAGE', icon: 'message', position: 'left-1/2 top-0 -translate-x-1/2' },
+    { label: 'AI', icon: 'ai', position: 'right-0 top-1/2 -translate-y-1/2' },
+    { label: 'RESPONSE', icon: 'response', position: 'bottom-0 left-1/2 -translate-x-1/2' },
+    { label: 'SEND', icon: 'send', position: 'left-0 top-1/2 -translate-y-1/2' },
   ] as const
+
+  const icon = (type: (typeof nodes)[number]['icon']) => {
+    const shared = {
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.7,
+      strokeLinecap: 'round' as const,
+      strokeLinejoin: 'round' as const,
+    }
+
+    if (type === 'message') {
+      return (
+        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+          <path d="M10 14.5h28v21H10z" {...shared} />
+          <path d="m11 16 13 10 13-10M15 31h9" {...shared} />
+          <path d="M8.5 12.5h28" {...shared} opacity=".45" />
+        </svg>
+      )
+    }
+
+    if (type === 'ai') {
+      return (
+        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+          <path d="M14 17h20a4 4 0 0 1 4 4v14H10V21a4 4 0 0 1 4-4Z" {...shared} />
+          <path d="M24 17v-5m-2.5 0h5M15 35v4m18-4v4M17 25h.1M31 25h.1M18 30c3.5 2 8.5 2 12 0" {...shared} />
+          <circle cx="17" cy="25" r="1.5" fill="currentColor" />
+          <circle cx="31" cy="25" r="1.5" fill="currentColor" />
+        </svg>
+      )
+    }
+
+    if (type === 'response') {
+      return (
+        <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+          <path d="M9 12h30v22H23l-8 6v-6H9z" {...shared} />
+          <path d="M15 20h18M15 26h12" {...shared} />
+          <path d="M11 10h30v21" {...shared} opacity=".4" />
+        </svg>
+      )
+    }
+
+    return (
+      <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+        <path d="M7 22.5 41 8 29 40l-6-13Z" {...shared} />
+        <path d="m23 27 18-19M23 27l-10 5" {...shared} />
+      </svg>
+    )
+  }
 
   return (
     <div
@@ -82,32 +130,23 @@ function AutomationLoop() {
     >
       <svg className="absolute inset-[12%] h-[76%] w-[76%]" viewBox="0 0 300 300" fill="none" aria-hidden="true">
         <defs>
-          <marker id="automation-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0 0L8 4L0 8Z" fill={accent} />
+          <marker id="automation-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+            <path d="M1 1 7 4 1 7" fill="none" stroke="#fff" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
-          <radialGradient id="automation-glow">
-            <stop offset="0" stopColor={accent} stopOpacity="0.2" />
-            <stop offset="1" stopColor={accent} stopOpacity="0" />
-          </radialGradient>
         </defs>
-        <circle cx="150" cy="150" r="112" fill="url(#automation-glow)" />
-        <path d="M150 28a122 122 0 01122 122" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
-        <path d="M272 150a122 122 0 01-122 122" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
-        <path d="M150 272A122 122 0 0128 150" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
-        <path d="M28 150A122 122 0 01150 28" stroke={accent} strokeWidth="3" markerEnd="url(#automation-arrow)" />
-        <circle cx="150" cy="150" r="45" fill="#10182d" stroke="rgba(255,255,255,0.22)" />
-        <path d="M132 150h36M150 132v36" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+        <path d="M150 31C216 28 270 82 269 150" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
+        <path d="M269 150c2 67-52 120-119 119" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
+        <path d="M150 269C83 271 29 217 31 150" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
+        <path d="M31 150C28 83 83 29 150 31" stroke="#fff" strokeWidth="2" strokeLinecap="round" markerEnd="url(#automation-arrow)" />
+        <path d="M151 34C214 31 266 84 266 149" stroke="#fff" strokeWidth=".7" strokeLinecap="round" opacity=".38" />
       </svg>
-      {nodes.map((node, index) => (
+      {nodes.map((node) => (
         <div
           key={node.label}
-          className={`absolute ${node.position} flex h-[82px] w-[82px] flex-col items-center justify-center rounded-full border bg-[#111827] text-center shadow-[0_0_30px_rgba(47,128,255,0.18)] sm:h-[92px] sm:w-[92px]`}
-          style={{ borderColor: accent }}
+          className={`absolute ${node.position} flex h-[86px] w-[86px] flex-col items-center justify-center bg-black text-center text-white sm:h-[96px] sm:w-[96px]`}
         >
-          <span className="text-[10px] font-light tracking-[0.12em]" style={{ color: textDim }}>
-            0{index + 1}
-          </span>
-          <span className="mt-1 text-[11px] font-semibold tracking-[0.08em] text-white sm:text-[12px]">
+          {icon(node.icon)}
+          <span className="mt-1.5 text-[10px] font-medium tracking-[0.13em] text-white sm:text-[11px]">
             {node.label}
           </span>
         </div>

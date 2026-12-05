@@ -9,7 +9,7 @@ import { PosEmpathyMaps } from './PosEmpathyMaps'
 import { PosLofiWireframes } from './PosLofiWireframes'
 import { UserJourneyMap } from './UserJourneyMap'
 
-const accent = '#F5A623'
+const accent = '#F49A4E'
 const peach = '#FFF3E0'
 const ink = '#0F172B'
 const muted = '#555555'
@@ -76,14 +76,6 @@ function IaArrowDown({ className = '' }: { className?: string }) {
         ▼
       </span>
     </div>
-  )
-}
-
-function IaArrowRight() {
-  return (
-    <span className="px-1 text-[11px]" style={{ color: '#C9C9C9' }} aria-hidden="true">
-      ▶
-    </span>
   )
 }
 
@@ -159,6 +151,20 @@ function FlowNo({ side = 'right' }: { side?: 'left' | 'right' }) {
     >
       No
     </span>
+  )
+}
+
+function QuestionMark() {
+  return (
+    <svg viewBox="0 0 42 56" className="h-10 w-8 shrink-0" fill="none" aria-hidden="true">
+      <path
+        d="M7 14.5C8.5 6.7 14 3 21.3 3 30 3 36 8.2 36 15.4c0 6.2-3.1 9.2-8.5 12.5-4.8 2.9-6.2 5.2-6.2 10.1"
+        stroke={accent}
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <circle cx="21" cy="50" r="4" fill={accent} />
+    </svg>
   )
 }
 
@@ -290,41 +296,81 @@ export function CustomerFlowMap() {
 /** Employee billing flow from receiving an order through stock checks and confirmation. */
 export function EmployeeFlowMap() {
   return (
-    <div className="mx-auto mt-10 w-full max-w-[720px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[560px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[760px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[620px] flex-col items-center">
         <FlowCircle label="Start" />
         <FlowDown />
         <FlowRect label="Receive customer order" />
         <FlowDown />
-        <FlowRect label="Check inventory" />
+        <FlowRect label="Check Inventory" />
         <FlowDown />
 
         <div className="relative mb-4 flex w-full items-center justify-center">
           <div className="relative">
-            <FlowDiamond label="Items in stock?" />
+            <FlowDiamond label="Is the part in stock?" />
             <FlowYesDown />
             <FlowNo side="right" />
           </div>
           <div className="absolute left-[calc(50%+78px)] top-1/2 flex -translate-y-1/2 items-center gap-1">
             <span className="h-px w-5" style={{ background: '#C9C9C9' }} aria-hidden="true" />
             <div className="flex flex-col items-center">
-              <FlowRect label="Request item from supplier" className="min-w-[150px] max-w-[180px]" />
+              <FlowRect label="Place order with supplier" className="min-w-[150px] max-w-[180px]" />
               <FlowDown />
-              <FlowRect label="Update inventory" className="min-w-[150px] max-w-[180px]" />
+              <FlowRect label="Receive part from supplier" className="min-w-[150px] max-w-[180px]" />
             </div>
           </div>
+          <div className="pointer-events-none absolute left-1/2 top-[132px] h-[2px] w-[190px]" style={{ background: accent }} aria-hidden="true" />
+          <div className="pointer-events-none absolute left-[calc(50%+190px)] top-[112px] h-5 w-[2px]" style={{ background: accent }} aria-hidden="true" />
         </div>
         <FlowDown />
 
-        <FlowRect label="Create New Bill" />
+        <FlowRect label="Receive part from inventory" />
         <FlowDown />
-        <FlowRect label="Enter customer details" />
+        <FlowRect label="New Bill" />
         <FlowDown />
-        <FlowRect label="Add items and quantities" />
+        <FlowRect label="Customer’s Detail" />
         <FlowDown />
-        <FlowRect label="Select payment method" />
+        <FlowRect label="Add Items" />
         <FlowDown />
-        <FlowRect label="Confirm bill" />
+
+        <div className="relative w-full max-w-[540px]">
+          <div className="flex justify-center">
+            <div className="relative">
+              <FlowDiamond label="Payment Method?" />
+              <span className="absolute right-full top-1/2 mr-1 -translate-y-1/2 text-[11px] font-semibold" style={{ color: accent }}>
+                Cash
+              </span>
+              <span className="absolute left-full top-1/2 ml-1 -translate-y-1/2 text-[11px] font-semibold" style={{ color: accent }}>
+                Online
+              </span>
+            </div>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-10 px-4">
+            <div className="flex flex-col items-center">
+              <span className="h-3 w-px bg-[#C9C9C9]" aria-hidden="true" />
+              <FlowRect label="Confirm Order" className="min-w-[145px]" />
+            </div>
+            <div className="flex flex-col items-center">
+              <span className="h-3 w-px bg-[#C9C9C9]" aria-hidden="true" />
+              <FlowRect label="Add Card Details" className="min-w-[145px]" />
+              <FlowDown />
+              <FlowRect label="Confirm Order" className="min-w-[145px]" />
+            </div>
+          </div>
+          <div className="mt-2 flex flex-col items-center" aria-hidden="true">
+            <div className="flex w-[58%] justify-between">
+              <span className="h-4 w-px bg-[#C9C9C9]" />
+              <span className="h-4 w-px bg-[#C9C9C9]" />
+            </div>
+            <span className="h-px w-[58%] bg-[#C9C9C9]" />
+            <span className="h-3 w-px bg-[#C9C9C9]" />
+            <span className="text-[9px] leading-none text-[#C9C9C9]">▼</span>
+          </div>
+        </div>
+
+        <FlowRect label="Print Receipt" />
+        <FlowDown />
+        <FlowCircle label={<>Order<br />Complete</>} />
         <FlowDown />
         <FlowCircle label="End" />
       </div>
@@ -334,115 +380,43 @@ export function EmployeeFlowMap() {
 
 /** Figma-style IA tree — On-boarding → Dashboard → three branches. */
 export function InformationArchitectureMap() {
+  const branches = [
+    { label: 'New Bill', children: [] },
+    { label: 'Settings', children: ['Profile', 'Appearance', 'Notification', 'Profile'] },
+    { label: 'Messages', children: ['Live Chat', 'Emails', 'Leads'] },
+    { label: 'Bills', children: ['List', 'Current Bill'] },
+    { label: 'Items', children: ['Items Category', 'Add Item', 'New Category', 'Item List', 'Update Stock'] },
+    { label: 'Customers', children: [] },
+    { label: 'Sales', children: [] },
+  ]
+
   return (
-    <div className="mx-auto mt-10 w-full max-w-[980px] overflow-x-auto pb-2">
-      <div className="mx-auto flex min-w-[720px] flex-col items-center">
+    <div className="mx-auto mt-10 w-full max-w-[1080px] overflow-x-auto pb-2">
+      <div className="mx-auto flex min-w-[980px] flex-col items-center">
         <IaNode label="On-boarding" solid />
         <IaArrowDown />
         <IaNode label="Dashboard" solid />
-
-        {/* Trunk split */}
-        <div className="relative mt-1 flex w-full max-w-[860px] flex-col items-center" aria-hidden="true">
+        <div className="relative mt-1 flex w-full max-w-[930px] flex-col items-center" aria-hidden="true">
           <span className="h-5 w-px" style={{ background: '#C9C9C9' }} />
-          <span className="h-px w-[78%]" style={{ background: '#C9C9C9' }} />
-          <div className="flex w-[78%] justify-between">
-            <span className="h-5 w-px" style={{ background: '#C9C9C9' }} />
-            <span className="h-5 w-px" style={{ background: '#C9C9C9' }} />
-            <span className="h-5 w-px" style={{ background: '#C9C9C9' }} />
+          <span className="h-px w-[86%]" style={{ background: '#C9C9C9' }} />
+          <div className="grid w-[86%] grid-cols-7">
+            {branches.map((branch) => (
+              <span key={branch.label} className="mx-auto h-5 w-px" style={{ background: '#C9C9C9' }} />
+            ))}
           </div>
         </div>
-
-        <div className="grid w-full max-w-[860px] grid-cols-3 gap-4 sm:gap-6">
-          {/* Left — New Bill / Settings */}
-          <div className="flex flex-col items-center">
-            <IaNode label="New Bill" />
-            <IaArrowDown />
-            <div className="flex items-start justify-center gap-1">
-              <div className="mt-7 flex flex-col items-end gap-2">
-                <div className="flex items-center">
-                  <IaNode label="Profile" />
-                  <span className="px-1 text-[11px]" style={{ color: '#C9C9C9' }} aria-hidden="true">
-                    ◀
-                  </span>
+        <div className="grid w-full max-w-[1060px] grid-cols-7 gap-2">
+          {branches.map((branch) => (
+            <div key={branch.label} className="flex flex-col items-center">
+              <IaNode label={branch.label} />
+              {branch.children.map((child, index) => (
+                <div key={`${branch.label}-${child}-${index}`} className="flex flex-col items-center">
+                  <IaArrowDown />
+                  <IaNode label={child} className="min-w-[112px]" />
                 </div>
-                <div className="flex items-center">
-                  <IaNode label="Appearance" />
-                  <span className="px-1 text-[11px]" style={{ color: '#C9C9C9' }} aria-hidden="true">
-                    ◀
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col items-center">
-                <IaNode label="Settings" />
-                <IaArrowDown />
-                <IaNode label="Notification" />
-                <IaArrowDown />
-                <IaNode label="Profile" />
-              </div>
+              ))}
             </div>
-          </div>
-
-          {/* Center — Messages / Leads */}
-          <div className="flex flex-col items-center">
-            <div className="flex items-start gap-1">
-              <div className="flex flex-col items-center">
-                <IaNode label="Messages" />
-                <IaArrowDown />
-                <IaNode label="Leads" />
-              </div>
-              <div className="mt-1 flex flex-col gap-2">
-                <div className="flex items-center">
-                  <IaArrowRight />
-                  <IaNode label="Live Chat" />
-                </div>
-                <div className="flex items-center">
-                  <IaArrowRight />
-                  <IaNode label="Emails" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right — Bills / Items / Customers / Sales */}
-          <div className="flex flex-col items-start">
-            <div className="flex items-start gap-1">
-              <div className="flex flex-col items-center">
-                <IaNode label="Bills" />
-                <IaArrowDown />
-                <IaNode label="Items" />
-                <IaArrowDown />
-                <IaNode label="Customers" />
-                <IaArrowDown />
-                <IaNode label="Sales" />
-              </div>
-              <div className="mt-1 flex flex-col gap-2">
-                <div className="flex items-center">
-                  <IaArrowRight />
-                  <IaNode label="List" />
-                </div>
-                <div className="flex items-center">
-                  <IaArrowRight />
-                  <IaNode label="Current Bill" />
-                </div>
-                <div className="mt-5 flex items-center">
-                  <IaArrowRight />
-                  <IaNode label="Items Category" />
-                </div>
-                <div className="flex flex-wrap items-center gap-1">
-                  <IaArrowRight />
-                  <IaNode label="Add Item" />
-                  <IaArrowRight />
-                  <IaNode label="New Category" />
-                </div>
-                <div className="flex flex-wrap items-center gap-1">
-                  <IaArrowRight />
-                  <IaNode label="Item List" />
-                  <IaArrowRight />
-                  <IaNode label="Update Stock" />
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -587,38 +561,50 @@ const interviewQs = [
     question:
       'What are the main challenges you face as an auto spare part shop owner when it comes to managing your business operations?',
     quote:
-      'Keeping inventory accurate is the hardest part. Stock moves fast, and when we guess wrong we lose both customers and money to competitors who already know what is on the shelf.',
+      'As an auto spare part shop owner, I struggle with keeping track of my inventory accurately, managing complex transactions efficiently, and ensuring seamless customer service amidst increasing competition from both local and online retailers.',
   },
   {
     question:
       'What kinds of changes have you had to deal with in the past, and how did you adapt to them?',
     quote:
-      'New vehicle models keep arriving, so the parts list never sits still. We adapt by updating inventory constantly and relying on regular suppliers — but without a clear system it is easy to fall behind.',
+      'One significant change was the introduction of new vehicle models requiring different parts. To adapt, we expanded our inventory and updated our catalog regularly. Additionally, we faced a downturn in sales during economic downturns, so we implemented promotional offers and loyalty programs to retain customers and attract new ones.',
   },
   {
     question:
-      'Have you considered adopting a point of sale (POS) software for your business? If so, what features would be most important to you?',
+      'Have you considered adopting a point of sale (POS) software to streamline your operations?',
     quote:
-      'Yes, we have looked at POS tools. The features that matter most are simple inventory tracking, fast billing, and a price we can actually afford — anything too complex will not get used.',
+      'Yes, we have considered it. However, finding a POS software that meets our specific needs for auto spare part shops has been challenging. Some solutions we’ve explored lacked features like comprehensive inventory management or compatibility with our existing systems. We’re still searching for the right solution that balances functionality, ease of use, and affordability.',
   },
 ] as const
 
 const findings = [
   {
     title: 'Overall Business Performance',
-    body: 'Most shop owners described a challenging performance climate — thin margins, uneven demand, and pressure to stay competitive day to day.',
+    bullets: [
+      'Across the interviews conducted with auto spare part shop owners and employees, a common trend emerged: a recent period of challenging performance.',
+      'This indicates a shared struggle among local auto spare part businesses in coping with changing market dynamics.',
+    ],
   },
   {
     title: 'Primary Concerns for Auto Spare Part Shop Owners',
-    body: 'Competition from online sellers and larger chains, plus difficulty managing inventory accurately, came up repeatedly as top concerns.',
+    bullets: [
+      'Competition from Various Sources: Most shop owners voiced concerns about stiff competition from other local auto spare part shops, online retailers, and multinational corporations entering the market.',
+      'Managing Inventory: Another major challenge was effectively managing inventory, including tracking parts accurately, minimizing dead stock, and optimizing stock levels to meet demand while avoiding overstocking.',
+    ],
   },
   {
     title: 'Readiness for Technological Adoption',
-    body: 'About 80% of respondents were open to adopting POS software, but many saw complexity as the main barrier to switching.',
+    bullets: [
+      'Approximately 80% of respondents expressed readiness to embrace technology solutions such as POS software to streamline operations, reduce errors, and improve customer service.',
+      'The main barrier was the perceived complexity of technology applications and a lack of expertise. A simple adoption process is crucial for encouraging use.',
+    ],
   },
   {
     title: 'Device Preferences',
-    body: 'Most preferred desktop computers for day-to-day operations, while a smaller group favored tablets or mobile for flexibility on the floor.',
+    bullets: [
+      'Most respondents preferred using POS software on desktop computers for day-to-day operations.',
+      'A significant segment also expressed interest in tablets and mobile devices for greater flexibility and convenience.',
+    ],
   },
 ] as const
 
@@ -641,19 +627,34 @@ const personas = [
     panels: [
       {
         title: 'Goals',
-        body: 'Sara aims for professional excellence, an efficient workshop workflow, and continuous learning so every repair meets a high standard.',
+        bullets: [
+          'Professional Excellence: Deliver high-quality repairs and outstanding customer service.',
+          'Efficient Workflow: Streamline workshop operations, reduce downtime, and increase productivity.',
+          'Continuous Learning: Stay updated with the latest automotive technology and repair techniques.',
+        ],
       },
       {
         title: 'Frustrations',
-        body: 'Parts availability delays, inventory management challenges, and technological barriers slow her down when customers need fast turnaround.',
+        bullets: [
+          'Parts Availability: Difficulty sourcing specific parts promptly causes repair delays.',
+          'Inventory Management: Tracking stock levels disrupts workflow and affects service efficiency.',
+          'Technological Barriers: Complex or outdated systems hinder productivity and effectiveness.',
+        ],
       },
       {
         title: 'Needs',
-        body: 'She needs a reliable parts supply, efficient workflow tools, and continuous learning support built into everyday operations.',
+        bullets: [
+          'Reliable Parts Supply: Timely access to high-quality auto spare parts and satisfied customers.',
+          'Efficient Workflow Tools: User-friendly inventory, order-processing, and supplier-communication tools.',
+          'Continuous Learning: Professional development that keeps her current with industry trends.',
+        ],
       },
       {
         title: 'Motivation',
-        body: "Sara's motivation stems from her passion for her work and the pride she takes in her role as a service technician. She finds fulfillment in delivering top-notch service to her clients and ensuring their vehicles are well-maintained.",
+        bullets: [
+          'A passion for her work and a desire to deliver exceptional service and customer satisfaction.',
+          'Pride in her role as a skilled technician and the opportunity to improve her skills and contribute to the workshop’s success.',
+        ],
       },
     ],
   },
@@ -676,31 +677,50 @@ const personas = [
     panels: [
       {
         title: 'Goals',
-        body: 'Ahmed wants optimal performance from his car and convenient service that fits around a packed professional schedule.',
+        bullets: [
+          'Optimal Performance: Maintain his sports car’s top performance and longevity.',
+          'Convenience: Find hassle-free maintenance that fits his tight schedule.',
+          'Trustworthy Service: Work with providers that offer reliability and transparency.',
+        ],
       },
       {
         title: 'Frustrations',
-        body: 'Lack of transparency, time constraints, and quality concerns make it hard for him to trust workshops with his sports car.',
+        bullets: [
+          'Lack of Transparency: Repair processes often lack clarity on costs and timelines.',
+          'Time Constraints: Car maintenance can disrupt his busy life.',
+          'Quality Concerns: He worries about service quality and the use of inferior parts.',
+        ],
       },
       {
         title: 'Needs',
-        body: 'He needs dependable service, convenience, and clear transparency on timelines, pricing, and workmanship.',
+        bullets: [
+          'Dependable Service: A reliable repair shop for high-quality maintenance.',
+          'Convenience: Service options that accommodate his packed schedule.',
+          'Transparency: Clear communication on repair costs and timelines.',
+        ],
       },
       {
         title: 'Motivation',
-        body: "Ahmed's motivation stems from his passion for his sports car and the need for a trustworthy service that understands the unique requirements of high-performance vehicles. He seeks peace of mind knowing that his car is in capable hands.",
+        bullets: [
+          'His passion for sports cars drives him to prioritize their upkeep and seek trustworthy, efficient service providers.',
+        ],
       },
     ],
   },
 ] as const
 
 const colors = [
-  { name: 'Black 1', hex: '#030202' },
+  { name: 'Primary', hex: '#F49A4E' },
+  { name: 'Secondary', hex: '#0F2944' },
+  { name: 'Black 1', hex: '#000000' },
   { name: 'Black 2', hex: '#1D1D1D' },
-  { name: 'Gray 1', hex: '#333333' },
-  { name: 'Gray 5', hex: '#E0E0E0' },
+  { name: 'Black 3', hex: '#282828' },
   { name: 'White', hex: '#FFFFFF' },
-  { name: 'Accent', hex: '#F5A623' },
+  { name: 'Grey 1', hex: '#333333' },
+  { name: 'Grey 2', hex: '#4F4F4F' },
+  { name: 'Grey 3', hex: '#828282' },
+  { name: 'Grey 4', hex: '#BDBDBD' },
+  { name: 'Grey 5', hex: '#E0E0E0' },
   { name: 'Info', hex: '#2F80ED' },
   { name: 'Success', hex: '#27AE60' },
   { name: 'Warning', hex: '#E2B93B' },
@@ -712,9 +732,15 @@ const typeScale = [
   { name: 'Heading 2', size: '48px', lh: '52.8px' },
   { name: 'Heading 3', size: '40px', lh: '44px' },
   { name: 'Heading 4', size: '32px', lh: '35.2px' },
-  { name: 'Body Large', size: '20px', lh: '28px' },
-  { name: 'Body', size: '16px', lh: '22.4px' },
-  { name: 'Small', size: '14px', lh: '19.6px' },
+  { name: 'Heading 5', size: '24px', lh: '26.4px' },
+  { name: 'Heading 6', size: '20px', lh: '22px' },
+] as const
+
+const bodyTypeScale = [
+  { name: 'Large Text', size: '20px', lh: '28px' },
+  { name: 'Medium Text', size: '18px', lh: '25.2px' },
+  { name: 'Normal Text', size: '16px', lh: '22.4px' },
+  { name: 'Small Text', size: '14px', lh: '19.6px' },
 ] as const
 
 /**
@@ -764,13 +790,8 @@ export function PosCaseStudy({
         <h1 className="text-[42px] font-light tracking-[-0.03em] sm:text-[56px]">
           UX UI{' '}
           <span
-            className="font-semibold"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #F5A623 0%, #FFD56A 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}
+            className="inline-block rounded-full px-5 py-1 font-semibold"
+            style={{ background: peach, color: accent }}
           >
             Project
           </span>
@@ -895,13 +916,16 @@ export function PosCaseStudy({
             {interviewQs.map((item, index) => (
               <article
                 key={item.question}
-                className={`text-left ${index === 2 ? 'sm:col-span-2 sm:mx-auto sm:max-w-[480px]' : ''}`}
+                className={`relative text-left ${index === 2 ? 'sm:col-span-2 sm:mx-auto sm:max-w-[540px]' : ''}`}
               >
-                <p className="text-[15px] font-medium leading-[1.55]" style={{ color: accent }}>
-                  {item.question}
-                </p>
+                <div className="flex items-start gap-3">
+                  <QuestionMark />
+                  <p className="pt-1 text-[15px] font-medium leading-[1.55]" style={{ color: ink }}>
+                    {item.question}
+                  </p>
+                </div>
                 <blockquote
-                  className="mt-4 border-l-2 pl-4 text-[14px] font-light leading-[1.7]"
+                  className="ml-11 mt-4 border-l-2 pl-4 text-[14px] font-light leading-[1.7]"
                   style={{ borderColor: accent, color: muted }}
                 >
                   “{item.quote}”
@@ -924,13 +948,21 @@ export function PosCaseStudy({
         </p>
         <div className="mx-auto mt-10 max-w-[720px] space-y-6">
           {findings.map((item) => (
-            <p key={item.title} className="text-[15px] font-light leading-[1.75]" style={{ color: muted }}>
-              <span className="font-semibold" style={{ color: accent }}>
-                {item.title}:{' '}
-              </span>
-              {item.body}
-            </p>
+            <article key={item.title}>
+              <h3 className="text-[16px] font-semibold" style={{ color: accent }}>
+                {item.title}:
+              </h3>
+              <ul className="mt-2 list-disc space-y-2 pl-5 text-[15px] font-light leading-[1.7]" style={{ color: muted }}>
+                {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
+            </article>
           ))}
+          <p className="pt-2 text-[15px] font-light leading-[1.75]" style={{ color: muted }}>
+            In summary, the primary research findings reveal a challenging business environment for
+            local auto spare part shops, marked by intense competition and inventory management
+            issues. Nevertheless, there is notable openness to technological adoption, provided that
+            solutions are user-friendly, accessible, and easy to learn.
+          </p>
         </div>
       </section>
 
@@ -1015,9 +1047,9 @@ export function PosCaseStudy({
                     <h4 className="text-[16px] font-semibold" style={{ color: accent }}>
                       {panel.title}
                     </h4>
-                    <p className="mt-2 text-[14px] font-light leading-[1.65]" style={{ color: muted }}>
-                      {panel.body}
-                    </p>
+                    <ul className="mt-2 list-disc space-y-2 pl-5 text-[14px] font-light leading-[1.65]" style={{ color: muted }}>
+                      {panel.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -1064,7 +1096,8 @@ export function PosCaseStudy({
                 Employee Flow
               </h3>
               <p className="mx-auto mt-2 max-w-[420px] text-[14px] font-light leading-[1.65]" style={{ color: muted }}>
-                Staff move from sign-in through customer selection, item entry, billing, and payment.
+                To assist customers in finding desired objects and facilitating seamless payments on
+                our platform, without encountering any issues.
               </p>
             </figcaption>
             <EmployeeFlowMap />
@@ -1076,7 +1109,7 @@ export function PosCaseStudy({
                 Customer Flow
               </h3>
               <p className="mx-auto mt-2 max-w-[420px] text-[14px] font-light leading-[1.65]" style={{ color: muted }}>
-                Customers search for parts, review availability, complete checkout, and choose a payment method.
+                To find desired objects and seamlessly make purchases using this platform, hassle-free.
               </p>
             </figcaption>
             <CustomerFlowMap />
@@ -1084,22 +1117,22 @@ export function PosCaseStudy({
         </div>
       </section>
 
-      {/* Design system */}
+      {/* Style guide */}
       <section className="mx-auto max-w-[1000px] px-5 py-14 sm:px-8">
-        <AccentHeading>Design System</AccentHeading>
+        <AccentHeading>Style Guide</AccentHeading>
         <p
           className="mx-auto mt-4 max-w-[640px] text-center text-[15px] font-light leading-[1.7]"
           style={{ color: muted }}
         >
-          Poppins type scale, core palette, and layout rules used across the POS product screens.
+          Poppins type scale, brand palette, spacing, and responsive grid rules used across the POS product screens.
         </p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div className="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm">
-            <p className="text-[15px] font-medium" style={{ color: accent }}>
-              01. Color
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <h3 className="text-[20px] font-semibold" style={{ color: accent }}>
+              Colors
+            </h3>
+            <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
               {colors.map((swatch) => (
                 <div key={swatch.hex} className="text-center">
                   <div
@@ -1114,9 +1147,9 @@ export function PosCaseStudy({
           </div>
 
           <div className="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm">
-            <p className="text-[15px] font-medium" style={{ color: accent }}>
-              02. Typography — Poppins
-            </p>
+            <h3 className="text-[20px] font-semibold" style={{ color: accent }}>
+              Typography — Poppins
+            </h3>
             <div className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[320px] text-left text-[13px]">
                 <thead>
@@ -1132,6 +1165,27 @@ export function PosCaseStudy({
                       <td className="py-2 font-medium">{row.name}</td>
                       <td className="py-2 font-light">{row.size}</td>
                       <td className="py-2 font-light">{row.lh}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h4 className="mt-6 text-[14px] font-semibold" style={{ color: ink }}>Body styles</h4>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[320px] text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-black/10 text-[#888]">
+                    <th className="py-2 font-medium">Name</th>
+                    <th className="py-2 font-medium">Weights</th>
+                    <th className="py-2 font-medium">Size / line height</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bodyTypeScale.map((row) => (
+                    <tr key={row.name} className="border-b border-black/5">
+                      <td className="py-2 font-medium">{row.name}</td>
+                      <td className="py-2 font-light">Bold + Regular</td>
+                      <td className="py-2 font-light">{row.size} / {row.lh}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1160,8 +1214,8 @@ export function PosCaseStudy({
           </div>
           <div className="mx-auto mt-8 grid max-w-[760px] gap-6 sm:grid-cols-2">
             {[
-              { label: 'Desktop 1440', columns: 12, margin: '80px', gutter: '24px' },
-              { label: 'Desktop 1024', columns: 8, margin: '64px', gutter: '20px' },
+              { label: 'Desktop 1440', columns: 12, column: '65px', gutter: '30px' },
+              { label: 'Desktop 1024', columns: 12, column: '50px', gutter: '30px' },
             ].map((grid) => (
               <figure
                 key={grid.label}
@@ -1184,7 +1238,7 @@ export function PosCaseStudy({
                   {grid.label}
                 </figcaption>
                 <p className="mt-1 text-[11px] text-[#777]">
-                  {grid.columns} columns · {grid.margin} margin · {grid.gutter} gutter
+                  {grid.columns} columns · {grid.column} column · {grid.gutter} gutter
                 </p>
               </figure>
             ))}

@@ -29,6 +29,27 @@ function FigmaGlyph() {
   )
 }
 
+function StatusGlyph({ kind }: { kind: 'problem' | 'solution' }) {
+  const isProblem = kind === 'problem'
+
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="14" cy="14" r="13" fill={isProblem ? '#f2000a' : '#6fbf9c'} />
+      {isProblem ? (
+        <path d="m9.5 9.5 9 9m0-9-9 9" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+      ) : (
+        <path d="m8.5 14.5 3.5 3.5 7.5-8" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  )
+}
+
 function ToolCard({
   left,
   top,
@@ -118,15 +139,13 @@ export function ThinkFlowDesignStage() {
           >
             Problem
           </h2>
-          <span
-            className="absolute right-5 top-[26px] h-7 w-[23px] rounded-[3px]"
-            style={{ background: '#f2000a' }}
-            aria-hidden="true"
-          />
+          <span className="absolute right-5 top-[26px]">
+            <StatusGlyph kind="problem" />
+          </span>
           <ul className="absolute left-[22px] right-[30px] top-[94px] list-none">
             {[
               <>Users frequently switch between multiple<br />applications and projects.</>,
-              <>Important information scattered across different<br />tools.</>,
+              <>Important information is scattered across different<br />tools.</>,
               <>Constant context switching reduces focus and<br />productivity.</>,
             ].map((line, i) => (
               <li
@@ -154,16 +173,14 @@ export function ThinkFlowDesignStage() {
           >
             Solution
           </h2>
-          <span
-            className="absolute right-5 top-[26px] h-7 w-[23px] rounded-[3px]"
-            style={{ background: '#6fbf9c' }}
-            aria-hidden="true"
-          />
+          <span className="absolute right-5 top-[26px]">
+            <StatusGlyph kind="solution" />
+          </span>
           <ul className="absolute left-[38px] right-[30px] top-[99px] list-none">
             {[
               'Created dedicated workspaces for different projects.',
               <>Designed quick switching between workflows and<br />tools.</>,
-              <>Centralized access to tools, resources, and<br />applications.</>,
+              <>Centralized access to tasks, resources, and<br />applications.</>,
             ].map((line, i) => (
               <li
                 key={i}

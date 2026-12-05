@@ -19,12 +19,12 @@ const chassisEdge = '#3A3A40'
 const contacts = [
   { name: 'Waleed khan', phone: '03329236705', color: '#E08A3C' },
   { name: 'Kevin', phone: '03329236705', color: '#3D9A6A' },
-  { name: 'Ronaldo', phone: '03329236705', color: '#4AA3A8' },
-  { name: 'Messi', phone: '03329236705', color: '#3B82F6' },
-  { name: 'Neymar Jr', phone: '03329236705', color: '#E25555' },
-  { name: 'Elon Musk', phone: '03329236705', color: '#D46AA8' },
-  { name: 'Alex', phone: '03314567890', color: '#8B5CF6' },
-  { name: 'Sara', phone: '03319876543', color: '#14B8A6' },
+  { name: 'Waleed Ahmed', phone: '03329236705', color: '#4AA3A8' },
+  { name: 'Kevin James', phone: '03329236705', color: '#3B82F6' },
+  { name: 'Waleed Ali', phone: '03329236705', color: '#E25555' },
+  { name: 'Kevin Smith', phone: '03329236705', color: '#D46AA8' },
+  { name: 'Waleed Khan', phone: '03314567890', color: '#8B5CF6' },
+  { name: 'Kevin Brown', phone: '03319876543', color: '#14B8A6' },
 ] as const
 
 function PersonSilhouette() {

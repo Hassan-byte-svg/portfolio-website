@@ -515,10 +515,26 @@ export function ThinkFlowCaseStudy({
             </p>
           </section>
 
-          {/* 8–11. Problem / Solution → laptop → mint angled → Visual Identity
-              Absolute 1050×3200 stage scaled to width (from case-study.html) */}
+          {/* 8–11. Solution intro → Problem / Solution → laptop → mint angled → Visual Identity */}
           <section className={sectionGap}>
-            <ThinkFlowDesignStage />
+            <TwoCol label="Solution">
+              <h2
+                className="max-w-[640px] text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.03em]"
+                style={{ color: ink }}
+              >
+                Solving Problem By Design
+              </h2>
+              <p
+                className="mt-5 max-w-[610px] text-[16px] leading-[1.55] sm:text-[18px]"
+                style={{ color: '#333333' }}
+              >
+                ThinkFlow introduces dedicated workspaces and quick context switching to help users stay
+                focused.
+              </p>
+            </TwoCol>
+            <div className="mt-[clamp(3.5rem,7vw,6rem)]">
+              <ThinkFlowDesignStage />
+            </div>
           </section>
 
           {/* 12. Typography */}
