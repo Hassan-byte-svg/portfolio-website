@@ -48,23 +48,26 @@ function AccentHeading({ children }: { children: ReactNode }) {
   )
 }
 
+type IaTier = 'root' | 'mid' | 'leaf'
+
 function IaNode({
   label,
-  solid = false,
+  tier = 'mid',
   className = '',
 }: {
   label: string
-  solid?: boolean
+  tier?: IaTier
   className?: string
 }) {
+  const styles: Record<IaTier, { background: string; borderColor: string; color: string }> = {
+    root: { background: accent, borderColor: accent, color: '#fff' },
+    mid: { background: peach, borderColor: accent, color: ink },
+    leaf: { background: '#FFFFFF', borderColor: accent, color: ink },
+  }
   return (
     <div
       className={`inline-flex min-w-[108px] items-center justify-center rounded-[4px] border px-3 py-2 text-center text-[12px] font-medium leading-tight sm:min-w-[120px] sm:text-[13px] ${className}`}
-      style={
-        solid
-          ? { background: accent, borderColor: accent, color: '#fff' }
-          : { background: peach, borderColor: accent, color: ink }
-      }
+      style={styles[tier]}
     >
       {label}
     </div>
@@ -82,10 +85,25 @@ function IaArrowDown({ className = '' }: { className?: string }) {
   )
 }
 
+function IaArrowRight({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center ${className}`} aria-hidden="true">
+      <span className="h-px w-5" style={{ background: '#C9C9C9' }} />
+      <span className="text-[9px] leading-none" style={{ color: '#C9C9C9' }}>
+        ▶
+      </span>
+    </div>
+  )
+}
+
+const flowGrey = '#C9C9C9'
+const flowYes = '#6FCF97'
+const flowNo = '#EB5757'
+
 function FlowCircle({ label }: { label: ReactNode }) {
   return (
     <div
-      className="flex h-[72px] w-[72px] items-center justify-center rounded-full text-center text-[12px] font-semibold leading-tight text-white sm:h-[84px] sm:w-[84px] sm:text-[13px]"
+      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full text-center text-[12px] font-semibold leading-tight text-white sm:h-[84px] sm:w-[84px] sm:text-[13px]"
       style={{ background: accent }}
     >
       {label}
@@ -96,8 +114,8 @@ function FlowCircle({ label }: { label: ReactNode }) {
 function FlowRect({ label, className = '' }: { label: string; className?: string }) {
   return (
     <div
-      className={`inline-flex min-w-[160px] max-w-[220px] items-center justify-center rounded-[6px] border-2 bg-white px-3 py-2.5 text-center text-[12px] font-medium leading-snug sm:min-w-[190px] sm:text-[13px] ${className}`}
-      style={{ borderColor: accent, color: ink }}
+      className={`inline-flex min-w-[160px] max-w-[220px] items-center justify-center rounded-[6px] border-2 px-3 py-2.5 text-center text-[12px] font-medium leading-snug sm:min-w-[190px] sm:text-[13px] ${className}`}
+      style={{ borderColor: accent, background: peach, color: ink }}
     >
       {label}
     </div>
@@ -106,10 +124,10 @@ function FlowRect({ label, className = '' }: { label: string; className?: string
 
 function FlowDiamond({ label }: { label: string }) {
   return (
-    <div className="relative flex h-[108px] w-[108px] items-center justify-center sm:h-[120px] sm:w-[120px]">
+    <div className="relative flex h-[108px] w-[108px] shrink-0 items-center justify-center sm:h-[120px] sm:w-[120px]">
       <div
-        className="absolute inset-[14px] rotate-45 rounded-[4px] border-2 bg-white"
-        style={{ borderColor: accent }}
+        className="absolute inset-[14px] rotate-45 rounded-[4px] border-2"
+        style={{ borderColor: accent, background: peach }}
         aria-hidden="true"
       />
       <p
@@ -122,23 +140,33 @@ function FlowDiamond({ label }: { label: string }) {
   )
 }
 
-function FlowDown() {
+function FlowDown({ color = flowGrey }: { color?: string }) {
   return (
     <div className="flex flex-col items-center py-0.5" aria-hidden="true">
-      <span className="h-3 w-px" style={{ background: '#C9C9C9' }} />
-      <span className="text-[9px] leading-none" style={{ color: '#C9C9C9' }}>
+      <span className="h-3 w-px" style={{ background: color }} />
+      <span className="text-[9px] leading-none" style={{ color }}>
         ▼
       </span>
     </div>
   )
 }
 
-function FlowRight() {
+function FlowRight({ color = flowGrey }: { color?: string }) {
   return (
     <div className="flex items-center px-1" aria-hidden="true">
-      <span className="h-px w-8 bg-[#C9C9C9]" />
-      <span className="text-[9px] leading-none text-[#C9C9C9]">▶</span>
+      <span className="h-px w-8" style={{ background: color }} />
+      <span className="text-[9px] leading-none" style={{ color }}>
+        ▶
+      </span>
     </div>
+  )
+}
+
+function BranchLabel({ children, color }: { children: ReactNode; color: string }) {
+  return (
+    <span className="text-[11px] font-semibold" style={{ color }}>
+      {children}
+    </span>
   )
 }
 
@@ -166,33 +194,31 @@ export function CustomerFlowMap() {
         <FlowRect label="Search for Auto Spare Parts" />
         <FlowDown />
 
-        <FlowDiamond label="Is the desired part available?" />
-        <div className="grid w-[500px] grid-cols-2 gap-16">
+        <FlowDiamond label="Is the Desired part available?" />
+        <div className="relative grid w-[520px] grid-cols-2 gap-16">
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
-            <FlowDown />
+            <BranchLabel color={flowYes}>Yes</BranchLabel>
+            <FlowDown color={flowYes} />
             <FlowRect label="Add parts to cart" className="min-w-[170px]" />
           </div>
-          <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
-            <FlowDown />
+          <div className="relative flex flex-col items-center">
+            <BranchLabel color={flowNo}>No</BranchLabel>
+            <FlowDown color={flowNo} />
             <FlowRect label="Search for alternative part" className="min-w-[170px]" />
-            <p className="mt-2 text-[10px] text-[#888]">Return to search</p>
           </div>
         </div>
         <FlowDown />
 
         <FlowDiamond label="Is the cart complete?" />
-        <div className="grid w-[500px] grid-cols-2 gap-16">
+        <div className="grid w-[520px] grid-cols-2 gap-16">
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
-            <FlowDown />
+            <BranchLabel color={flowNo}>No</BranchLabel>
+            <FlowDown color={flowNo} />
             <FlowRect label="Continue Shopping" className="min-w-[170px]" />
-            <p className="mt-2 text-[10px] text-[#888]">Return to search</p>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
-            <FlowDown />
+            <BranchLabel color={flowYes}>Yes</BranchLabel>
+            <FlowDown color={flowYes} />
             <FlowRect label="Proceed to checkout" className="min-w-[170px]" />
           </div>
         </div>
@@ -202,15 +228,15 @@ export function CustomerFlowMap() {
         <FlowDown />
 
         <FlowDiamond label="Are the details correct?" />
-        <div className="grid w-[500px] grid-cols-2 gap-16">
+        <div className="grid w-[520px] grid-cols-2 gap-16">
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
-            <FlowDown />
+            <BranchLabel color={flowNo}>No</BranchLabel>
+            <FlowDown color={flowNo} />
             <FlowRect label="Re-enter your details" className="min-w-[170px]" />
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
-            <FlowDown />
+            <BranchLabel color={flowYes}>Yes</BranchLabel>
+            <FlowDown color={flowYes} />
             <FlowRect label="Pay the Bill" className="min-w-[170px]" />
           </div>
         </div>
@@ -223,12 +249,12 @@ export function CustomerFlowMap() {
 
           <div className="mt-2 grid grid-cols-2 gap-6 px-2">
             <div className="flex flex-col items-center">
-              <span className="text-[11px] font-semibold" style={{ color: accent }}>Cash</span>
+              <BranchLabel color={accent}>Cash</BranchLabel>
               <FlowDown />
               <FlowRect label="Pays the bill" className="min-w-[150px]" />
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[11px] font-semibold" style={{ color: accent }}>Online</span>
+              <BranchLabel color={accent}>Online</BranchLabel>
               <FlowDown />
               <FlowRect label="Add Card Details" className="min-w-[150px]" />
               <FlowDown />
@@ -238,12 +264,12 @@ export function CustomerFlowMap() {
 
           <div className="mt-2 flex flex-col items-center" aria-hidden="true">
             <div className="flex w-[55%] justify-between">
-              <span className="h-4 w-px" style={{ background: '#C9C9C9' }} />
-              <span className="h-4 w-px" style={{ background: '#C9C9C9' }} />
+              <span className="h-4 w-px" style={{ background: flowGrey }} />
+              <span className="h-4 w-px" style={{ background: flowGrey }} />
             </div>
-            <span className="h-px w-[55%]" style={{ background: '#C9C9C9' }} />
-            <span className="h-3 w-px" style={{ background: '#C9C9C9' }} />
-            <span className="text-[9px] leading-none" style={{ color: '#C9C9C9' }}>
+            <span className="h-px w-[55%]" style={{ background: flowGrey }} />
+            <span className="h-3 w-px" style={{ background: flowGrey }} />
+            <span className="text-[9px] leading-none" style={{ color: flowGrey }}>
               ▼
             </span>
           </div>
@@ -280,28 +306,28 @@ export function EmployeeFlowMap() {
         <FlowDown />
 
         <FlowDiamond label="Is the part in stock?" />
-        <div className="grid w-[520px] grid-cols-2 gap-20">
+        <div className="relative grid w-[540px] grid-cols-2 gap-16">
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#27AE60]">Yes</span>
-            <FlowDown />
+            <BranchLabel color={flowYes}>Yes</BranchLabel>
+            <FlowDown color={flowYes} />
             <FlowRect label="Receive part from inventory" className="min-w-[180px]" />
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-semibold text-[#EB5757]">No</span>
-            <FlowDown />
+            <BranchLabel color={flowNo}>No</BranchLabel>
+            <FlowDown color={flowNo} />
             <FlowRect label="Place order with supplier" className="min-w-[180px]" />
             <FlowDown />
             <FlowRect label="Receive part from supplier" className="min-w-[180px]" />
           </div>
         </div>
 
-        <div className="mt-2 flex w-[260px] flex-col items-center" aria-hidden="true">
-          <span className="h-px w-full bg-[#C9C9C9]" />
+        <div className="mt-1 flex w-[280px] flex-col items-center" aria-hidden="true">
+          <span className="h-px w-full" style={{ background: flowGrey }} />
           <FlowDown />
         </div>
         <FlowRect label="New Bill" />
         <FlowDown />
-        <FlowRect label="Customer’s Detail" />
+        <FlowRect label="Customer's Detail" />
         <FlowDown />
         <FlowRect label="Add Items" />
         <FlowDown />
@@ -312,12 +338,12 @@ export function EmployeeFlowMap() {
           </div>
           <div className="mt-2 grid grid-cols-2 gap-10 px-4">
             <div className="flex flex-col items-center">
-              <span className="text-[11px] font-semibold" style={{ color: accent }}>Cash</span>
+              <BranchLabel color={accent}>Cash</BranchLabel>
               <FlowDown />
               <FlowRect label="Confirm Order" className="min-w-[145px]" />
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[11px] font-semibold" style={{ color: accent }}>Online</span>
+              <BranchLabel color={accent}>Online</BranchLabel>
               <FlowDown />
               <FlowRect label="Add Card Details" className="min-w-[145px]" />
               <FlowDown />
@@ -326,18 +352,28 @@ export function EmployeeFlowMap() {
           </div>
           <div className="mt-2 flex flex-col items-center" aria-hidden="true">
             <div className="flex w-[58%] justify-between">
-              <span className="h-4 w-px bg-[#C9C9C9]" />
-              <span className="h-4 w-px bg-[#C9C9C9]" />
+              <span className="h-4 w-px" style={{ background: flowGrey }} />
+              <span className="h-4 w-px" style={{ background: flowGrey }} />
             </div>
-            <span className="h-px w-[58%] bg-[#C9C9C9]" />
-            <span className="h-3 w-px bg-[#C9C9C9]" />
-            <span className="text-[9px] leading-none text-[#C9C9C9]">▼</span>
+            <span className="h-px w-[58%]" style={{ background: flowGrey }} />
+            <span className="h-3 w-px" style={{ background: flowGrey }} />
+            <span className="text-[9px] leading-none" style={{ color: flowGrey }}>
+              ▼
+            </span>
           </div>
         </div>
 
         <FlowRect label="Print Receipt" />
         <FlowDown />
-        <FlowCircle label={<>Order<br />Complete</>} />
+        <FlowCircle
+          label={
+            <>
+              Order
+              <br />
+              Complete
+            </>
+          }
+        />
         <FlowDown />
         <FlowCircle label="End" />
       </div>
@@ -345,86 +381,85 @@ export function EmployeeFlowMap() {
   )
 }
 
-/** Figma-style IA tree — On-boarding → Dashboard → nested product areas. */
+/** Figma-style IA tree — On Boarding → Dashboard → nested product areas. */
 export function InformationArchitectureMap() {
   return (
     <div className="mx-auto mt-10 w-full max-w-[1000px] overflow-x-auto pb-2">
       <div className="mx-auto flex min-w-[920px] flex-col items-center">
-        <IaNode label="On-boarding" solid />
+        <IaNode label="On Boarding" tier="root" />
         <IaArrowDown />
-        <IaNode label="Dashboard" solid />
+        <IaNode label="Dashboard" tier="root" />
 
-        <div className="relative mt-5 grid w-[880px] grid-cols-[220px_160px_440px] items-start gap-[30px]">
+        <div className="relative mt-5 grid w-[900px] grid-cols-[210px_170px_460px] items-start gap-[30px]">
           <svg
             className="pointer-events-none absolute -top-5 left-0 h-[70px] w-full overflow-visible"
-            viewBox="0 0 880 70"
+            viewBox="0 0 900 70"
             fill="none"
             aria-hidden="true"
           >
             <g stroke="#C9C9C9" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M440 0V18H110V46M440 18V46M440 18H660V46" />
+              <path d="M450 0V18H105V46M450 18V46M450 18H680V46" />
             </g>
           </svg>
 
+          {/* Left: New Bill, Settings→leaves, then Notification + Profile as mid peers */}
           <div className="relative z-[1] flex flex-col items-center gap-5">
-            <IaNode label="New Bill" />
+            <IaNode label="New Bill" tier="mid" />
             <div className="flex flex-col items-center">
-              <IaNode label="Settings" />
-              {['Profile', 'Appearance', 'Notification'].map((label) => (
-                <div key={label} className="flex flex-col items-center">
-                  <IaArrowDown />
-                  <IaNode label={label} />
-                </div>
-              ))}
+              <IaNode label="Settings" tier="mid" />
+              <IaArrowDown />
+              <IaNode label="Profile" tier="leaf" />
+              <IaArrowDown />
+              <IaNode label="Appearance" tier="leaf" />
+            </div>
+            <div className="mt-1 flex flex-col items-center gap-5">
+              <IaNode label="Notification" tier="mid" />
+              <IaNode label="Profile" tier="mid" />
             </div>
           </div>
 
+          {/* Center: Messages → Live Chat / Emails / Leads */}
           <div className="relative z-[1] flex flex-col items-center">
-            <IaNode label="Messages" />
-            {['Live Chat', 'Emails', 'Leads'].map((label) => (
-              <div key={label} className="flex flex-col items-center">
-                <IaArrowDown />
-                <IaNode label={label} />
-              </div>
-            ))}
+            <IaNode label="Messages" tier="mid" />
+            <IaArrowDown />
+            <IaNode label="Live Chat" tier="leaf" />
+            <IaArrowDown />
+            <IaNode label="Emails" tier="leaf" />
+            <IaArrowDown />
+            <IaNode label="Leads" tier="leaf" />
           </div>
 
-          <div className="relative z-[1] flex flex-col items-start">
-            <div className="ml-[30px] flex flex-col items-center">
-              <IaNode label="Bills" />
-              {['List', 'Current Bill'].map((label) => (
-                <div key={label} className="flex flex-col items-center">
-                  <IaArrowDown />
-                  <IaNode label={label} />
-                </div>
-              ))}
+          {/* Right: Bills, Items cluster, Customers, Sales */}
+          <div className="relative z-[1] flex flex-col items-start gap-5">
+            <div className="ml-[24px] flex flex-col items-center">
+              <IaNode label="Bills" tier="mid" />
+              <IaArrowDown />
+              <IaNode label="List" tier="leaf" />
+              <IaArrowDown />
+              <IaNode label="Current Bill" tier="leaf" />
             </div>
 
-            <div className="mt-5 ml-[30px] flex flex-col items-center">
-              <div className="flex items-center gap-7">
-                <IaNode label="Items" />
-                <div className="flex items-center gap-2">
-                  <span className="h-px w-5 bg-[#C9C9C9]" aria-hidden="true" />
-                  <IaNode label="Items Category" />
-                </div>
+            <div className="ml-[24px] flex flex-col items-start">
+              <div className="flex items-center gap-2">
+                <IaNode label="Items" tier="mid" />
+                <IaArrowRight />
+                <IaNode label="Items Category" tier="leaf" />
               </div>
-              <div className="mt-4 grid grid-cols-[120px_28px_120px] items-center">
-                <IaNode label="Add Item" />
-                <span className="h-px w-7 bg-[#C9C9C9]" aria-hidden="true" />
-                <IaNode label="New Category" />
+              <div className="mt-3 flex items-center gap-2">
+                <IaNode label="Add Item" tier="leaf" />
+                <IaArrowRight />
+                <IaNode label="New Category" tier="leaf" />
               </div>
-              <IaArrowDown />
-              <div className="grid grid-cols-[120px_28px_120px] items-center">
-                <IaNode label="Item List" />
-                <span className="h-px w-7 bg-[#C9C9C9]" aria-hidden="true" />
-                <IaNode label="Update Stock" />
+              <div className="mt-3 flex items-center gap-2">
+                <IaNode label="Item List" tier="leaf" />
+                <IaArrowRight />
+                <IaNode label="Update Stock" tier="leaf" />
               </div>
             </div>
 
-            <div className="ml-[30px] mt-5 flex flex-col items-center">
-              <IaNode label="Customers" />
-              <IaArrowDown />
-              <IaNode label="Sales" />
+            <div className="ml-[24px] flex flex-col items-center gap-3">
+              <IaNode label="Customers" tier="mid" />
+              <IaNode label="Sales" tier="mid" />
             </div>
           </div>
         </div>
@@ -488,20 +523,26 @@ export const processSteps = [
     label: 'Empathize',
     href: '#empathize',
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="14" r="7" stroke={accent} strokeWidth="2" />
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
         <path
-          d="M8 34c2-8 7-12 12-12s10 4 12 12"
+          d="M14 34c1.5-8 5.5-12 12-12 1.2 0 2.3.2 3.3.5"
           stroke={accent}
           strokeWidth="2"
           strokeLinecap="round"
         />
         <path
-          d="M15 18c1.5 2 3.5 3 5 3s3.5-1 5-3"
+          d="M26 8c-5.5 0-9.5 4-9.5 9.2 0 3.2 1.5 5.6 3.6 7.4V30h11.8v-5.4c2.1-1.8 3.6-4.2 3.6-7.4C35.5 12 31.5 8 26 8Z"
           stroke={accent}
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          strokeWidth="2"
+          strokeLinejoin="round"
         />
+        <path
+          d="M21.5 18.5c1.2-1.4 3-1.4 3.8 0 .5.8.2 1.6-1.2 2.7l-1.4 1.2-1.4-1.2c-1.4-1.1-1.7-1.9-1.2-2.7.4-.7 1.2-1.1 1.4 0z"
+          stroke={accent}
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path d="M20 17.2c1.6 1.2 3.2 1.2 4.8 0" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -509,10 +550,13 @@ export const processSteps = [
     label: 'Define',
     href: '#define',
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <rect x="10" y="8" width="16" height="22" rx="2" stroke={accent} strokeWidth="2" />
-        <circle cx="26" cy="26" r="7" stroke={accent} strokeWidth="2" />
-        <path d="M31 31l4 4" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="16" height="22" rx="2" stroke={accent} strokeWidth="2" />
+        <path d="M12 14h8M12 18h8M12 22h5" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M28 10v24" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+        <path d="M25 10h6l-1.5 3L31 16h-6" stroke={accent} strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="30" cy="28" r="7" stroke={accent} strokeWidth="2" />
+        <path d="M35 33l4 4" stroke={accent} strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -520,14 +564,11 @@ export const processSteps = [
     label: 'Ideate',
     href: '#ideate',
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path
-          d="M20 6c-5.5 0-10 4-10 9 0 3.5 2 6 4.5 7.5V28h11v-5.5C28 21 30 18.5 30 15c0-5-4.5-9-10-9Z"
-          stroke={accent}
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M16 32h8M17 36h6" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="18" r="11" stroke={accent} strokeWidth="2" />
+        <path d="M17 28.5c1.2 2.2 2.8 3.5 5 3.5s3.8-1.3 5-3.5" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+        <path d="M18 34h8M19.5 38h5" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+        <path d="M22 12c-3 2-4 5-3.5 8" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -535,10 +576,13 @@ export const processSteps = [
     label: 'Prototyping',
     href: '#prototype',
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <rect x="12" y="6" width="16" height="28" rx="3" stroke={accent} strokeWidth="2" />
-        <rect x="15" y="10" width="10" height="16" rx="1" stroke={accent} strokeWidth="1.5" />
-        <circle cx="20" cy="30" r="1.5" fill={accent} />
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect x="6" y="10" width="24" height="18" rx="2" stroke={accent} strokeWidth="2" />
+        <path d="M12 28v4h12v-4" stroke={accent} strokeWidth="2" strokeLinejoin="round" />
+        <rect x="10" y="14" width="6" height="5" rx="0.5" stroke={accent} strokeWidth="1.4" />
+        <rect x="18" y="14" width="8" height="3" rx="0.5" stroke={accent} strokeWidth="1.4" />
+        <path d="M34 14h4M34 18h4M34 22h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M22 20l4 3" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -546,21 +590,23 @@ export const processSteps = [
     label: 'Testing',
     href: '#testing',
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
         <path
-          d="M8 14c0-3 2.5-5.5 6-5.5 2 0 3.5 1 4.5 2.2C19.5 9.5 21 8.5 23 8.5c3.5 0 6 2.5 6 5.5 0 5.5-9 12-9 12S8 19.5 8 14Z"
+          d="M6 14h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 3.5V27H6a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Z"
           stroke={accent}
           strokeWidth="2"
           strokeLinejoin="round"
         />
-        <path d="M17 13v6M14 16h6" stroke={accent} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M12.5 11v4M10.5 13h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M10 19h8M10 22h6" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
         <path
-          d="M26 22c1.2-.2 2.4.2 3.2 1.1.7.8.9 1.9.6 2.9-.5 1.8-3.2 4.2-3.8 4.8-.6-.6-3.3-3-3.8-4.8-.3-1 .0-2.1.6-2.9.7-.8 1.8-1.2 3.2-1.1Z"
+          d="M23 18h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 3.5V31h-6a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"
           stroke={accent}
-          strokeWidth="1.8"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
-        <path d="M26 25v4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M31.5 15h4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M27 23h8M27 26h6" stroke={accent} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -866,26 +912,17 @@ export function PosCaseStudy({
           aria-label="Design process"
         >
           <ol className="grid gap-4 sm:grid-cols-5">
-            {processSteps.map((step, index) => (
+            {processSteps.map((step) => (
               <li key={step.label} className="relative">
                 <a
                   href={step.href}
                   className="flex h-full flex-col items-center justify-center gap-3 rounded-[14px] px-3 py-4 transition-colors hover:bg-[#FFF8F0]"
                 >
                   <span className="flex h-12 w-12 items-center justify-center">{step.icon}</span>
-                  <span className="text-[13px] font-semibold" style={{ color: ink }}>
+                  <span className="text-[13px] font-semibold" style={{ color: accent }}>
                     {step.label}
                   </span>
                 </a>
-                {index < processSteps.length - 1 ? (
-                  <span
-                    className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[18px] sm:block"
-                    style={{ color: accent }}
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                ) : null}
               </li>
             ))}
           </ol>

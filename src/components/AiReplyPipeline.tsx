@@ -242,8 +242,11 @@ export function AiReplyPipeline() {
                   ) : null}
                 </div>
 
-                {/* Axis node */}
-                <span className="relative z-[1] h-[7px] w-[7px] shrink-0 rounded-full bg-white" aria-hidden="true" />
+                {/* Axis node — hollow white circle per Figma */}
+                <span
+                  className="relative z-[1] h-[8px] w-[8px] shrink-0 rounded-full border border-white bg-black"
+                  aria-hidden="true"
+                />
 
                 {/* Lower half */}
                 <div className="flex h-[196px] w-full flex-col items-center justify-start pt-0">

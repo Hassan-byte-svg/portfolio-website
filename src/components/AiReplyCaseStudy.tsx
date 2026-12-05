@@ -69,8 +69,8 @@ const loopSteps = [
 function AutomationLoop() {
   return (
     <svg
-      className="mx-auto aspect-square w-full max-w-[400px]"
-      viewBox="0 0 400 400"
+      className="mx-auto h-auto w-full max-w-[400px]"
+      viewBox="0 0 400 420"
       fill="none"
       role="img"
       aria-labelledby="automation-loop-title"
@@ -79,54 +79,64 @@ function AutomationLoop() {
         A message enters an AI automation spiral, becomes a response, and is sent
       </title>
 
-      <g
-        stroke="#fff"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* Nested loop — separate, slightly irregular paths preserve the Figma schematic feel. */}
-        <path d="M179 386C88 386 22 320 22 231 22 141 88 78 173 76 252 74 317 130 324 204" />
-        <path d="M179 348C110 348 59 300 59 235 59 172 105 121 166 119 224 117 270 157 273 213" />
-        <path d="M204 306C166 307 133 287 116 255 105 234 110 214 126 210 143 205 151 218 154 235 158 255 174 267 194 268 198 248 209 235 226 229" />
-        <path d="M324 204C329 276 276 337 204 347" />
-        <path d="M273 213C276 239 268 258 254 276" />
+      <g stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        {/* Nested irregular rings — Figma schematic (document BL → clockwiseto arrowhead) */}
+        <path d="M178 398C82 398 14 328 14 232 14 136 84 68 176 64 258 60 328 122 336 204" />
+        <path d="M178 358C106 358 52 306 52 238 52 170 100 116 168 112 230 108 280 152 284 212" />
+        <path d="M208 314C166 316 130 294 112 260 100 238 106 216 124 212 142 206 152 220 156 238 160 260 178 274 200 274 204 252 216 238 234 230" />
+        <path d="M336 204C342 280 284 346 208 358" />
+        <path d="M284 212C288 240 278 262 262 282" />
 
-        {/* The outer route rises into the oversized arrowhead. */}
-        <path d="M179 386C265 386 336 332 353 253 369 176 336 103 274 65L289 38 183 57 248 138 260 107C302 137 323 170 324 204" />
+        {/* Outer sweep into oversized upward arrowhead */}
+        <path d="M178 398C268 398 344 340 362 256 380 174 344 96 278 54L294 24 182 46 250 132 264 98C308 130 330 166 336 204" />
 
-        {/* Ring joins, visible in the original hand-drawn schematic. */}
-        <path d="M52 142 84 163M247 121l-4 38M289 344l-13-37" />
+        {/* Ring segment joins */}
+        <path d="M48 148l34 22M252 118l-6 40M298 356l-16-38" />
 
-        {/* Brain / AI pod */}
-        <path d="M137 90C137 73 150 60 167 60c16 0 28 11 30 26 12 4 20 15 20 28 0 18-14 32-32 32-13 0-24-7-29-18-17-1-30-14-30-31 0-13 7-24 18-29" fill="#000" />
-        <path d="M168 78v48M168 84c-5-8-16-5-16 4 0 3 2 6 5 7-8 1-10 12-3 16-2 8 8 13 14 7M168 84c5-8 16-5 16 4 0 3-2 6-5 7 8 1 10 12 3 16 2 8-8 13-14 7" />
-        <path d="M157 95h-7m29 0h7M157 110h-8m30 0h8M158 83v-6m20 6v-6M157 120v7m21-7v7" />
-        <circle cx="148" cy="95" r="2.4" fill="#000" />
-        <circle cx="188" cy="95" r="2.4" fill="#000" />
-        <circle cx="148" cy="110" r="2.4" fill="#000" />
-        <circle cx="188" cy="110" r="2.4" fill="#000" />
-        <circle cx="158" cy="75" r="2.4" fill="#000" />
-        <circle cx="178" cy="75" r="2.4" fill="#000" />
-        <circle cx="157" cy="129" r="2.4" fill="#000" />
-        <circle cx="179" cy="129" r="2.4" fill="#000" />
+        {/* Center worm / sideways U */}
+        <path d="M186 228C160 220 148 242 164 258 180 274 210 278 228 260 240 248 238 228 220 222 206 218 196 224 186 228" />
 
-        {/* Smartwatch / incoming message pod */}
-        <path d="M190 241c0-17 13-30 30-30 18 0 32 14 32 32 0 15-10 27-24 31-4 12-15 20-28 20-17 0-31-14-31-31 0-11 6-20 15-26 2 2 4 3 6 4Z" fill="#000" />
-        <path d="M206 229v-11h20v11M206 272v10h20v-10" />
-        <rect x="198" y="228" width="36" height="45" rx="5" fill="#000" />
-        <rect x="205" y="238" width="22" height="20" rx="3" />
-        <path d="M210 244h12M210 249h8M211 258l4 4 4-4" />
+        {/* Brain / AI — top */}
+        <path
+          d="M148 96C148 78 162 64 180 64c16 0 30 12 32 28 12 4 22 16 22 30 0 18-14 34-34 34-14 0-26-8-30-20-18-2-32-16-32-34 0-14 8-26 20-32"
+          fill="#000"
+        />
+        <path d="M180 82v52M180 88c-6-8-18-6-18 4 0 4 2 6 6 8-8 2-12 12-4 18-2 8 8 14 14 8M180 88c6-8 18-6 18 4 0 4-2 6-6 8 8 2 12 12 4 18 2 8-8 14-14 8" />
+        <path d="M168 100h-8m40 0h8M168 116h-9m42 0h9M170 86v-8m20 8v-8M168 128v8m24-8v8" />
+        <circle cx="158" cy="100" r="2.5" fill="#000" />
+        <circle cx="202" cy="100" r="2.5" fill="#000" />
+        <circle cx="158" cy="116" r="2.5" fill="#000" />
+        <circle cx="202" cy="116" r="2.5" fill="#000" />
+        <circle cx="170" cy="78" r="2.5" fill="#000" />
+        <circle cx="190" cy="78" r="2.5" fill="#000" />
+        <circle cx="168" cy="138" r="2.5" fill="#000" />
+        <circle cx="192" cy="138" r="2.5" fill="#000" />
 
-        {/* Document / generated response pod */}
-        <path d="M61 286c13-8 30-6 41 4 11 10 14 26 8 39 5 6 7 13 7 21 0 19-16 35-35 35-18 0-33-13-35-31-9-6-15-16-15-27 0-18 13-34 29-37Z" fill="#000" />
-        <path d="M59 307h32l10 10v43H59Z" />
-        <path d="M91 307v11h10M67 326h25M67 334h25M67 342h25M67 350h19" />
+        {/* Watch / response — center-bottom */}
+        <path
+          d="M198 254c0-18 14-32 32-32 18 0 34 14 34 34 0 16-10 30-26 34-4 12-16 22-30 22-18 0-34-14-34-34 0-12 6-22 16-28 2 2 4 4 8 4Z"
+          fill="#000"
+        />
+        <path d="M216 240v-12h22v12M216 288v12h22v-12" />
+        <rect x="208" y="240" width="38" height="48" rx="6" fill="#000" />
+        <rect x="216" y="250" width="22" height="20" rx="3" />
+        <path d="M220 256h14M220 262h10M222 272l4 4 4-4" />
 
-        {/* Paper plane / send pod */}
-        <path d="M319 177c18-4 36 7 41 25 3 11 0 22-6 31 3 6 4 13 2 20-5 18-24 29-42 24-12-3-21-13-24-24-12-6-19-20-15-34 4-15 18-25 33-24 2-8 6-14 11-18Z" fill="#000" />
-        <path d="m291 222 55-27-20 55-10-21Z" />
-        <path d="m316 229 30-34M316 229l-14 7" />
+        {/* Document / message — bottom-left */}
+        <path
+          d="M58 298c14-8 32-6 44 4 12 12 16 28 8 42 6 6 8 14 8 22 0 20-16 38-38 38-20 0-36-14-38-34-10-6-16-18-16-30 0-18 14-36 32-42Z"
+          fill="#000"
+        />
+        <path d="M56 320h34l12 12v46H56Z" />
+        <path d="M90 320v12h12M64 342h26M64 352h26M64 362h26M64 372h20" />
+
+        {/* Paper plane / send — mid-right */}
+        <path
+          d="M328 186c20-4 40 8 44 28 4 12 0 24-8 34 4 6 4 14 2 22-6 20-26 32-46 26-12-4-22-14-26-26-14-6-20-22-16-36 4-16 20-28 36-26 2-8 6-16 14-22Z"
+          fill="#000"
+        />
+        <path d="m298 234 58-28-22 58-10-22Z" />
+        <path d="m324 240 32-36M324 240l-16 8" />
       </g>
     </svg>
   )
